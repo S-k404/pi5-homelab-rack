@@ -39,6 +39,16 @@ The whole build is checked on the 3D models (calculations, not physical tests). 
 | **Checklist** | [`FINAL_TODO/FINAL_TODO.md`](FINAL_TODO/FINAL_TODO.md) covers orders, printing, building, wiring and power-up |
 <!-- /datasheet:figure -->
 
+## December 2026: panels for a standard 10-inch rack
+
+Two 2U panels for the current build, made for **any** standard 10-inch rack rather than only the 9U one: a Pi 5 stack
+panel (Pi 5 + AI HAT+ 2 + Argon 30 mm cooler, Waveshare adapter (F) beside it) and a TP-Link TL-WR1502X + Cuzor UPS
+panel, plus a 2U rack enclosure for the Pi 5 + AI HAT+ 2 with the face built on. All three fit the Slim Cargo 140 mm
+rack at any 2U position. Print files: [`01_PRINT_FILES/6_STANDARD_10in_2U_DEC/`](01_PRINT_FILES/6_STANDARD_10in_2U_DEC/);
+source: [`04_DESIGN_SOURCE/11_Standard_10in_2U_panels_Dec/`](04_DESIGN_SOURCE/11_Standard_10in_2U_panels_Dec/);
+checks: [`03_CHECKS/VERIFICATION_standard-10in-2U-panels_12Dec.txt`](03_CHECKS/VERIFICATION_standard-10in-2U-panels_12Dec.txt).
+The rest of this page is the October 9U build.
+
 ## Quick start
 
 1. **Read the to-do list:** [`FINAL_TODO/FINAL_TODO.md`](FINAL_TODO/FINAL_TODO.md) is the one list for orders, measuring, printing, building, wiring and power-up.
@@ -54,9 +64,11 @@ The whole build is checked on the 3D models (calculations, not physical tests). 
 | **[`Pi5_HomeLab_9U_COMBINED_FOR_ONSHAPE.step`](Pi5_HomeLab_9U_COMBINED_FOR_ONSHAPE.step)** | **Master 2-in-1 Combined STEP**: Standard 200 mm & Slim Cargo 140 mm racks side-by-side in one file for Onshape. For viewing only: its UCG unit is the unused custom shelf, it has the pre-28-Oct holder, and its Slim Cargo rack shows a brick cradle that doesn't fit there (`04_DESIGN_SOURCE/ONSHAPE_PROJECT/README.md`) |
 | **[`Pi5_HomeLab_9U_Onshape_Project_Package.zip`](Pi5_HomeLab_9U_Onshape_Project_Package.zip)** | **Complete Onshape Import Archive**: Both master assemblies, 30 component STEPs, and dimensioned schematics |
 | **`01_PRINT_FILES/`** | **Every print file, and nothing else**, sorted: `1_PRINT-NOW`, `2_CHECK-UPS-FIRST`, `3_WAIT`, `4_OPTIONAL_spare-spacers`, and `5_SLIM_CARGO_140mm_TRAVEL_PROTOTYPE` (an *alternative* rack frame, not part of the order: the brick cradle doesn't fit it). STLs for Robu plus P1S plates. Start with its `README.md` |
+| **`01_PRINT_FILES/6_STANDARD_10in_2U_DEC/`** | **December: two 2U panels for any standard 10-inch rack** (Pi 5 stack; travel router + UPS), with P1S plates |
 | `02_RENDERS/` | 18 renders of this build, re-rendered 28 Oct with every cable (`FINAL_sheet.png` = all on one page; 17–18 = the wiring), the Blender scene; plus 360° turntable / exploded videos made by another tool before the review |
 | `03_CHECKS/` | Every check report (calculations on the 3D models, not physical tests) |
 | **`04_DESIGN_SOURCE/ONSHAPE_PROJECT/`** | **Official Onshape CAD Project**: Master assemblies, Part Studio compounds, component library, and technical schematics |
+| `04_DESIGN_SOURCE/11_Standard_10in_2U_panels_Dec/` | Source, STEP files and check script for the December 2U panels |
 | `04_DESIGN_SOURCE/` | CAD source, STEP files and check scripts for every part. Don't print from here |
 | `START_HERE.md` | A pointer to `FINAL_TODO/` and the other lists |
 | `PARTS_LIST.md` | What to buy, with prices (corrected 28 Oct; re-checked against the Robu cart in the evening) |

@@ -1,0 +1,434 @@
+[
+ {
+  "plate": "P01_frame-top-1U_TEST",
+  "items": [
+   [
+    "top1U",
+    1
+   ]
+  ],
+  "note": "Test plate. Melt an M5 insert into one rail hole and one joint boss; an M5 x 12 should bite and sit flush. Tune temperature here before the big parts.",
+  "g": 58,
+  "h": 3.2,
+  "mat": "PETG",
+  "size": [
+   140.0,
+   47.5,
+   28.0
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P02_frame-base-2U_1of2",
+  "items": [
+   [
+    "base2U",
+    1
+   ]
+  ],
+  "note": "2U base side, 1 of 2.",
+  "g": 113,
+  "h": 5.9,
+  "mat": "PETG",
+  "size": [
+   140.0,
+   106.9,
+   40.0
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P03_frame-base-2U_2of2",
+  "items": [
+   [
+    "base2U",
+    1
+   ]
+  ],
+  "note": "2U base side, 2 of 2.",
+  "g": 113,
+  "h": 5.9,
+  "mat": "PETG",
+  "size": [
+   140.0,
+   106.9,
+   40.0
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P04_frame-base-bars",
+  "items": [
+   [
+    "bar",
+    3
+   ]
+  ],
+  "note": "Build the plinth: 2 base sides + 3 bars.",
+  "g": 90,
+  "h": 4.9,
+  "mat": "PETG",
+  "size": [
+   223.4,
+   61.0,
+   13.0
+  ],
+  "ok": true,
+  "objects": 3
+ },
+ {
+  "plate": "P05_frame-3U_1of4",
+  "items": [
+   [
+    "mod3U",
+    1
+   ]
+  ],
+  "note": "3U side, left, for the middle of the rack.",
+  "g": 132,
+  "h": 6.8,
+  "mat": "PETG",
+  "size": [
+   140.0,
+   136.4,
+   28.0
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P06_frame-3U_2of4",
+  "items": [
+   [
+    "mod3U",
+    1
+   ]
+  ],
+  "note": "3U side, right. Stack both on the plinth: the rack is now 5U (U1-5).",
+  "g": 132,
+  "h": 6.8,
+  "mat": "PETG",
+  "size": [
+   140.0,
+   136.4,
+   28.0
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P07_U01-03_B1-dock-and-ears",
+  "items": [
+   [
+    "dock",
+    1
+   ],
+   [
+    "ear",
+    2
+   ]
+  ],
+  "note": "B1 dock body and its 2 ears. Inserts in, ears on, bolt it at U1-3, stand the B1 in it.",
+  "g": 162,
+  "h": 8.5,
+  "mat": "PLA",
+  "size": [
+   286.0,
+   132.6,
+   130.0
+  ],
+  "ok": true,
+  "objects": 3
+ },
+ {
+  "plate": "P08_U04-05_pi5-UPS-enclosure",
+  "items": [
+   [
+    "encl",
+    1
+   ]
+  ],
+  "note": "Pi + UPS enclosure. Test-fit the Pi 5, AI HAT+ 2, adapter (F) and slide the UPS into its channel.",
+  "g": 218,
+  "h": 11.2,
+  "mat": "PETG",
+  "size": [
+   254.0,
+   103.0,
+   88.1
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P09_U04-05_pi5-lid",
+  "items": [
+   [
+    "lid",
+    1
+   ]
+  ],
+  "note": "Lid. Close the enclosure and bolt it at U4-5.",
+  "g": 29,
+  "h": 1.7,
+  "mat": "PETG",
+  "size": [
+   121.5,
+   97.7,
+   4.5
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P10_frame-3U_3of4",
+  "items": [
+   [
+    "mod3U",
+    1
+   ]
+  ],
+  "note": "3U side, left, for the top.",
+  "g": 132,
+  "h": 6.8,
+  "mat": "PETG",
+  "size": [
+   140.0,
+   136.4,
+   28.0
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P11_frame-3U_4of4",
+  "items": [
+   [
+    "mod3U",
+    1
+   ]
+  ],
+  "note": "3U side, right. Stack both: the rack is now 8U.",
+  "g": 132,
+  "h": 6.8,
+  "mat": "PETG",
+  "size": [
+   140.0,
+   136.4,
+   28.0
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P12_U06-08_screen-body",
+  "items": [
+   [
+    "screen",
+    1
+   ]
+  ],
+  "note": "Screen body, bezel face down on the plate.",
+  "g": 79,
+  "h": 4.2,
+  "mat": "PLA",
+  "size": [
+   214.0,
+   130.0,
+   30.0
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P13_U06-08_screen-ears-and-clips",
+  "items": [
+   [
+    "ear",
+    2
+   ],
+   [
+    "clip",
+    4
+   ]
+  ],
+  "note": "Screen ears x2 and clips x4. Inserts in, clip the screen in, ears on, bolt it at U6-8.",
+  "g": 28,
+  "h": 2.0,
+  "mat": "PLA",
+  "size": [
+   176.0,
+   132.6,
+   3.0
+  ],
+  "ok": true,
+  "objects": 6
+ },
+ {
+  "plate": "P14_U09_router-switch-panel",
+  "items": [
+   [
+    "panel",
+    1
+   ]
+  ],
+  "note": "Router + switch panel, face down. Slide both in from the back, bolt it at U9.",
+  "g": 144,
+  "h": 7.4,
+  "mat": "PETG",
+  "size": [
+   254.0,
+   43.7,
+   95.0
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P15_frame-top-1U-and-handles",
+  "items": [
+   [
+    "top1U",
+    1
+   ],
+   [
+    "handle",
+    2
+   ]
+  ],
+  "note": "Second 1U top side and both handles.",
+  "g": 101,
+  "h": 5.5,
+  "mat": "PETG",
+  "size": [
+   264.0,
+   73.5,
+   28.0
+  ],
+  "ok": true,
+  "objects": 3
+ },
+ {
+  "plate": "P16_frame-cap_1of2",
+  "items": [
+   [
+    "cap",
+    1
+   ]
+  ],
+  "note": "Cap half.",
+  "g": 86,
+  "h": 4.6,
+  "mat": "PETG",
+  "size": [
+   147.8,
+   140.0,
+   22.0
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P17_frame-cap_2of2",
+  "items": [
+   [
+    "cap",
+    1
+   ]
+  ],
+  "note": "Cap half. Join the halves, screw the cap and handles on: done.",
+  "g": 86,
+  "h": 4.6,
+  "mat": "PETG",
+  "size": [
+   147.8,
+   140.0,
+   22.0
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P18_U04-05_UPS-bay-blank_OPTIONAL",
+  "items": [
+   [
+    "blank",
+    1
+   ]
+  ],
+  "note": "Only if the UPS is out: slide the blank into the UPS channel from the back, vents to the front. Lying on its side plate, no supports.",
+  "g": 39,
+  "h": 2.2,
+  "mat": "PETG",
+  "size": [
+   103.0,
+   80.0,
+   28.0
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P19_back-cover-lower_U01-03",
+  "items": [
+   [
+    "covlo",
+    1
+   ]
+  ],
+  "note": "Back cover, lower hood. Back plate down, no supports. The two notches in its bottom take the power leads.",
+  "g": 183,
+  "h": 9.4,
+  "mat": "PETG",
+  "size": [
+   280.0,
+   133.1,
+   37.4
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P20_back-cover-middle_U04-06",
+  "items": [
+   [
+    "covmid",
+    1
+   ]
+  ],
+  "note": "Back cover, middle hood. Back plate down, no supports.",
+  "g": 158,
+  "h": 8.1,
+  "mat": "PETG",
+  "size": [
+   280.0,
+   132.9,
+   37.4
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P21_back-cover-upper_U07-09",
+  "items": [
+   [
+    "covup",
+    1
+   ]
+  ],
+  "note": "Back cover, upper hood. Back plate down, no supports. Fit all three last: 4 x M5 x 12 each into the rear rail inserts.",
+  "g": 185,
+  "h": 9.5,
+  "mat": "PETG",
+  "size": [
+   280.0,
+   133.1,
+   37.4
+  ],
+  "ok": true,
+  "objects": 1
+ }
+]

@@ -1,0 +1,69 @@
+Rack stack, 12 Dec: router on top, then the PoE switch, then the B1 printer, the Pi at the bottom
+Slim Cargo 140 mm rack, 9U. Frame of the panels: x across (+x right seen from the front), y up, z back from the face.
+
+== Real device sizes used (W x D x H, mm) ==
+      TP-Link TL-WR1502X router: 104 x 90 x 28, 12 V 1.5 A or USB-C PD (tp-link.com product page). Older listing 105 x 91.3 x 30 is checked too
+      TP-Link LS105GP switch: 99.8 x 98 x 25, metal, 53.5 V 1.31 A adapter (tp-link.com product page and quick start guide)
+      Cuzor Mini UPS Pro 12V 3A: about 100-102 x 80 x 28 (Cuzor listing 10 x 8 x 2.8 cm, one seller 10.2 cm long). No official drawing
+      Raspberry Pi 5: 85 x 56, M2.5 holes 58 x 49 (raspberrypi.com mechanical drawing)
+      Waveshare Pi5 Connector Adapter (F): 85 x 52.5 board, holes 58 x 46.5 (docs.waveshare.com)
+      Raspberry Pi AI HAT+ 2: HAT footprint 65 x 56.5, about 14 mm tall with the heatsink, 16 mm stacking header (raspberrypi.com)
+      NIIMBOT B1: 132 x 91 x 62 (NIIMBOT manual; another edition 132 x 91.2 x 61.6)
+
+PASS  U09_Router-UPS-Panel_1U: one valid solid
+PASS  U09_Router-UPS-Panel_1U: STL watertight  ([254.0, 43.7, 128.0] mm, 124 cm3)
+PASS  U08_Switch-Panel_1U: one valid solid
+PASS  U08_Switch-Panel_1U: STL watertight  ([254.0, 43.7, 103.0] mm, 86 cm3)
+
+== Face, rack holes (both 1U panels) ==
+PASS  U09_Router-UPS-Panel_1U: face 254 x 43.66 mm (1U = 44.45 - 0.79)  (254.00 x 43.66)
+PASS  U09_Router-UPS-Panel_1U: 4 rack slots 10 x 7 at 236.525 mm and EIA 6.35 / 38.10  (clear)
+PASS  U09_Router-UPS-Panel_1U: nothing behind the face past x = +/-110 (rails at 112)  (110.0)
+PASS  U08_Switch-Panel_1U: face 254 x 43.66 mm (1U = 44.45 - 0.79)  (254.00 x 43.66)
+PASS  U08_Switch-Panel_1U: 4 rack slots 10 x 7 at 236.525 mm and EIA 6.35 / 38.10  (clear)
+PASS  U08_Switch-Panel_1U: nothing behind the face past x = +/-110 (rails at 112)  (53.0)
+
+== Devices against the printed parts (a device box placed where it sits; any overlap fails) ==
+PASS  router sleeve holds the TL-WR1502X 104 x 90 x 28 (official)  (opening 106 x 31: 1.0 mm each side, 3.0 mm above; sleeve 45 deep + open tray to z 95, router ends at z 90.5)
+PASS  router tray carries the whole 90.0 mm depth
+PASS  router sleeve holds the TL-WR1502X 105 x 91.3 x 30 (older listing)  (opening 106 x 31: 0.5 mm each side, 1.0 mm above; sleeve 45 deep + open tray to z 95, router ends at z 91.8)
+PASS  router tray carries the whole 91.3 mm depth
+PASS  router: 2 set-screw pilots, 2.5 mm through 3 mm top + 4 mm boss (7 mm of thread for an M3 x 10 set screw, no head)  (clear, bosses present)
+PASS  switch: 2 set-screw pilots, 2.5 mm through 3 mm top + 4 mm boss (7 mm of thread for an M3 x 10 set screw, no head)  (clear, bosses present)
+PASS  switch sleeve holds the LS105GP 99.8 x 98 x 25  (opening 101.0 x 26.5: 0.60 mm each side, 1.50 mm above; 100 deep, switch ends at z 101)
+PASS  switch stops on the back of the face (window narrower than the switch), loads from the back  (window 96 x 22.5 for the ports and LEDs, 1.9 mm stop each side)
+PASS  switch port window is open through the face
+PASS  UPS cradle holds the Cuzor UPS Pro, long side front-to-back (102 x 80 x 28)  (inner 104 wide, walls 32 tall, 125 deep; strap it down through the 6 floor slots)
+PASS  UPS also fits turned sideways (102 across the 104 cradle)  (only if its plugs are on the long sides)
+PASS  UPS front window covers its DC-IN end  (window 96 x 24, from 2 to 26 mm above the cradle floor)
+
+PASS  B1 dock STL put back in its rack frame (front at the rails, 214 wide, 130 tall)  (x -107.0..107.0, y 179.5..309.5, z -3.0..92.0)
+== In the Slim Cargo rack (its in_rack_coords STLs: +x to the LEFT, y up from the base bars, z back from the front rails) ==
+PASS  U1-2  Pi 5 enclosure + lid: no clash with the rack frame  (deepest point z 98.0 of 140)
+PASS  U1-2  Pi 5 enclosure + lid: stays inside its own U span  (y 0.39..88.51 in 0.00..88.90)
+PASS  U5-7  B1 printer dock + 2 ears: no clash with the rack frame  (deepest point z 92.0 of 140)
+PASS  U5-7  B1 printer dock + 2 ears: stays inside its own U span  (y 178.20..310.75 in 177.80..311.15)
+PASS  U8    LS105GP switch panel: no clash with the rack frame  (deepest point z 100.0 of 140)
+PASS  U8    LS105GP switch panel: stays inside its own U span  (y 311.55..355.20 in 311.15..355.60)
+PASS  U9    router + UPS panel: no clash with the rack frame  (deepest point z 125.0 of 140)
+PASS  U9    router + UPS panel: stays inside its own U span  (y 356.00..399.65 in 355.60..400.05)
+PASS  no two units touch each other  (all clear)
+PASS  router in the rack: clear of the frame, with 30 mm behind it for plugs  (back face at z 88, plugs to about z 118 of 140)
+PASS  switch in the rack: clear of the frame, with 30 mm behind it for plugs  (back face at z 98, plugs to about z 128 of 140)
+PASS  UPS in the rack: clear of the frame, with 30 mm behind it for plugs  (back face at z 102, plugs to about z 132 of 140)
+INFO  U3-4 left empty on purpose  (warm air from the Pi enclosure rises into it, and it is room for the screen later or a second B1 roll)
+INFO  B1 printer inside its dock  (checked on 28 Oct (04_DESIGN_SOURCE/2_B1_Dock_3U/VERIFICATION_dock.txt, 22 PASS): official 132 x 91 x 62 sits with 1.5 mm clearance, lid opens 85 deg, tips out of the rack without hitting the unit above)
+INFO  7-inch screen module (3U)  (does not fit with this order: 2 + 3 + 1 + 1 = 7U of 9 leaves only U3-4 (2U). Router and switch side by side in U9 would free U8 so the screen fits at U6-8)
+
+== 320 x 320 bed (5 mm margin) ==
+PASS  U09_Router-UPS-Panel_1U prints face down  (254 x 43.7 footprint, 128 tall)
+PASS  U08_Switch-Panel_1U prints face down  (254 x 43.7 footprint, 103 tall)
+PASS  B1 dock body prints floor down  (214 x 95 footprint, 130 tall)
+
+== Screws ==
+INFO  rack  (every unit: 4 x M5 x 12 button head + washer into M5 heat-set inserts in the rails (frame README); 1U panels use the 2 slots per side at 6.35 / 38.10)
+INFO  set screws  (router and switch: 2 x M3 x 10 set screw (grub screw) each, optional, turned in until it just touches the device. Nothing sticks above the sleeve, so racked units do not catch)
+INFO  B1 dock  (4 x M3 heat-set inserts in the dock body, 4 x M3 x 8 countersunk to hold the ears (dock README))
+INFO  Pi enclosure  (checked in VERIFICATION_standard-10in-2U-panels_12Dec.txt (screws and holes section))
+
+38 PASS, 0 FAIL

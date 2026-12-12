@@ -1,0 +1,92 @@
+Rack stack with the screen, 12 Dec: router + switch at the top, screen, Pi + UPS, B1 printer; every cable at the back
+Slim Cargo 140 mm rack, 9U. Panel frame: x across (+x right seen from the front), y up, z back from the face.
+
+== Real device sizes used (W x D x H, mm) ==
+      TP-Link TL-WR1502X router: 104 x 90 x 28, curved edges, ports on the back (tp-link.com; ports on the back per Shamit). Older listing 105 x 91.3 x 30 checked too
+      TP-Link LS105GP switch: 99.8 x 98 x 25, turned so its ports face the back; power jack assumed on the port side (not confirmed), 53.5 V adapter (tp-link.com, quick start guide)
+      Cuzor Mini UPS Pro 12V 3A: about 102 x 80 x 28, here standing on its long edge (Cuzor listing 10 x 8 x 2.8 cm; no official drawing)
+      Waveshare 7inch HDMI LCD (C) module: unchanged October part, checked against Waveshare's own 3D model (3_Display_7in_3U)
+      Waveshare Pi5 Connector Adapter (F): 86 x 52.5, holes 58 x 46.5 measured 2.84-2.97 (M2.5), PoE in on its RJ45, feeds the Pi through its USB-C plug (waveshare.com)
+      Raspberry Pi 5, AI HAT+ 2, NIIMBOT B1: as in VERIFICATION_rack-stack_12Dec.txt
+
+PASS  U09_Router-Switch-Panel_1U: one valid solid
+PASS  U09_Router-Switch-Panel_1U: STL watertight  ([254.0, 43.7, 95.0] mm, 127 cm3)
+PASS  U04-05_Pi5-UPS-Enclosure_2U: one valid solid
+PASS  U04-05_Pi5-UPS-Enclosure_2U: STL watertight  ([254.0, 88.1, 103.0] mm, 181 cm3)
+
+== Faces and rack holes ==
+PASS  U09_Router-Switch-Panel_1U: face 254 x 43.66  (254.00 x 43.66)
+PASS  U09_Router-Switch-Panel_1U: rack slots 10 x 7 at 236.525 mm, EIA 6.35 / 38.10 in each U  (all clear)
+PASS  U09_Router-Switch-Panel_1U: nothing behind the face past x = +/-110 (rails at 112)  (110.0)
+PASS  U04-05_Pi5-UPS-Enclosure_2U: face 254 x 88.11  (254.00 x 88.11)
+PASS  U04-05_Pi5-UPS-Enclosure_2U: rack slots 10 x 7 at 236.525 mm, EIA 6.35 / 38.10 in each U  (all clear)
+PASS  U04-05_Pi5-UPS-Enclosure_2U: nothing behind the face past x = +/-110 (rails at 112)  (109.5)
+
+== Devices in their holders (a box of the real size where the device sits; any overlap fails) ==
+PASS  router sleeve holds the TL-WR1502X 104 x 90 x 28 (official)  (opening 106 x 31, router loads from the back; its back (ports) ends at z 93, the tray at z 95)
+PASS  router sleeve holds the TL-WR1502X 105 x 91.3 x 30 (older listing)  (opening 106 x 31, router loads from the back; its back (ports) ends at z 94, the tray at z 95)
+PASS  router stops on a 2 mm lip round its front window (rounded r 6 for its curved edges)  (window 100 x 24)
+PASS  router window open (LEDs visible)
+PASS  router back with its ports sits past the closed sleeve, over the open tray  (sleeve walls end at z 48; ports at z 93, tray lips only 8 mm tall)
+PASS  switch sleeve holds the LS105GP 99.8 x 98 x 25  (opening 101.0 x 26.5, loads from the back, LED side to the face window)
+PASS  switch face window open (LEDs), switch stops on the face  (96 x 22.5)
+PASS  no cable notch or front opening for cables in the face (every cable at the back)
+PASS  switch turned round: its port end stands proud of the sleeve, so plugs and their latches are free  (sleeve ends at z 95, switch back (ports) at z 101)
+PASS  router: 2 set-screw pilots clear (M3 x 10, optional)
+PASS  switch: 2 set-screw pilots clear (M3 x 10, optional)
+PASS  UPS channel holds the Cuzor UPS on its long edge (28 thick x 80 tall x 102 long), socket end out at the back  (channel 29.5 x 81.5, 100 deep: 0.75 mm each side, 1.5 mm above)
+PASS  UPS up to 81.4 mm tall still fits  (if yours is taller than about 81 mm on edge, tell me before printing)
+PASS  top ledges stop the UPS lifting out in transit
+PASS  UPS window open in the face (its lights; the UPS stops on the 3 mm lip round it)  (23.5 x 73.5)
+PASS  UPS: 2 set-screw pilots through the outer wall clear (M3 x 10, optional)
+PASS  Pi enclosure turned round whole: every boss, screw hole, rail and wall of the checked case is in the part  (82670 of 82670 mm3 (the case from VERIFICATION_standard-10in-2U-panels, turned 180 degrees so its ports face the back))
+PASS  port window open in the BACK wall: Pi USB x4 + Ethernet, adapter (F) USB-C + RJ45 + HDMI  (113.5 x 18.7 with the 4.5 mm bar between the boards)
+PASS  no port window in the face any more (closed, vented)
+PASS  microSD slot now opens through the face (card reachable from the front)  (16 x 4.5)
+PASS  lid (turned with the case) clears the enclosure, the face and the UPS channel
+
+== UPS bay blank: slides into the UPS channel when the UPS is out ==
+PASS  U04-05_UPS-Bay-Blank: one valid solid
+PASS  blank in place touches nothing of the enclosure (channel walls, floor, ledges, face lip)  (overlap 0.00 mm3)
+PASS  blank fits the channel like the UPS: 28 x 80 in 29.5 x 81.5  (0.75 mm each side, 1.50 mm under the ledges)
+PASS  face plug fills the face window with 0.25 mm all round  (plug 23.0 x 73.0 in a 23.5 x 73.5 window)
+PASS  plug front flush with the face, back plate flush with the channel end  (z 0.00..103.00)
+PASS  the 2 optional M3 set screws land on the blank's side plate, so they hold it too
+PASS  blank prints lying on its side plate, no supports  (103 x 80 x 28, about 39 g PETG solid)
+
+PASS  screen body put in its rack frame: bezel at the rails, 214 wide, 30 deep  (z -3.0..27.0)
+
+== Stack: U9 router + switch, U6-8 screen, U4-5 Pi + UPS, U1-3 B1: in the Slim Cargo rack ==
+PASS  B U4-5  Pi enclosure + UPS + lid: no clash with the rack  (deepest z 100 of 140)
+PASS  B U4-5  Pi enclosure + UPS + lid: inside its U span  (y 133.7..221.9 in 133.4..222.2)
+PASS  B U1-3  B1 dock + 2 ears: no clash with the rack  (deepest z 92 of 140)
+PASS  B U1-3  B1 dock + 2 ears: inside its U span  (y 0.4..133.0 in 0.0..133.4)
+PASS  B U6-8  7-inch screen module + 2 ears: no clash with the rack  (deepest z 27 of 140)
+PASS  B U6-8  7-inch screen module + 2 ears: inside its U span  (y 222.7..355.2 in 222.2..355.6)
+PASS  B U9    router + switch panel: no clash with the rack  (deepest z 92 of 140)
+PASS  B U9    router + switch panel: inside its U span  (y 356.0..399.7 in 355.6..400.1)
+PASS  B: no two units touch  (all clear)
+
+== Every cable, all at the back (estimates: port positions from product photos; UGREEN Cat 6 shielded: 45 mm straight plug + boot, then bends of 25 mm radius) ==
+      The Pi runs on PoE: switch port 4 (PoE+) -> the Waveshare adapter (F) RJ45, and the adapter feeds the Pi through
+      its USB-C plug in the Pi's USB-C socket. The adapter's 2.5G port carries data only over its 16-pin PCIe cable, and
+      the AI HAT+ 2 uses the Pi's one PCIe socket, so the Pi's network goes through its own Ethernet port: switch port 3.
+PASS  E1 router LAN (on its back, right of centre) -> switch port 5 (uplink, on its back): a U-turn behind the plugs  (about 0.20 m direct; loop the other 0.30 m of your 0.5 m cable neatly behind the router)
+PASS  E1 router LAN (on its back, far left) -> switch port 5 (uplink, on its back): a U-turn behind the plugs  (about 0.26 m direct; loop the other 0.24 m of your 0.5 m cable neatly behind the router)
+PASS  E1 router LAN (on its back, far right) -> switch port 5 (uplink, on its back): a U-turn behind the plugs  (about 0.18 m direct; loop the other 0.32 m of your 0.5 m cable neatly behind the router)
+PASS  E2 switch port 4 (PoE+) -> Waveshare adapter (F) RJ45, back of the Pi enclosure: almost straight down the back  (about 0.36 m of a 0.5 m cable; this one powers the Pi)
+PASS  E3 switch port 3 -> the Pi's own Ethernet (Pi jack at one end of its port row): down the back beside E2, under the end of E2, then across  (about 0.48 m of a 0.5 m cable; this one is the Pi's network)
+PASS  E3 switch port 3 -> the Pi's own Ethernet (at the other end): down the back beside E2, under the end of E2, then across  (about 0.44 m of a 0.5 m cable; this one is the Pi's network)
+PASS  P1 UPS power cable (wall adapter -> UPS DC-IN at the back of U4-5): straight back, down the right-hand back corner, out low  (0.19 m inside the rack to the bottom of the back; the adapter or charger stays outside the rack)
+PASS  P2 switch power (53.5 V adapter -> LS105GP DC jack at its back): down the right-hand back corner, out low  (0.39 m inside the rack to the bottom of the back; the adapter or charger stays outside the rack)
+PASS  P3 router power (USB-C charger -> TL-WR1502X USB-C at its back): down the left-hand back corner, out low  (0.40 m inside the rack to the bottom of the back; the adapter or charger stays outside the rack)
+INFO  how deep the straight shielded cables reach (to-scale check with real bends: VERIFICATION_cables-to-scale_12Dec.txt)  (deepest 171 mm behind the front rails: 31 mm out of the back of the 140 mm frame)
+PASS  every cable run (behind the plugs) touches no unit, no part of the rack and no other cable  (all clear)
+INFO  screen cables  (flat HDMI from the adapter (F) HDMI port (back of U4-5) and micro-USB from a Pi USB port go up the back and in to the screen's side sockets behind the bezel: about 0.35-0.4 m each (estimate); 0.5 m cables reach)
+INFO  internet in  (upstream Ethernet -> router WAN on its back, down the left-hand back corner with the router power)
+
+== 320 x 320 bed ==
+PASS  U09_Router-Switch-Panel_1U fits the 310 x 310 printable area  (254 x 43.7 x 95)
+PASS  U04-05_Pi5-UPS-Enclosure_2U fits the 310 x 310 printable area  (254 x 88.1 x 103)
+
+60 PASS, 0 FAIL

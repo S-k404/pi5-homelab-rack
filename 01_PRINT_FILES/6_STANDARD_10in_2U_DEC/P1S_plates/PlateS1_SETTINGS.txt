@@ -1,0 +1,16 @@
+Plate S1 (PETG): Pi 5 stack panel, standard 10-inch rack, 2U  --  added 12 Dec 2026
+==========================================================================================
+Holds: Raspberry Pi 5 with the AI HAT+ 2 and the Argon 30 mm cooler, and the Waveshare Pi5 Connector Adapter (F)
+beside it (its micro-HDMI and USB-C plugs go into the Pi's side ports). Ports face the front, through the window.
+Before printing: measure the stack height (Pi + 16 mm header + HAT + cooler; the side walls are 62 mm tall) and the
+gap between the Pi and the adapter (the bosses put the adapter 3 mm left of the Pi).
+Material: PETG black, at most 151 g (119 cm3 printed solid; less at 20% infill).
+
+BRIM OFF: the panel is 254 mm long on the 256 mm bed (1 mm from each edge). Front face down, 112 mm tall.
+Settings (Bambu P1S): 0.20mm Standard @BBL P1S, Generic PETG, 3 walls, 20% gyroid, supports OFF,
+Textured PEI no glue, enclosure CLOSED.
+
+On this plate:
+  - Pi 5 stack panel, 2U x1                     (../S1_Pi5_Stack_2U_10in__x1__PETG.stl)
+Hardware: 4 x M5 (or M6 cage-nut) screws + washers to the rails; 4 x M2.5 x 6 for the Pi (self-tap into 2.3 mm
+pilots); 2 small zip ties for the adapter.

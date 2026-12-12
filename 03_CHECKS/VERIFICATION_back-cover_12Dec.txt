@@ -1,0 +1,26 @@
+== Back cover (3 hoods, U1-3, U4-6, U7-9) for the 140 mm Slim Cargo rack ==
+      Rack frame: z = 0 at the front rails, z grows to the back. Frame back face z 140; hood back face z 177.4.
+
+PASS  the hoods do not cut into any frame part  (largest overlap 0.00 mm3)
+PASS  the hood rims (side walls and screw towers) bear on the rear posts  (3899 mm2 of rim outside the opening, 97.4% of it on solid post (the rest is over the M5 insert holes and the corner chamfers))
+PASS  all 12 screws line up with a rear-rail M5 insert hole (10 mm deep)  (C1 x +118.3 y 22.2: hole 10.0 deep; C1 x +118.3 y 111.1: hole 10.0 deep; ...)
+PASS  M5 x 12 button head: 5 mm floor, thread in the insert  (7.0 mm of the 10 mm insert used, tip stays 3.0 mm short of the bottom)
+PASS  button head (9.5 mm) and a 3 mm hex key go down the 11 mm bore  (0.75 mm round the head; key reach 29.7 mm from the back face)
+PASS  E1_router-to-switch: clear of the hood  (4.0 mm at the closest point)
+PASS  E2_switch-PoE-to-adapter-F: clear of the hood  (4.0 mm at the closest point)
+PASS  E3_switch-to-Pi-Ethernet: clear of the hood  (4.0 mm at the closest point)
+PASS  P1_UPS-power-in: clear of the hood  (16.2 mm at the closest point)
+PASS  P2_switch-power: clear of the hood  (8.0 mm at the closest point)
+PASS  P3_router-power: clear of the hood  (13.4 mm at the closest point)
+PASS  deepest cable vs the inside of the back plate  (cable 171 mm, plate 175 mm: 4 mm to spare if the real plugs are a little longer)
+PASS  P1_UPS-power-in leaves through a notch in the bottom hood  (lead at x -87.8, z 150; notch open to the rim, so the hood drops over a lead that is already plugged in)
+PASS  P2_switch-power leaves through a notch in the bottom hood  (lead at x -100.5, z 150; notch open to the rim, so the hood drops over a lead that is already plugged in)
+PASS  P3_router-power leaves through a notch in the bottom hood  (lead at x 95.0, z 150; notch open to the rim, so the hood drops over a lead that is already plugged in)
+PASS  C1_Back-Cover-Lower_U01-03: fits the 320 mm bed lying on its back plate  (280 x 133 x 37.4 mm, watertight, about 183 g PETG (walls print solid))
+PASS  C2_Back-Cover-Middle_U04-06: fits the 320 mm bed lying on its back plate  (280 x 133 x 37.4 mm, watertight, about 158 g PETG (walls print solid))
+PASS  C3_Back-Cover-Upper_U07-09: fits the 320 mm bed lying on its back plate  (280 x 133 x 37.4 mm, watertight, about 185 g PETG (walls print solid))
+INFO  the three hoods together: about 526 g PETG, 12 x M5 x 12 button heads into the rear inserts
+INFO  rack depth with the cover on  (180 mm front ears to the cover (frame 140 + cover 37.4))
+PASS  in the carry-on with the cover on and the cables left plugged in  (18 mm above it for soft foam; take the cover off and unplug the cables for about 45 mm)
+
+19 PASS, 0 FAIL

@@ -1,8 +1,8 @@
-"""12 Dec, second stack: router + switch side by side at U9, the 7-inch screen kept, the UPS beside the Pi.
+"""12 Dec, second stack: router + switch side by side at U9, the 7-inch screen kept, the UPS beside the Pi, every cable at the back.
 
 Usage: python3 check_screen_stack.py REPO_ROOT OUT_PARTS_DIR
-Layout A (as asked):  U9 router + switch, U6-8 screen, U3-5 B1 dock, U1-2 Pi enclosure + UPS
-Layout B (cables):    U9 router + switch, U6-8 screen, U4-5 Pi enclosure + UPS, U1-3 B1 dock
+Layout (Shamit's pick): U9 router + switch, U6-8 screen, U4-5 Pi enclosure + UPS, U1-3 B1 dock.
+Every cable leaves at the back: router ports on its back, switch turned round, Pi enclosure turned round, UPS sockets at the back.
 Builds the two new parts (panels_stack.py), writes STL + 3MF + STEP into OUT_PARTS_DIR, checks the parts against the
 real device sizes, the Slim Cargo rack, U spans, screws, the 320 mm bed and the 0.5 m patch cables, and writes
 03_CHECKS/VERIFICATION_screen-stack_12Dec.txt. It also writes cables.json (cable paths in rack coordinates) for the renders.
@@ -34,11 +34,11 @@ def to_mesh(p):
 def man(tm):
     return Manifold(Mesh(vert_properties=np.asarray(tm.vertices, np.float32), tri_verts=np.asarray(tm.faces, np.uint32)))
 
-lines += ['Rack stack with the screen, 12 Dec: router + switch side by side at the top, screen, B1 printer, Pi + UPS',
+lines += ['Rack stack with the screen, 12 Dec: router + switch at the top, screen, Pi + UPS, B1 printer; every cable at the back',
           'Slim Cargo 140 mm rack, 9U. Panel frame: x across (+x right seen from the front), y up, z back from the face.', '',
           '== Real device sizes used (W x D x H, mm) ==']
 for t in ('TP-Link TL-WR1502X router: 104 x 90 x 28, curved edges, ports on the back (tp-link.com; ports on the back per Shamit). Older listing 105 x 91.3 x 30 checked too',
-          'TP-Link LS105GP switch: 99.8 x 98 x 25, ports at the front as in Shamit\'s tp-linkpoe panel, 53.5 V adapter (tp-link.com, quick start guide)',
+          'TP-Link LS105GP switch: 99.8 x 98 x 25, turned so its ports face the back; power jack assumed on the port side (not confirmed), 53.5 V adapter (tp-link.com, quick start guide)',
           'Cuzor Mini UPS Pro 12V 3A: about 102 x 80 x 28, here standing on its long edge (Cuzor listing 10 x 8 x 2.8 cm; no official drawing)',
           'Waveshare 7inch HDMI LCD (C) module: unchanged October part, checked against Waveshare\'s own 3D model (3_Display_7in_3U)',
           'Raspberry Pi 5, AI HAT+ 2, Waveshare adapter (F), NIIMBOT B1: as in VERIFICATION_rack-stack_12Dec.txt'):
@@ -83,36 +83,46 @@ rep('PASS' if vol(R, box(w[0] + 7, w[1] - 7, w[2] + 1, w[3] - 1, -0.5, FACE_T + 
 rep('PASS' if FACE_T + PS.ROUTER['d'] >= FACE_T + r['depth'][0] + 20 else 'FAIL', 'router back with its ports sits past the closed sleeve, over the open tray', f'sleeve walls end at z {FACE_T + r["depth"][0]:.0f}; ports at z {FACE_T + PS.ROUTER["d"]:.0f}, tray lips only 8 mm tall')
 s = ri['switch']; jx0, jx1, jy0, jy1 = s['inner']; scx = (jx0 + jx1) / 2; d = PS.SWITCH
 dev = box(scx - d['w'] / 2, scx + d['w'] / 2, jy0 + 0.05, jy0 + 0.05 + d['h'], FACE_T + 0.05, FACE_T + 0.05 + d['d'])
-rep('PASS' if vol(R, dev) < 0.01 else 'FAIL', 'switch sleeve holds the LS105GP 99.8 x 98 x 25', f'opening {jx1 - jx0:.1f} x {jy1 - jy0:.1f}, loads from the back, ends at z {FACE_T + d["d"]:.0f}')
+rep('PASS' if vol(R, dev) < 0.01 else 'FAIL', 'switch sleeve holds the LS105GP 99.8 x 98 x 25', f'opening {jx1 - jx0:.1f} x {jy1 - jy0:.1f}, loads from the back, LED side to the face window')
 w = s['window']
-rep('PASS' if (w[1] - w[0]) < d['w'] - 1 and vol(R, box(w[0] + 1, w[1] - 1, w[2] + 1, w[3] - 1, -0.5, FACE_T + 0.5)) < 0.01 else 'FAIL', 'switch port window open, switch stops on the face', f'{w[1] - w[0]:.0f} x {w[3] - w[2]:.1f}')
-nt = s['notch']
-rep('PASS' if vol(R, box(nt[0] + 0.5, nt[1] - 0.5, nt[2] + 0.5, 30, -0.5, FACE_T + 0.5)) < 0.01 and (nt[1] - nt[0]) >= 10 else 'FAIL', 'cable notch at the top of the face, above the switch, for the router cable', f'{nt[1] - nt[0]:.0f} mm wide, {ri["h"] / 2 - nt[2]:.1f} mm deep, open at the top')
+rep('PASS' if (w[1] - w[0]) < d['w'] - 1 and vol(R, box(w[0] + 1, w[1] - 1, w[2] + 1, w[3] - 1, -0.5, FACE_T + 0.5)) < 0.01 else 'FAIL', 'switch face window open (LEDs), switch stops on the face', f'{w[1] - w[0]:.0f} x {w[3] - w[2]:.1f}')
+rep('PASS' if s['notch'] is None else 'FAIL', 'no cable notch or front opening for cables in the face (every cable at the back)')
+rep('PASS' if PS.SWITCH['d'] - s['depth'] >= 5 else 'FAIL', 'switch turned round: its port end stands proud of the sleeve, so plugs and their latches are free',
+    f'sleeve ends at z {FACE_T + s["depth"]:.0f}, switch back (ports) at z {FACE_T + PS.SWITCH["d"]:.0f}')
 for nm, scr, ytop in (('router', r['screws'], iy1), ('switch', s['screws'], jy1)):
     bad = [1 for x, zc in scr if vol(R, cyl_y(x, zc, ytop - 0.5, 8.0, 2.0)) > 0.01]
     rep('PASS' if not bad else 'FAIL', f'{nm}: 2 set-screw pilots clear (M3 x 10, optional)')
 cx0, cx1, fy, top = ei['channel']; d = PS.UPS
 dev = box(cx0 + 0.75, cx0 + 0.75 + d['h'], fy + 0.05, fy + 0.05 + d['w'], FACE_T + 0.05, FACE_T + 0.05 + d['l'])
-rep('PASS' if vol(E, dev) < 0.01 else 'FAIL', 'UPS channel holds the Cuzor UPS on its long edge (28 thick x 80 tall x 102 long)',
+rep('PASS' if vol(E, dev) < 0.01 and d['l'] - ei['depth'] >= 2 else 'FAIL', 'UPS channel holds the Cuzor UPS on its long edge (28 thick x 80 tall x 102 long), socket end out at the back',
     f'channel {cx1 - cx0:.1f} x {top - fy:.1f}, {ei["depth"]:.0f} deep: {(cx1 - cx0 - d["h"]) / 2:.2f} mm each side, {top - fy - d["w"]:.1f} mm above')
 dev2 = box(cx0 + 0.75, cx0 + 0.75 + d['h'], fy + 0.05, fy + 0.05 + d['w'] + 1.4, FACE_T + 0.05, FACE_T + 0.05 + d['l'])
 rep('PASS' if vol(E, dev2) < 0.01 else 'FAIL', 'UPS up to 81.4 mm tall still fits', 'if yours is taller than about 81 mm on edge, tell me before printing')
 lift = box(cx0 + 0.75, cx0 + 0.75 + d['h'], top + 0.05, top + 2.5, FACE_T + 10, FACE_T + 90)
 rep('PASS' if vol(E, lift) > 50 else 'FAIL', 'top ledges stop the UPS lifting out in transit')
 w = ei['window']
-rep('PASS' if vol(E, box(w[0] + 0.5, w[1] - 0.5, w[2] + 0.5, w[3] - 0.5, -0.5, FACE_T + 0.5)) < 0.01 else 'FAIL', 'UPS DC-IN window open in the face', f'{w[1] - w[0]:.1f} x {w[3] - w[2]:.1f}')
+rep('PASS' if vol(E, box(w[0] + 0.5, w[1] - 0.5, w[2] + 0.5, w[3] - 0.5, -0.5, FACE_T + 0.5)) < 0.01 else 'FAIL', 'UPS window open in the face (its lights; the UPS stops on the 3 mm lip round it)', f'{w[1] - w[0]:.1f} x {w[3] - w[2]:.1f}')
 bad = []
 for yc, zc in ei['screws']:
     probe = Pos(cx1 + 3.5, yc, zc) * Rot(0, 90, 0) * Cylinder(1.0, 6.0)
     if vol(E, probe) > 0.01: bad.append(zc)
 rep('PASS' if not bad else 'FAIL', 'UPS: 2 set-screw pilots through the outer wall clear (M3 x 10, optional)')
-encl0, _ = C.rack_enclosure_std()
-keep = box(-130, 66.0, -60, 60, -5, 140)          # everything left of the UPS channel: the Pi side, as checked in VERIFICATION_standard-10in-2U-panels
-a, b_ = encl0 & keep, E & keep
-v0 = sum(s_.volume for s_ in a.solids()); v = vol(b_, a); vb = sum(s_.volume for s_ in b_.solids())
-rep('PASS' if abs(v - v0) < 1.0 and 0 <= vb - v0 < 1500 else 'FAIL', 'the Pi side of the enclosure is unchanged (screws, bosses, windows as in VERIFICATION_standard-10in-2U-panels)',
-    f'{v:.0f} of {v0:.0f} mm3 kept; {vb - v0:.0f} mm3 added there (the floor rib to the UPS channel); right of x 66 the old face vents gave way to the UPS window')
-rep('PASS' if vol(E, LID) < 0.5 else 'FAIL', 'lid still clears the enclosure and the UPS channel')
+ee = ei['encl']
+_, _, base_t, _ = PS.pi_enclosure_rear_2u()
+placed = Pos(*ee['place']) * base_t
+v0 = sum(s_.volume for s_ in placed.solids()); v = vol(E, placed)
+rep('PASS' if v0 - v < 40 else 'FAIL', 'Pi enclosure turned round whole: every boss, screw hole, rail and wall of the checked case is in the part',
+    f'{v:.0f} of {v0:.0f} mm3 (the case from VERIFICATION_standard-10in-2U-panels, turned 180 degrees so its ports face the back)')
+w = ee['back_window']
+bar = (-C.WIN_BAR[1], -C.WIN_BAR[0])
+probes = [box(w[0] + 0.5, bar[0] - 0.5, w[2] + 0.5, w[3] - 0.5, ee['back_z'] - 3.5, ee['back_z'] + 1),
+          box(bar[1] + 0.5, w[1] - 0.5, w[2] + 0.5, w[3] - 0.5, ee['back_z'] - 3.5, ee['back_z'] + 1)]
+rep('PASS' if all(vol(E, q) < 0.01 for q in probes) else 'FAIL',
+    'port window open in the BACK wall: Pi USB x4 + Ethernet, adapter (F) USB-C + RJ45 + HDMI', f'{w[1] - w[0]:.1f} x {w[3] - w[2]:.1f} with the 4.5 mm bar between the boards')
+rep('PASS' if vol(E, box(-60, 60, w[2], w[3], -0.5, FACE_T + 0.5)) > 1000 else 'FAIL', 'no port window in the face any more (closed, vented)')
+sd = ee['sd_slot']
+rep('PASS' if vol(E, box(sd[0] + 0.5, sd[1] - 0.5, sd[2] + 0.5, sd[3] - 0.5, -0.5, 4.0)) < 0.01 else 'FAIL', 'microSD slot now opens through the face (card reachable from the front)', f'{sd[1] - sd[0]:.0f} x {sd[3] - sd[2]:.1f}')
+rep('PASS' if vol(E, LID) < 0.5 else 'FAIL', 'lid (turned with the case) clears the enclosure, the face and the UPS channel')
 lines.append('')
 
 # ------------------------------------------------------------------ rack placement, both layouts
@@ -135,8 +145,7 @@ def unit3(body_stl, k, turn):
 DOCK = os.path.join(ROOT, '04_DESIGN_SOURCE/2_B1_Dock_3U/STL_for_printing/B1_Dock_3U_Body.stl')
 SCREEN = os.path.join(ROOT, '04_DESIGN_SOURCE/3_Display_7in_3U/STL_for_printing/Display7C_3U_Body.stl')
 em, lm, rm = to_mesh(E), to_mesh(LID), to_mesh(R)
-LAYOUTS = {'A': dict(pi=0, b1=2, screen=5, top=8, title='Layout A (as asked): U9 router + switch, U6-8 screen, U3-5 B1, U1-2 Pi + UPS'),
-           'B': dict(pi=3, b1=0, screen=5, top=8, title='Layout B: U9 router + switch, U6-8 screen, U4-5 Pi + UPS, U1-3 B1')}
+LAYOUTS = {'B': dict(pi=3, b1=0, screen=5, top=8, title='Stack: U9 router + switch, U6-8 screen, U4-5 Pi + UPS, U1-3 B1')}
 def units_for(L):
     return [(f'U{L["pi"] + 1}-{L["pi"] + 2}  Pi enclosure + UPS + lid', [place_panel(em, L['pi'], 2), place_panel(lm, L['pi'], 2)], L['pi'], 2),
             (f'U{L["b1"] + 1}-{L["b1"] + 3}  B1 dock + 2 ears', unit3(DOCK, L['b1'], True), L['b1'], 3),
@@ -158,41 +167,54 @@ for key, L in LAYOUTS.items():
 lines.append('')
 
 # ------------------------------------------------------------------ 0.5 m patch cables
-lines.append('== 0.5 m patch cables (estimates: port positions from the product photos, 38 mm per plug + boot, sharp corners) ==')
+lines.append('== 0.5 m patch cables, all at the back (estimates: port positions from product photos, 38 mm per plug + boot) ==')
 def rk(p, k, n):   # panel -> rack
     return (-p[0], p[1] + k * U + n * U / 2, p[2] - FACE_T)
 def length(pts):
     return sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
-port_x = [scx + dx for dx in (-38.4, -19.2, 0, 19.2, 38.4)]          # switch ports 1..5 across its window
+PLUG = 38.0
+sw_z = FACE_T + PS.SWITCH['d']                                         # switch back face (ports), panel z
+port_x = [scx + dx for dx in (38.4, 19.2, 0, -19.2, -38.4)]          # ports 1..5 seen from the front, switch turned round
 py = jy0 + 13.0
-rp = (rcx + 15.0, iy0 + 10.0, FACE_T + PS.ROUTER['d'])               # router LAN on its back, right of centre
-over = s['top'] + 4.0
-xn = (nt[0] + nt[1]) / 2
-router_cable = [rk(q, 8, 1) for q in (rp, (rp[0], rp[1], rp[2] + 38), (xn, over, rp[2] + 38), (xn, over, -40),
-                                      (port_x[4], py, -40), (port_x[4], py, FACE_T - 35), (port_x[4], py, FACE_T))]
-Lr = length(router_cable)
-rep('PASS' if Lr <= 480 else 'FAIL', 'router LAN (back) -> switch port 5: out the back, behind the switch, over its sleeve, through the notch',
-    f'about {Lr / 1000:.2f} m of your 0.5 m; the router\'s back is at z {rp[2] - FACE_T:.0f}, its plug ends at z {rp[2] + 38 - FACE_T:.0f} of 140')
-JY = C.PCB_TOP + 6.75 - 44.055                                        # Pi Ethernet centre, panel y (enclosure floor at yb)
-pi_jacks = {'near end': C.PI_X1 - 10.25, 'far end': C.PI_X0 + 10.25}
-edge_x = 98.0                                                         # down the right edge: over the screen bezel and the dock collar, not the glass
-cables = dict(router=router_cable)
-for key, L in LAYOUTS.items():
-    best = None
-    for jn, jx in pi_jacks.items():
-        jack = rk((jx, JY, 2.0), L['pi'], 2)
-        p0 = rk((port_x[3], py, FACE_T), 8, 1); p1 = rk((port_x[3], py, FACE_T - 35), 8, 1)
-        p2 = rk((edge_x, py, FACE_T - 35), 8, 1)
-        p3 = (p2[0], jack[1], p2[2]); p4 = (jack[0], jack[1], jack[2] - 38)
-        pts = [p0, p1, p2, p3, p4, jack]
-        Ln = length(pts)
-        straight = 76 + math.dist(p1, p4)
-        rep(('PASS' if Ln <= 480 else 'FAIL') if key == 'B' else 'INFO', f'{key}: switch port 4 -> Pi Ethernet ({jn} of its port row), neat route down the right edge',
-            f'about {Ln / 1000:.2f} m needed' + (' - TOO LONG for 0.5 m' if Ln > 480 else '') + f'; straight down across the screen and printer faces {straight / 1000:.2f} m')
-        if best is None or Ln > best[0]: best = (Ln, pts)
-    cables[f'pi_{key}'] = best[1]
-rep('INFO', 'Pi Ethernet side', 'the Pi 5 Ethernet jack sits about 10 mm from one end of its port row; both ends are checked above, use the longer figure until you look at yours in the enclosure')
-rep('INFO', 'screen touch + power', 'its own 1 m micro-USB cable to a Pi USB port, as in October')
+cables = {}
+worst = 0
+for lab, dx in (('right of centre', 15.0), ('far left', -40.0), ('far right', 40.0)):
+    rp = (rcx + dx, iy0 + 10.0, FACE_T + PS.ROUTER['d'])            # router LAN on its back
+    pts = [rk(q, 8, 1) for q in (rp, (rp[0], rp[1], rp[2] + PLUG), (port_x[4], py, sw_z + PLUG), (port_x[4], py, sw_z))]
+    Lr = length(pts)
+    if lab == 'right of centre': cables['router'] = pts
+    worst = max(worst, Lr)
+    rep('PASS' if Lr <= 480 else 'FAIL', f'router LAN (on its back, {lab}) -> switch port 5 (on its back): straight across behind the panel',
+        f'about {Lr / 1000:.2f} m direct, so about {0.5 - Lr / 1000:.2f} m of your 0.5 m cable to loop neatly behind the router')
+ee = ei['encl']
+z_run = 137.0                                                         # rack z of the run down the back, behind every unit
+best = None
+for jn, (jx, jy) in zip(('jack at one end of the port row', 'jack at the other end'), ee['pi_eth']):
+    jack = rk((jx, jy, ee['jack_face_z']), 3, 2)
+    sp = rk((port_x[3], py, sw_z), 8, 1)
+    pts = [sp, (sp[0], sp[1], sp[2] + PLUG), (sp[0], sp[1], z_run), (sp[0], jack[1], z_run), (jack[0], jack[1], z_run),
+           (jack[0], jack[1], jack[2] + PLUG), jack]
+    Ln = length(pts)
+    rep('PASS' if Ln <= 480 else 'FAIL', f'switch port 4 (back) -> Pi Ethernet (back of the enclosure, {jn}): down the back of the rack',
+        f'about {Ln / 1000:.2f} m of your 0.5 m')
+    if best is None or Ln > best[0]: best = (Ln, pts)
+cables['pi_B'] = best[1]
+zmax = max(p[2] for v in cables.values() for p in v) + 3.0
+rep('PASS' if zmax <= 140.5 else 'FAIL', 'cables and plugs stay inside the 140 mm rack depth', f'deepest {zmax:.0f} mm; the bends just behind the plugs may stand a few mm proud')
+tubes = {}
+for k, pts in cables.items():
+    segs = [trimesh.creation.cylinder(radius=2.8, segment=[np.array(a_), np.array(b2)], sections=10) for a_, b2 in zip(pts[1:-2], pts[2:-1]) if math.dist(a_, b2) > 0.5]
+    tubes[k] = man(trimesh.util.concatenate(segs))
+us = units_for(LAYOUTS['B'])
+bad = []
+for k, tmn in tubes.items():
+    for nm, rr in rack.items():
+        if (tmn ^ rr).volume() > 0.5: bad.append(f'{k} x {nm}')
+    for l_, qs, _, _ in us:
+        if (tmn ^ man(trimesh.util.concatenate(qs))).volume() > 0.5: bad.append(f'{k} x {l_}')
+rep('PASS' if not bad else 'FAIL', 'cable runs (behind the plugs) touch no unit and no part of the rack', '; '.join(bad) or 'all clear')
+rep('INFO', 'screen cables', 'HDMI and micro-USB leave the screen\'s side sockets behind the bezel and run back along the side to the Pi unit just below: about 0.35-0.4 m each (estimate). 0.5 m flat cables reach')
+rep('INFO', 'power', 'router (USB-C on its back), switch adapter, UPS DC-IN, all at the back; the UPS OUT lead goes straight into the adapter (F) USB-C or screw terminal, right next to it at the back')
 json.dump({k: [list(map(float, p)) for p in v] for k, v in cables.items()}, open(os.path.join(OUT, 'cables.json'), 'w'), indent=1)
 lines.append('')
 lines.append('== 320 x 320 bed ==')

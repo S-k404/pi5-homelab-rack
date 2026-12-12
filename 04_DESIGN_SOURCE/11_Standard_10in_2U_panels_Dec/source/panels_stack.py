@@ -13,7 +13,7 @@ import sys
 from build123d import *
 from build123d import Pos, Rot, Cylinder, RectangleRounded, extrude
 from panels import box, cyl_y, floor_slot, wall_slot, vslot_xy, FACE_T
-from panels10 import std_face, REACH, U
+from panels10 import std_face, REACH, U, STD_EAR_X
 
 ROUTER = dict(w=104.0, d=90.0, h=28.0)          # official
 ROUTER_OLD = dict(w=105.0, d=91.3, h=30.0)      # older listing, also must fit
@@ -130,8 +130,11 @@ def switch_1u():
                       outer_x=(sx0, sx1))
 
 
-def router_switch_1u():
-    """U9, 1U: TL-WR1502X sleeve on the left, LS105GP sleeve on the right (side by side frees 3U for the screen)."""
+def router_switch_1u(rear_cables=True):
+    """U9, 1U: TL-WR1502X sleeve on the left, LS105GP sleeve on the right (side by side frees 3U for the screen).
+
+    rear_cables (12 Dec, second change): every cable leaves at the back. The router's ports are on its back already;
+    the switch goes in turned round, ports to the back, and its sleeve is shorter so its port end stands 6 mm proud."""
     face, h = std_face(1)
     yb, yt = -h / 2, h / 2
     body = face
@@ -174,7 +177,7 @@ def router_switch_1u():
     assert wx1 <= REACH
     jy0, jy1 = yb + tb_t, yb + tb_t + jh
     wy1 = jy1 + tb_t
-    DEPTH = 100.0
+    DEPTH = 92.0 if rear_cables else 100.0
     body += box(sx1 - 0.01, wx1, yb, wy1, FACE_T - 0.01, FACE_T + DEPTH)
     body -= box(jx0, jx1, jy0, jy1, FACE_T, FACE_T + DEPTH + 1)
     cx = (jx0 + jx1) / 2
@@ -195,24 +198,73 @@ def router_switch_1u():
         body -= box(cx - 40 + i * 30, cx - 20 + i * 30, yb - 1, jy0 + 1, FACE_T + 20, FACE_T + 80)
     body += _gusset(jx1, 2.5, wy1, yt - wy1 - 0.3, 35)
     # cable notch, open at the top edge of the face, for the router's patch cable to come over the switch sleeve
-    notch = (jx1 - 17.0, jx1 - 1.0, wy1 + 1.0)
-    body -= box(notch[0], notch[1], notch[2], yt + 1, -1, FACE_T + 1)
+    notch = None
+    if not rear_cables:
+        notch = (jx1 - 17.0, jx1 - 1.0, wy1 + 1.0)
+        body -= box(notch[0], notch[1], notch[2], yt + 1, -1, FACE_T + 1)
     s_info = dict(inner=(jx0, jx1, jy0, jy1), depth=DEPTH, window=win, screws=s_scr, notch=notch, top=wy1)
     return body, dict(h=h, yb=yb, router=r_info, switch=s_info)
 
 
-def pi_ups_enclosure_2u():
+def pi_enclosure_rear_2u():
+    """The Pi 5 + AI HAT+ 2 + adapter (F) enclosure from case_ai_hat2, turned round 180 degrees about the vertical axis so
+    its port wall (Pi USB + Ethernet, adapter USB-C + RJ45 + HDMI) is at the back and every cable leaves at the back.
+    The boards, bosses, screws and window are exactly the checked ones, just turned. The old rear wall (vents and the
+    microSD slot) now faces the front, with matching slots through the face, so the microSD card is reachable."""
+    import case_ai_hat2 as C
+    C.configure(C.RACK_HEATSINK_ROOM)
+    face, h = std_face(2)
+    yb = -h / 2
+    turn = Pos(0, 0, C.D) * Rot(0, 180, 0)               # (x, y, z) -> (-x, y, D - z)
+    base = turn * C.case_base(tabs=False)
+    body = face + Pos(0, yb, C.ZO) * base
+    # through the face: the vents and the microSD slot of the (now front) wall
+    for i in range(12):
+        x = C.XI0 + 9 + i * 9.0
+        if x > C.XI1 - 6:
+            break
+        body -= box(-x - 2, -x + 2, yb + C.PCB_TOP + 4, yb + C.YI1 - 6, -1, C.ZO + C.T + 0.5)
+    pc = -(C.PI_X0 + C.PI_X1) / 2
+    sd = (pc - 8, pc + 8, yb + C.T + C.STAND - 4.0, yb + C.T + C.STAND + 0.5)
+    body -= box(sd[0], sd[1], sd[2], sd[3], -1, C.ZO + C.T + 0.5)
+    for side in (-1, 1):
+        for i in range(4):
+            x = side * (C.XI1 + C.T + 9 + i * 8.0)
+            if abs(x) > STD_EAR_X - 11:
+                break
+            body -= vslot_xy(x, 0, h - 26, 4.0)
+    for gx in (C.XI0 - C.T - 3, C.XI1 + C.T):
+        body += extrude(Plane.YZ.offset(gx) * make_face(Polyline(
+            (yb, FACE_T - 0.01), (yb + C.YI1 - 6, FACE_T - 0.01), (yb, FACE_T + 35), close=True)), 3.0)
+    lid = turn * C.case_lid()
+    lid -= box(-200, 200, -20, 20, -1, (FACE_T - C.ZO) + 0.3)
+    lid = Pos(0, yb + C.H_BASE, C.ZO) * lid
+    win = (-C.WIN[1], -C.WIN[0], yb + C.WIN[2], yb + C.WIN[3])     # port window, now in the back wall
+    back_z = C.ZO + C.D                                              # outside of the back wall
+    jy = yb + C.PCB_TOP + 6.75                                       # Pi Ethernet jack centre height
+    info = dict(h=h, yb=yb, back_window=win, back_z=back_z, sd_slot=sd, place=(0, yb, C.ZO),
+                pi_eth=[(-(C.PI_X1 - 10.25), jy), (-(C.PI_X0 + 10.25), jy)], jack_face_z=back_z - 2.0,
+                pi_x=(-C.PI_X1, -C.PI_X0), ad_x=(-C.AD_X1, -C.AD_X0))
+    return body, lid, base, info
+
+
+def pi_ups_enclosure_2u(rear_cables=True):
     """U1-2: the Pi 5 + AI HAT+ 2 enclosure, with the Cuzor UPS standing on its long edge in a channel to the right.
 
     The UPS (about 102 long x 80 tall x 28 thick on edge) slides in from the back, DC-IN end against the face window,
     held by 2 mm top ledges and two optional M3 set screws through the outer wall. Its OUT end is at the back,
     next to the enclosure's rear, for a short lead to the adapter (F) screw terminal."""
     import case_ai_hat2 as C
-    encl, lid, off, info = C.rack_assembly()
+    if rear_cables:
+        encl, lid, _base, info = pi_enclosure_rear_2u()
+    else:
+        encl, lid, off, info = C.rack_assembly()
     h, yb = info['h'], info['yb']
     yt = h / 2
     body = encl
-    cw, ch, cd = 29.5, 81.5, 106.0            # channel: 0.75 mm each side of 28, 1.5 mm over 80, 102 deep + 4
+    # channel: 0.75 mm each side of 28, 1.5 mm over 80; with rear cables 100 deep, so the UPS's back end
+    # (its sockets) stands 2 mm proud of the channel
+    cw, ch, cd = 29.5, 81.5, (100.0 if rear_cables else 106.0)
     t, FT = 3.0, 3.0
     x0 = 70.0                                  # clear of the enclosure wall (60.75) and its gusset (64.25)
     cx0, cx1 = x0 + t, x0 + t + cw
@@ -244,11 +296,14 @@ def pi_ups_enclosure_2u():
         scr.append((yc, zc))
     # floor rib joining the channel to the enclosure wall (stiffness)
     body += box(60.0, x0 + 0.01, yb, yb + 6.0, z0, FACE_T + 60)
-    return body, dict(h=h, yb=yb, channel=(cx0, cx1, fy, top), depth=cd, window=win, screws=scr, x_out=x1), lid
+    out = dict(h=h, yb=yb, channel=(cx0, cx1, fy, top), depth=cd, window=win, screws=scr, x_out=x1)
+    if rear_cables:
+        out['encl'] = info
+    return body, out, lid
 
 
 PARTS = (('U09_Router-Switch-Panel_1U', router_switch_1u, 'TL-WR1502X + LS105GP side by side - 10in 1U'),
-         ('U01-02_Pi5-UPS-Enclosure_2U', lambda: pi_ups_enclosure_2u()[:2], 'Pi 5 AI HAT+ 2 enclosure + Cuzor UPS - 10in 2U'))
+         ('U04-05_Pi5-UPS-Enclosure_2U', lambda: pi_ups_enclosure_2u()[:2], 'Pi 5 AI HAT+ 2 enclosure + Cuzor UPS, ports at the back - 10in 2U'))
 OLD_PARTS = (('U09_Router-UPS-Panel_1U', router_ups_1u), ('U08_Switch-Panel_1U', switch_1u))   # 12 Dec first stack, not used now
 
 if __name__ == '__main__':

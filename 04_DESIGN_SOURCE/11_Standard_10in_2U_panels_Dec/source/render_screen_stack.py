@@ -9,7 +9,7 @@ P = os.path.join(ROOT, '01_PRINT_FILES/9_RACK_STACK_SCREEN_12DEC/1_STL_parts')
 SLIM = os.path.join(ROOT, '04_DESIGN_SOURCE/10_Slim_Cargo_Rack_140mm/STL_for_printing/in_rack_coords')
 U, FT = 44.45, 3.0
 import panels_stack as PS
-cables = json.load(open(sys.argv[3] if len(sys.argv) > 3 else '/tmp/work/r9/parts/cables.json'))  # written by check_screen_stack.py
+cables = json.load(open(sys.argv[3] if len(sys.argv) > 3 else '/tmp/work/r10/parts/cables.json'))  # written by check_screen_stack.py
 def L(f): return trimesh.load(os.path.join(P, f), force='mesh')
 def panel(m, k, n):
     m = m.copy(); m.apply_transform(np.diag([-1, 1, 1, 1])); m.invert(); m.apply_translation([0, k * U + n * U / 2, -FT]); return m
@@ -44,8 +44,8 @@ lid = trimesh.load('/tmp/_lid_assembly.stl', force='mesh')   # the lid where it 
 # device boxes in panel coords (from panels_stack), placed like their panel
 rin = (-108.0, -2.0, -18.83); sin_ = (4.0, 105.0, -18.83)
 def dev_panel(x0, x1, y0, y1, z0, z1, k, n): return bx(-x1, -x0, y0 + k * U + n * U / 2, y1 + k * U + n * U / 2, z0 - FT, z1 - FT)
-def scene(layout):
-    pi, b1 = (3, 0) if layout == 'B' else (0, 2)
+def scene(layout='B'):
+    pi, b1 = 3, 0          # Pi + UPS at U4-5, B1 at U1-3
     rc = (rin[0] + rin[1]) / 2; sc = (sin_[0] + sin_[1]) / 2
     S = [(frame, '#a7adb4')]
     S += [(panel(encl, pi, 2), '#4f9fe0'), (panel(lid, pi, 2), '#3d7fb8')]
@@ -53,8 +53,8 @@ def scene(layout):
     S += [(m, '#59a14f') for m in unit3('U06-08_Screen-7in-Body_3U__x1__PLA.stl', 5, False)]
     S += [(panel(rsp, 8, 1), '#b07aa1')]
     S += [(dev_panel(rc - 52, rc + 52, rin[2] + 0.1, rin[2] + 28, 3.1, 93, 8, 1), '#f2f2f2'),     # router, white
-          (dev_panel(sc - 49.9, sc + 49.9, sin_[2] + 0.1, sin_[2] + 25, 3.1, 101, 8, 1), '#2b2b2b'),  # switch, dark metal
-          (dev_panel(73.75, 101.75, -41.0, 39.0, 3.1, 105, pi, 2), '#202020'),                      # UPS on edge
+          (dev_panel(sc - 49.9, sc + 49.9, sin_[2] + 0.1, sin_[2] + 25, 3.1, 101, 8, 1), '#2b2b2b'),  # switch, turned round: ports at the back
+          (dev_panel(73.75, 101.75, -41.0, 39.0, 3.1, 105, pi, 2), '#202020'),                      # UPS on edge, sockets at the back
           (bx(-82.5, 82.5, 6.5 * U - 53.5, 6.5 * U + 53.5, -0.5, 7), '#0c1424'),    # screen glass
           (bx(-66, 66, b1 * U + 1.5 * U - 45.5, b1 * U + 1.5 * U + 45.5, 4, 66), '#f4f4f4')]        # B1 printer
     S += [(tube(cables['router']), '#1f6fff'), (tube(cables['pi_' + layout]), '#ffc21a')]
@@ -83,33 +83,32 @@ def render(ax, S, az, el, T=None, light=(0.4, 0.8, -0.6), alpha=1.0):
     ax.set_aspect('equal'); ax.autoscale_view(); ax.axis('off')
 # camera: looks along +z of the view frame. Rack front faces -z, so az=180 looks at the front; flip x for a non-mirrored picture
 FLIP = np.diag([-1, 1, 1, 1])    # rack +x is LEFT seen from the front; the screen frame is (right, up, away)
-labelsB = [('U9  router + switch (0.5 m cable over the switch)', 8.5), ('U6-8  7-inch screen', 7), ('U4-5  Pi 5 + AI HAT+ 2, UPS beside it', 4.5), ('U1-3  NIIMBOT B1 dock', 2)]
-labelsA = [('U9  router + switch', 8.5), ('U6-8  7-inch screen', 7), ('U3-5  NIIMBOT B1 dock', 4), ('U1-2  Pi 5 + UPS', 1.5)]
+labels = [('U9  router + switch, ports at the back', 8.5), ('U6-8  7-inch screen', 7), ('U4-5  Pi 5 + AI HAT+ 2, UPS beside it', 4.5), ('U1-3  NIIMBOT B1 dock', 2)]
 fig, axs = plt.subplots(1, 2, figsize=(13, 8.5))
-for ax, lay, lab, t in ((axs[0], 'B', labelsB, 'Pi in the middle (U4-5): both 0.5 m cables reach neatly'),
-                        (axs[1], 'A', labelsA, 'Pi at the bottom (U1-2): Pi cable needs ~0.51-0.54 m down the side')):
-    render(ax, scene(lay), 0, 0, T=FLIP)
-    for s, u in lab: ax.text(150, u * U, s, fontsize=8, va='center')
-    ax.set_xlim(-150, 360); ax.set_title(t, fontsize=10)
-fig.suptitle('10-inch Slim Cargo rack, front view. Blue: router to switch. Yellow: switch to Pi.', fontsize=11)
-fig.savefig(os.path.join(OUT, 'R1_front_two-layouts.png'), dpi=120, bbox_inches='tight'); plt.close(fig)
+render(axs[0], scene(), 0, 0, T=FLIP)
+for s_, u in labels: axs[0].text(150, u * U, s_, fontsize=8, va='center')
+axs[0].set_xlim(-150, 360); axs[0].set_title('Front: no cables, only the faces, lights and the microSD slot', fontsize=10)
+render(axs[1], scene(), 180, 0, T=FLIP)
+axs[1].set_title('Back: every cable. Blue router to switch, yellow switch to Pi', fontsize=10)
+fig.suptitle('10-inch Slim Cargo rack with every cable at the back. Pi in the middle so both 0.5 m cables reach.', fontsize=11)
+fig.savefig(os.path.join(OUT, 'R1_front-and-back.png'), dpi=120, bbox_inches='tight'); plt.close(fig)
 fig, ax = plt.subplots(figsize=(10, 11))
-render(ax, scene('B'), 32, -20, T=FLIP)
-ax.set_title('Rack stack with the screen, 3/4 view (Pi in the middle)', fontsize=11)
+render(ax, scene(), 32, -20, T=FLIP)
+ax.set_title('Rack stack with the screen, 3/4 front view: clean front, cables all behind', fontsize=11)
 fig.savefig(os.path.join(OUT, 'R2_three-quarter.png'), dpi=120, bbox_inches='tight'); plt.close(fig)
 fig, ax = plt.subplots(figsize=(10, 11))
-render(ax, scene('B'), 212, -18, T=FLIP)
-ax.set_title('From the back: router ports, the blue cable going over the switch, UPS channel', fontsize=11)
+render(ax, scene(), 212, -18, T=FLIP)
+ax.set_title('From the back: router and switch ports, Pi ports, UPS sockets and both 0.5 m cables', fontsize=11)
 fig.savefig(os.path.join(OUT, 'R3_back-three-quarter.png'), dpi=120, bbox_inches='tight'); plt.close(fig)
 # ---------------- suitcase: generic 55 x 40 x 23 cm carry-on, inside 51 x 36 x 21, clamshell (two halves of 10.5 cm)
 IL, IW, IH, WALL = 510.0, 360.0, 210.0, 12.0
 half = IH / 2
-S = scene('B')
+S = scene()
 allv = np.concatenate([m.vertices for m, _ in S]); lo, hi = allv.min(0), allv.max(0)
 FOAM = 12.0
-# rack on its back: rack y -> suitcase X (length), rack x -> suitcase Y, rack z (back = +z) -> down
-T = np.eye(4); T[:3, :3] = [[0, 1, 0], [1, 0, 0], [0, 0, -1]]
-cx = (IL - (hi[1] - lo[1])) / 2 - lo[1]; cy = (IW - (hi[0] - lo[0])) / 2 - lo[0]; cz = FOAM + hi[2]
+# rack on its FRONT (the back has the plugs): rack y -> suitcase X (length), rack x -> -Y, rack z (back = +z) -> up
+T = np.eye(4); T[:3, :3] = [[0, 1, 0], [-1, 0, 0], [0, 0, 1]]
+cx = (IL - (hi[1] - lo[1])) / 2 - lo[1]; cy = (IW - (hi[0] - lo[0])) / 2 + hi[0]; cz = FOAM - lo[2]
 T[:3, 3] = [cx, cy, cz]
 size = hi - lo
 shell = [bx(-WALL, IL + WALL, -WALL, IW + WALL, -WALL, 0), bx(-WALL, 0, -WALL, IW + WALL, 0, half), bx(IL, IL + WALL, -WALL, IW + WALL, 0, half),
@@ -132,10 +131,10 @@ for m, c in S:
     q = m.copy(); q.apply_transform(T); SS.append((q, c))
 fig, ax = plt.subplots(figsize=(12, 9))
 render(ax, SS, 12, -38, T=np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]], float))
-rack_h = size[2] + 0  # depth incl. front plugs
+rack_h = size[2] + 0  # depth incl. back plugs
 txt = (f'Generic carry-on clamshell (about 55 x 40 x 23 cm outside, 51 x 36 x 21 cm inside). '
-       f'The rack lies on its back on {FOAM:.0f} mm foam: {size[1]:.0f} x {size[0]:.0f} mm, {size[2]:.0f} mm tall with the front plugs and cable loops.\n'
-       f'Room left: {IL - size[1]:.0f} mm along the length, {IW - size[0]:.0f} mm across, and {IH - size[2] - FOAM:.0f} mm between the front plugs and the shut lid for soft foam.')
+       f'The rack lies face down on {FOAM:.0f} mm foam: {size[1]:.0f} x {size[0]:.0f} mm, {size[2]:.0f} mm tall with the back plugs and cable loops.\n'
+       f'Room left: {IL - size[1]:.0f} mm along the length, {IW - size[0]:.0f} mm across, and {IH - size[2] - FOAM:.0f} mm between the back plugs and the shut lid for soft foam.')
 ax.set_title('Slim rack packed in a carry-on suitcase (lid open, near wall cut low to see in)\n' + txt, fontsize=9)
 fig.savefig(os.path.join(OUT, 'R4_in-carry-on-suitcase.png'), dpi=120, bbox_inches='tight'); plt.close(fig)
 print('rack size x,y,z', size.round(1), 'lo', lo.round(1), 'hi', hi.round(1))

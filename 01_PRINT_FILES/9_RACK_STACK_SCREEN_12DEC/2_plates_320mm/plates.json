@@ -152,12 +152,12 @@
    ]
   ],
   "note": "Pi + UPS enclosure. Test-fit the Pi 5, AI HAT+ 2, adapter (F) and slide the UPS into its channel.",
-  "g": 221,
-  "h": 11.3,
+  "g": 218,
+  "h": 11.2,
   "mat": "PETG",
   "size": [
    254.0,
-   109.0,
+   103.0,
    88.1
   ],
   "ok": true,
@@ -276,13 +276,13 @@
    ]
   ],
   "note": "Router + switch panel, face down. Slide both in from the back, bolt it at U9.",
-  "g": 150,
-  "h": 7.8,
+  "g": 144,
+  "h": 7.4,
   "mat": "PETG",
   "size": [
    254.0,
    43.7,
-   103.0
+   95.0
   ],
   "ok": true,
   "objects": 1

@@ -126,6 +126,31 @@ rep('PASS' if vol(E, box(sd[0] + 0.5, sd[1] - 0.5, sd[2] + 0.5, sd[3] - 0.5, -0.
 rep('PASS' if vol(E, LID) < 0.5 else 'FAIL', 'lid (turned with the case) clears the enclosure, the face and the UPS channel')
 lines.append('')
 
+# ------------------------------------------------------------------ UPS bay blank (round 12)
+lines.append('== UPS bay blank: slides into the UPS channel when the UPS is out ==')
+BL, bli = PS.ups_blank(ei)
+BLP, _ = PS.ups_blank_print(ei)
+nm_b = 'U04-05_UPS-Bay-Blank'
+rep('PASS' if BLP.is_valid and len(BLP.solids()) == 1 else 'FAIL', f'{nm_b}: one valid solid')
+export_stl(BLP, os.path.join(OUT, f'{nm_b}__x1__PETG.stl'), tolerance=0.02, angular_tolerance=0.15)
+mb = Mesher(unit=Unit.MM); mb.add_shape(BLP, linear_deflection=0.02, angular_deflection=0.15); mb.write(os.path.join(OUT, f'{nm_b}__x1__PETG.3mf'))
+BLP.label = 'UPS bay blank'; export_step(BLP, os.path.join(DS, 'STEP_for_Onshape', f'{nm_b}.step'))
+rep('PASS' if vol(E, BL) < 0.5 else 'FAIL', 'blank in place touches nothing of the enclosure (channel walls, floor, ledges, face lip)', f'overlap {vol(E, BL):.2f} mm3')
+x0b, x1b, y0b, y1b, _, z1b = bli['outline']; cx0_, cx1_, fy_, top_ = ei['channel']
+rep('PASS' if abs((x0b - cx0_) - 0.75) < 0.01 and abs((cx1_ - x1b) - 0.75) < 0.01 and y1b <= top_ - 1.4 else 'FAIL',
+    'blank fits the channel like the UPS: 28 x 80 in 29.5 x 81.5', f'{x0b - cx0_:.2f} mm each side, {top_ - y1b:.2f} mm under the ledges')
+w = ei['window']; pl = bli['plug']
+rep('PASS' if all(abs(g - 0.25) < 0.01 for g in (pl[0] - w[0], w[1] - pl[1], pl[2] - w[2], w[3] - pl[3])) else 'FAIL',
+    'face plug fills the face window with 0.25 mm all round', f'plug {pl[1] - pl[0]:.1f} x {pl[3] - pl[2]:.1f} in a {w[1] - w[0]:.1f} x {w[3] - w[2]:.1f} window')
+bb_ = BL.bounding_box()
+rep('PASS' if abs(bb_.min.Z) < 0.01 and abs(bb_.max.Z - (FACE_T + ei['depth'])) < 0.01 else 'FAIL', 'plug front flush with the face, back plate flush with the channel end',
+    f'z {bb_.min.Z:.2f}..{bb_.max.Z:.2f}')
+hit = all(vol(BL, box(bli['side_plate_x'][0] + 0.05, bli['side_plate_x'][1] - 0.05, yc - 1, yc + 1, zc - 1, zc + 1)) > 2 for yc, zc in ei['screws'])
+rep('PASS' if hit else 'FAIL', 'the 2 optional M3 set screws land on the blank\'s side plate, so they hold it too')
+bbp = BLP.bounding_box()
+rep('PASS' if max(bbp.size.X, bbp.size.Y) <= 310 else 'FAIL', 'blank prints lying on its side plate, no supports', f'{bbp.size.X:.0f} x {bbp.size.Y:.0f} x {bbp.size.Z:.0f}, about {BLP.volume * 1.27 / 1000:.0f} g PETG solid')
+lines.append('')
+
 # ------------------------------------------------------------------ rack placement, both layouts
 SLIM = os.path.join(ROOT, '04_DESIGN_SOURCE', '10_Slim_Cargo_Rack_140mm', 'STL_for_printing', 'in_rack_coords')
 rack = {os.path.basename(f)[:-4]: man(trimesh.load(f, force='mesh')) for f in sorted(glob.glob(os.path.join(SLIM, '*.stl')))}
@@ -168,7 +193,7 @@ for key, L in LAYOUTS.items():
 lines.append('')
 
 # ------------------------------------------------------------------ every cable, all at the back
-lines.append('== Every cable, all at the back (estimates: port positions from product photos, 38 mm per plug + boot) ==')
+lines.append('== Every cable, all at the back (estimates: port positions from product photos; UGREEN Cat 6 shielded: 45 mm straight plug + boot, then bends of 25 mm radius) ==')
 lines.append('      The Pi runs on PoE: switch port 4 (PoE+) -> the Waveshare adapter (F) RJ45, and the adapter feeds the Pi through')
 lines.append('      its USB-C plug in the Pi\'s USB-C socket. The adapter\'s 2.5G port carries data only over its 16-pin PCIe cable, and')
 lines.append('      the AI HAT+ 2 uses the Pi\'s one PCIe socket, so the Pi\'s network goes through its own Ethernet port: switch port 3.')
@@ -176,36 +201,40 @@ def rk(p, k, n):   # panel -> rack
     return (-p[0], p[1] + k * U + n * U / 2, p[2] - FACE_T)
 def length(pts):
     return sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
-PLUG = 38.0
+PLUG = 45.0                                                            # UGREEN Cat 6 shielded straight plug + boot (estimate)
+BEND_R, OD = 25.0, 6.0                                                 # 4 x OD bend, cable 6 mm (estimate); cable_scale.py fillets them
 sw_z = FACE_T + PS.SWITCH['d']                                         # switch back face (ports), panel z
 port_x = [scx + dx for dx in (38.4, 19.2, 0, -19.2, -38.4)]          # ports 1..5 seen from the front, switch turned round
 py = jy0 + 13.0
 cables, kinds = {}, {}
 for lab, dx in (('right of centre', 15.0), ('far left', -40.0), ('far right', 40.0)):
     rp = (rcx + dx, iy0 + 10.0, FACE_T + PS.ROUTER['d'])            # router LAN on its back
-    pts = [rk(q, 8, 1) for q in (rp, (rp[0], rp[1], rp[2] + PLUG), (port_x[4], py, sw_z + PLUG), (port_x[4], py, sw_z))]
+    zt = sw_z + PLUG + BEND_R                                       # U-turn over the top of the deeper (switch) plug
+    pts = [rk(q, 8, 1) for q in (rp, (rp[0], rp[1], rp[2] + PLUG), (rp[0], rp[1], zt), (port_x[4], py, zt), (port_x[4], py, sw_z + PLUG), (port_x[4], py, sw_z))]
     Lr = length(pts)
     if lab == 'right of centre': cables['E1_router-to-switch'] = pts
-    rep('PASS' if Lr <= 480 else 'FAIL', f'E1 router LAN (on its back, {lab}) -> switch port 5 (uplink, on its back): straight across behind the panel',
+    rep('PASS' if Lr <= 480 else 'FAIL', f'E1 router LAN (on its back, {lab}) -> switch port 5 (uplink, on its back): a U-turn behind the plugs',
         f'about {Lr / 1000:.2f} m direct; loop the other {0.5 - Lr / 1000:.2f} m of your 0.5 m cable neatly behind the router')
 ee = ei['encl']
 jy = ee['pi_eth'][0][1]
 ad_rj = (-(C.AD_X1 - 30.25), jy)                                      # adapter (F) RJ45: 22.0..38.5 from its plug edge (drawing)
 jz = ee['jack_face_z']
-def drop(port_i, jack_xy, z_run, label):
+DIP = 11.5                                                             # E3 crosses under the end of E2, then rises gently to its jack
+def drop(port_i, jack_xy, z_run, label, dip=0.0):
     jack = rk((jack_xy[0], jack_xy[1], jz), 3, 2)
     sp = rk((port_x[port_i], py, sw_z), 8, 1)
-    pts = [sp, (sp[0], sp[1], sp[2] + PLUG), (sp[0], sp[1], z_run), (sp[0], jack[1], z_run), (jack[0], jack[1], z_run),
+    pts = [sp, (sp[0], sp[1], sp[2] + PLUG), (sp[0], sp[1], z_run), (sp[0], jack[1] - dip, z_run), (jack[0], jack[1], z_run),
            (jack[0], jack[1], jack[2] + PLUG), jack]
     return pts, length(pts)
-pts, Ln = drop(3, ad_rj, 137.0, 'E2')
+Z_RUN = sw_z - FACE_T + PLUG + BEND_R                                 # rack z of the run behind the deepest plug + one bend
+pts, Ln = drop(3, ad_rj, Z_RUN, 'E2')
 cables['E2_switch-PoE-to-adapter-F'] = pts
 rep('PASS' if Ln <= 480 else 'FAIL', 'E2 switch port 4 (PoE+) -> Waveshare adapter (F) RJ45, back of the Pi enclosure: almost straight down the back',
     f'about {Ln / 1000:.2f} m of a 0.5 m cable; this one powers the Pi')
 worst = None
 for jn, jxy in zip(('Pi jack at one end of its port row', 'at the other end'), ee['pi_eth']):
-    pts, Ln = drop(2, jxy, 131.0, 'E3')
-    rep('PASS' if Ln <= 480 else 'FAIL', f'E3 switch port 3 -> the Pi\'s own Ethernet ({jn}): down the back, 6 mm in front of E2, then across',
+    pts, Ln = drop(2, jxy, Z_RUN, 'E3', DIP)
+    rep('PASS' if Ln <= 480 else 'FAIL', f'E3 switch port 3 -> the Pi\'s own Ethernet ({jn}): down the back beside E2, under the end of E2, then across',
         f'about {Ln / 1000:.2f} m of a 0.5 m cable; this one is the Pi\'s network')
     if worst is None or Ln > worst[0]: worst = (Ln, pts)
 cables['E3_switch-to-Pi-Ethernet'] = worst[1]
@@ -223,8 +252,8 @@ for k, txt in (('P1_UPS-power-in', 'P1 UPS power cable (wall adapter -> UPS DC-I
                ('P3_router-power', 'P3 router power (USB-C charger -> TL-WR1502X USB-C at its back): down the left-hand back corner, out low')):
     inside = length(cables[k][:-1])
     rep('PASS', txt, f'{inside / 1000:.2f} m inside the rack to the bottom of the back; the adapter or charger stays outside the rack')
-zmax = max(p[2] for k, v in cables.items() if k.startswith('E') for p in v) + 3.0
-rep('PASS' if zmax <= 140.5 else 'FAIL', 'data cables and plugs stay inside the 140 mm rack depth', f'deepest {zmax:.0f} mm; the bends just behind the plugs may stand a few mm proud')
+zmax = max(p[2] for k, v in cables.items() if k.startswith('E') for p in v) + OD / 2
+rep('INFO', 'how deep the straight shielded cables reach (to-scale check with real bends: VERIFICATION_cables-to-scale_12Dec.txt)', f'deepest {zmax:.0f} mm behind the front rails: {zmax - 140:.0f} mm out of the back of the 140 mm frame')
 tubes = {}
 for k, pts in cables.items():
     inner = pts[1:-2] if k.startswith('E') else pts[1:-1]

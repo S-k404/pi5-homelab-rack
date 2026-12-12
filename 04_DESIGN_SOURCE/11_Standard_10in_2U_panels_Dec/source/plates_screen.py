@@ -20,6 +20,7 @@ SRC = {
  'screen': ('U06-08_Screen-7in-Body_3U__x1__PLA.stl', None, 'PLA', 0.15),
  'clip': ('U06-08_Screen-Clip__x4__PLA.stl', None, 'PLA', 0.30),
  'panel': ('U09_Router-Switch-Panel_1U__x1__PETG.stl', None, 'PETG', 0.20),
+ 'blank': ('U04-05_UPS-Bay-Blank__x1__PETG.stl', None, 'PETG', 0.15),
 }
 DENS = {'PETG': 1.27, 'PLA': 1.24}
 def load(key):
@@ -55,6 +56,7 @@ PLATES = [
  ('P15_frame-top-1U-and-handles', [('top1U', 1), ('handle', 2)], 'Second 1U top side and both handles.'),
  ('P16_frame-cap_1of2', [('cap', 1)], 'Cap half.'),
  ('P17_frame-cap_2of2', [('cap', 1)], 'Cap half. Join the halves, screw the cap and handles on: done.'),
+ ('P18_U04-05_UPS-bay-blank_OPTIONAL', [('blank', 1)], 'Only if the UPS is out: slide the blank into the UPS channel from the back, vents to the front. Lying on its side plate, no supports.'),
 ]
 def pack(meshes):
     # simple shelf packing, largest first, inside BED - 2*MARGIN

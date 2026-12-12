@@ -350,5 +350,25 @@
   ],
   "ok": true,
   "objects": 1
+ },
+ {
+  "plate": "P18_U04-05_UPS-bay-blank_OPTIONAL",
+  "items": [
+   [
+    "blank",
+    1
+   ]
+  ],
+  "note": "Only if the UPS is out: slide the blank into the UPS channel from the back, vents to the front. Lying on its side plate, no supports.",
+  "g": 39,
+  "h": 2.2,
+  "mat": "PETG",
+  "size": [
+   103.0,
+   80.0,
+   28.0
+  ],
+  "ok": true,
+  "objects": 1
  }
 ]

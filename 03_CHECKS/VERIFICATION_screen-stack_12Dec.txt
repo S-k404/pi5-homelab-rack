@@ -45,6 +45,15 @@ PASS  no port window in the face any more (closed, vented)
 PASS  microSD slot now opens through the face (card reachable from the front)  (16 x 4.5)
 PASS  lid (turned with the case) clears the enclosure, the face and the UPS channel
 
+== UPS bay blank: slides into the UPS channel when the UPS is out ==
+PASS  U04-05_UPS-Bay-Blank: one valid solid
+PASS  blank in place touches nothing of the enclosure (channel walls, floor, ledges, face lip)  (overlap 0.00 mm3)
+PASS  blank fits the channel like the UPS: 28 x 80 in 29.5 x 81.5  (0.75 mm each side, 1.50 mm under the ledges)
+PASS  face plug fills the face window with 0.25 mm all round  (plug 23.0 x 73.0 in a 23.5 x 73.5 window)
+PASS  plug front flush with the face, back plate flush with the channel end  (z 0.00..103.00)
+PASS  the 2 optional M3 set screws land on the blank's side plate, so they hold it too
+PASS  blank prints lying on its side plate, no supports  (103 x 80 x 28, about 39 g PETG solid)
+
 PASS  screen body put in its rack frame: bezel at the rails, 214 wide, 30 deep  (z -3.0..27.0)
 
 == Stack: U9 router + switch, U6-8 screen, U4-5 Pi + UPS, U1-3 B1: in the Slim Cargo rack ==
@@ -58,20 +67,20 @@ PASS  B U9    router + switch panel: no clash with the rack  (deepest z 92 of 14
 PASS  B U9    router + switch panel: inside its U span  (y 356.0..399.7 in 355.6..400.1)
 PASS  B: no two units touch  (all clear)
 
-== Every cable, all at the back (estimates: port positions from product photos, 38 mm per plug + boot) ==
+== Every cable, all at the back (estimates: port positions from product photos; UGREEN Cat 6 shielded: 45 mm straight plug + boot, then bends of 25 mm radius) ==
       The Pi runs on PoE: switch port 4 (PoE+) -> the Waveshare adapter (F) RJ45, and the adapter feeds the Pi through
       its USB-C plug in the Pi's USB-C socket. The adapter's 2.5G port carries data only over its 16-pin PCIe cable, and
       the AI HAT+ 2 uses the Pi's one PCIe socket, so the Pi's network goes through its own Ethernet port: switch port 3.
-PASS  E1 router LAN (on its back, right of centre) -> switch port 5 (uplink, on its back): straight across behind the panel  (about 0.13 m direct; loop the other 0.37 m of your 0.5 m cable neatly behind the router)
-PASS  E1 router LAN (on its back, far left) -> switch port 5 (uplink, on its back): straight across behind the panel  (about 0.19 m direct; loop the other 0.31 m of your 0.5 m cable neatly behind the router)
-PASS  E1 router LAN (on its back, far right) -> switch port 5 (uplink, on its back): straight across behind the panel  (about 0.11 m direct; loop the other 0.39 m of your 0.5 m cable neatly behind the router)
-PASS  E2 switch port 4 (PoE+) -> Waveshare adapter (F) RJ45, back of the Pi enclosure: almost straight down the back  (about 0.30 m of a 0.5 m cable; this one powers the Pi)
-PASS  E3 switch port 3 -> the Pi's own Ethernet (Pi jack at one end of its port row): down the back, 6 mm in front of E2, then across  (about 0.40 m of a 0.5 m cable; this one is the Pi's network)
-PASS  E3 switch port 3 -> the Pi's own Ethernet (at the other end): down the back, 6 mm in front of E2, then across  (about 0.37 m of a 0.5 m cable; this one is the Pi's network)
+PASS  E1 router LAN (on its back, right of centre) -> switch port 5 (uplink, on its back): a U-turn behind the plugs  (about 0.20 m direct; loop the other 0.30 m of your 0.5 m cable neatly behind the router)
+PASS  E1 router LAN (on its back, far left) -> switch port 5 (uplink, on its back): a U-turn behind the plugs  (about 0.26 m direct; loop the other 0.24 m of your 0.5 m cable neatly behind the router)
+PASS  E1 router LAN (on its back, far right) -> switch port 5 (uplink, on its back): a U-turn behind the plugs  (about 0.18 m direct; loop the other 0.32 m of your 0.5 m cable neatly behind the router)
+PASS  E2 switch port 4 (PoE+) -> Waveshare adapter (F) RJ45, back of the Pi enclosure: almost straight down the back  (about 0.36 m of a 0.5 m cable; this one powers the Pi)
+PASS  E3 switch port 3 -> the Pi's own Ethernet (Pi jack at one end of its port row): down the back beside E2, under the end of E2, then across  (about 0.48 m of a 0.5 m cable; this one is the Pi's network)
+PASS  E3 switch port 3 -> the Pi's own Ethernet (at the other end): down the back beside E2, under the end of E2, then across  (about 0.44 m of a 0.5 m cable; this one is the Pi's network)
 PASS  P1 UPS power cable (wall adapter -> UPS DC-IN at the back of U4-5): straight back, down the right-hand back corner, out low  (0.19 m inside the rack to the bottom of the back; the adapter or charger stays outside the rack)
 PASS  P2 switch power (53.5 V adapter -> LS105GP DC jack at its back): down the right-hand back corner, out low  (0.39 m inside the rack to the bottom of the back; the adapter or charger stays outside the rack)
 PASS  P3 router power (USB-C charger -> TL-WR1502X USB-C at its back): down the left-hand back corner, out low  (0.40 m inside the rack to the bottom of the back; the adapter or charger stays outside the rack)
-PASS  data cables and plugs stay inside the 140 mm rack depth  (deepest 140 mm; the bends just behind the plugs may stand a few mm proud)
+INFO  how deep the straight shielded cables reach (to-scale check with real bends: VERIFICATION_cables-to-scale_12Dec.txt)  (deepest 171 mm behind the front rails: 31 mm out of the back of the 140 mm frame)
 PASS  every cable run (behind the plugs) touches no unit, no part of the rack and no other cable  (all clear)
 INFO  screen cables  (flat HDMI from the adapter (F) HDMI port (back of U4-5) and micro-USB from a Pi USB port go up the back and in to the screen's side sockets behind the bezel: about 0.35-0.4 m each (estimate); 0.5 m cables reach)
 INFO  internet in  (upstream Ethernet -> router WAN on its back, down the left-hand back corner with the router power)
@@ -80,4 +89,4 @@ INFO  internet in  (upstream Ethernet -> router WAN on its back, down the left-h
 PASS  U09_Router-Switch-Panel_1U fits the 310 x 310 printable area  (254 x 43.7 x 95)
 PASS  U04-05_Pi5-UPS-Enclosure_2U fits the 310 x 310 printable area  (254 x 88.1 x 103)
 
-54 PASS, 0 FAIL
+60 PASS, 0 FAIL

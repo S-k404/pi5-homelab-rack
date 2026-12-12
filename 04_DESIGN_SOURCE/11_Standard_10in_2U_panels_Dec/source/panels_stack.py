@@ -302,6 +302,48 @@ def pi_ups_enclosure_2u(rear_cables=True):
     return body, out, lid
 
 
+
+def ups_blank(ch=None):
+    """Slot-in blank for the UPS bay of U4-5, for when the Cuzor UPS is out. It slides into the channel from the back
+    exactly like the UPS (28 x 80 outline, the same 0.75 mm play each side), a plug fills the face window flush with
+    the face (0.25 mm gap all round) and carries vent slots like the other faces, and the 2 mm top ledges keep it down.
+    Open box: front flange + face plug, back plate with a finger slot to pull it out, top and bottom rails, and a full
+    side plate on the outer side where the two optional M3 set screws press. Returns (part in assembly position, info).
+    Print it lying on that side plate: no supports (the face plug bridges 2.25 mm)."""
+    if ch is None:
+        ch = pi_ups_enclosure_2u()[1]
+    cx0, cx1, fy, top = ch['channel']
+    w0, w1, wy0, wy1 = ch['window']
+    cd = ch['depth']
+    PLAY, WGAP, t, tf = 0.75, 0.25, 1.6, 2.5
+    x0, x1 = cx0 + PLAY, cx1 - PLAY                     # 28.0 wide
+    y0, y1 = fy, fy + UPS['h'] * 0 + 80.0               # sits on the channel floor, 80 tall like the UPS
+    z0, z1 = FACE_T, FACE_T + cd                        # face back to the channel's back end
+    b = box(x0, x1, y0, y1, z0, z0 + tf)                                      # front flange (bears on the 3 mm face lip)
+    b += box(w0 + WGAP, w1 - WGAP, wy0 + WGAP, wy1 - WGAP, 0.0, z0 + 0.01)     # face plug, flush with the face
+    b += box(x0, x1, y0, y1, z1 - t, z1)                                      # back plate
+    b += box(x0, x1, y0, y0 + t, z0, z1)                                      # bottom rail
+    b += box(x0, x1, y1 - t, y1, z0, z1)                                      # top rail (under the 2 mm ledges)
+    b += box(x1 - t, x1, y0, y1, z0, z1)                                      # outer side plate (set screws press here)
+    # vents through the plug and flange, 4 mm like the other faces
+    xs = [(w0 + w1) / 2 + d for d in (-6.0, 0.0, 6.0)]
+    for xc in xs:
+        b -= box(xc - 2.0, xc + 2.0, wy0 + 10.0, wy1 - 10.0, -1.0, z0 + tf + 1.0)
+    # finger slot in the back plate
+    b -= box((x0 + x1) / 2 - 7.0, (x0 + x1) / 2 + 7.0, y0 + 30.0, y0 + 50.0, z1 - t - 1.0, z1 + 1.0)
+    info = dict(outline=(x0, x1, y0, y1, 0.0, z1), plug=(w0 + WGAP, w1 - WGAP, wy0 + WGAP, wy1 - WGAP), play=PLAY, gap=WGAP,
+                side_plate_x=(x1 - t, x1), vents=xs)
+    return b, info
+
+
+def ups_blank_print(ch=None):
+    """The blank turned to print: outer side plate on the bed (z = 0), long side along x."""
+    b, info = ups_blank(ch)
+    x0, x1, y0, y1, _, z1 = info['outline']
+    p = Rot(0, 90, 0) * Pos(-x1, -(y0 + y1) / 2, -z1 / 2) * b      # outer side (x1) -> bed
+    bb = p.bounding_box()
+    return Pos(-bb.min.X, -bb.min.Y, -bb.min.Z) * p, info
+
 PARTS = (('U09_Router-Switch-Panel_1U', router_switch_1u, 'TL-WR1502X + LS105GP side by side - 10in 1U'),
          ('U04-05_Pi5-UPS-Enclosure_2U', lambda: pi_ups_enclosure_2u()[:2], 'Pi 5 AI HAT+ 2 enclosure + Cuzor UPS, ports at the back - 10in 2U'))
 OLD_PARTS = (('U09_Router-UPS-Panel_1U', router_ups_1u), ('U08_Switch-Panel_1U', switch_1u))   # 12 Dec first stack, not used now

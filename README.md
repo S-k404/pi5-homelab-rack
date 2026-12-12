@@ -43,7 +43,8 @@ The whole build is checked on the 3D models (calculations, not physical tests). 
 
 Two 2U panels for the current build, made for **any** standard 10-inch rack rather than only the 9U one: a Pi 5 stack
 panel (Pi 5 + AI HAT+ 2 + Argon 30 mm cooler, Waveshare adapter (F) beside it) and a TP-Link TL-WR1502X + Cuzor UPS
-panel. Together they take 4U. Print files: [`01_PRINT_FILES/6_STANDARD_10in_2U_DEC/`](01_PRINT_FILES/6_STANDARD_10in_2U_DEC/);
+panel (4U together), plus a Pi 5 case for the AI HAT+ 2 on its own 2U tray. All three fit the Slim Cargo 140 mm rack
+at any 2U position. Print files: [`01_PRINT_FILES/6_STANDARD_10in_2U_DEC/`](01_PRINT_FILES/6_STANDARD_10in_2U_DEC/);
 source: [`04_DESIGN_SOURCE/11_Standard_10in_2U_panels_Dec/`](04_DESIGN_SOURCE/11_Standard_10in_2U_panels_Dec/);
 checks: [`03_CHECKS/VERIFICATION_standard-10in-2U-panels_12Dec.txt`](03_CHECKS/VERIFICATION_standard-10in-2U-panels_12Dec.txt).
 The rest of this page is the October 9U build.

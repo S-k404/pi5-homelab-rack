@@ -18,6 +18,9 @@ from build123d import *
 import trimesh, numpy as np
 from shapely.geometry import Polygon
 import panels10 as P10
+import case_ai_hat2 as C
+from panels import box, FACE_T
+from manifold3d import Manifold, Mesh
 
 ROOT = os.path.abspath(sys.argv[1])
 DS = os.path.join(ROOT, '04_DESIGN_SOURCE', '11_Standard_10in_2U_panels_Dec')
@@ -30,6 +33,7 @@ BED = 256.0
 PARTS = [
     ('pi5-stack-10in-2u', P10.pi_panel_std, 'S1_Pi5_Stack_2U_10in__x1__PETG', 'PlateS1'),
     ('router-ups-10in-2u', P10.router_ups_panel_std, 'S2_Router_UPS_2U_10in__x1__PETG', 'PlateS2'),
+    ('pi5-case-tray-10in-2u', C.case_tray_std, 'S3_Pi5_Case_Tray_2U_10in__x1__PETG', 'PlateS3'),
 ]
 lines, counts = [], {'PASS': 0, 'FAIL': 0, 'WARN': 0, 'INFO': 0}
 def rep(status, what, detail=''):
@@ -111,6 +115,9 @@ for name, fn, stl_name, plate in PARTS:
             rep('PASS' if v < 0.5 else 'FAIL', f'Cuzor Mini UPS Pro (100 x 80 x 28, the repo\'s model) in the cradle, {label}',
                 f'inner width {info["ups_inner_w"]}; overlap {v:.1f} mm3')
         rep('INFO', 'UPS jacks', 'with the long side across, its end faces (jacks) face the cradle walls: put it front to back')
+    elif name.startswith('pi5-case'):
+        rep('INFO', 'holds the AI HAT+ 2 case (S4 base + S5 lid) on four M3 tabs, rear stop and side guides',
+            f'case {info["case_W"]:.1f} x {info["case_H"]:.1f} x {info["case_D"]:.1f} mm (W x H x D, tabs not counted)')
     else:
         rep('INFO', 'Pi 5 + Waveshare adapter (F) beside it, M2.5 bosses, port window in the face',
             f'window x {info["window"][0]}..{info["window"][1]}, clear height above the floor {info["clear_above_floor"]:.1f} mm')
@@ -134,6 +141,98 @@ for name, fn, stl_name, plate in PARTS:
     ax.set_title(f'{plate}: {stl_name}\nface down, 256 mm bed, brim off', fontsize=8)
     fig.savefig(os.path.join(PF, 'P1S_plates', plate + '_layout.png'), dpi=120); plt.close(fig)
     lines.append('')
+
+# ---------------------------------------------------------------- the AI HAT+ 2 case
+lines.append('== pi5-ai-hat2-case (S4 base, S5 lid) ==')
+base, lid = C.case_base(), C.case_lid()
+for n, p in (('base', base), ('lid', lid)):
+    rep('PASS' if p.is_valid and len(p.solids()) == 1 else 'FAIL', f'case {n} is one valid solid')
+dims = C.DIMS
+rep('INFO', 'case outside (tabs not counted)', f'{dims["W"]:.1f} x {dims["H"]:.1f} x {dims["D"]:.1f} mm; inside {dims["inner"][0]:.1f} x {dims["inner"][1]:.1f} x {dims["inner"][2]:.1f}')
+lidp = Pos(0, C.H_BASE, 0) * lid
+env = [
+    ('Pi 5 board (85 x 56 x 1.6)', box(C.PI_X0, C.PI_X1, C.T + C.STAND, C.PCB_TOP, C.PI_Z0, C.PI_Z0 + C.PI_L)),
+    ('Pi USB x4 + Ethernet (16 mm tall, 2 mm overhang): through the front window', box(C.PI_X0 + 1, C.PI_X1 - 1, C.PCB_TOP, C.PCB_TOP + 16, C.PI_Z0 - 2, C.PI_Z0 + 21)),
+    ('Pi underside parts (2.5 mm), away from the four screw bosses', box(C.PI_X0 + 2, C.PI_X1 - 2, C.T + C.STAND - 2.5, C.T + C.STAND, C.PI_Z0 + 8, C.PI_Z0 + 83)
+        - sum([C.cyl_y(hx, hz, 0, 20, 8.0) for hx, hz in C.PI_HOLES[1:]], C.cyl_y(*C.PI_HOLES[0], 0, 20, 8.0))),
+    ('Argon THRML 30 mm cooler (9.6 thick) under the HAT', box(C.PI_X0 + 10, C.PI_X0 + 40, C.PCB_TOP, C.PCB_TOP + 9.6, C.PI_Z0 + 30, C.PI_Z0 + 60)),
+    ('AI HAT+ 2 board on the 16 mm header', box(C.PI_X0, C.PI_X0 + 56.5, C.PCB_TOP + 16, C.HAT_TOP, C.PI_Z0 + C.PI_L - 65, C.PI_Z0 + C.PI_L)),
+    (f'AI HAT+ 2 heatsink, up to {C.HEATSINK_ROOM:.0f} mm tall (not published)', box(C.PI_X0 + 2, C.PI_X0 + 54.5, C.HAT_TOP, C.HAT_TOP + C.HEATSINK_ROOM, C.PI_Z0 + C.PI_L - 63, C.PI_Z0 + C.PI_L - 2)),
+    ('Waveshare adapter (F) board (86 x 52.5)', box(C.AD_X0, C.AD_X1, C.T + C.STAND, C.PCB_TOP, C.AD_Z0, C.AD_Z0 + C.AD_L)),
+    ('adapter USB-C, RJ45 PoE, HDMI (14 mm tall, 3.8 mm overhang): through the front window', box(C.AD_X0 + 1, C.AD_X1 - 1, C.PCB_TOP, C.PCB_TOP + 14, C.AD_Z0 - 3.8, C.AD_Z0 + 20)),
+]
+for n, d in env:
+    vb, vl = vol(base, d), vol(lidp, d)
+    rep('PASS' if vb < 0.5 and vl < 0.5 else 'FAIL', n, f'overlap base {vb:.1f}, lid {vl:.1f} mm3')
+rep('PASS' if vol(base, lidp) < 0.5 else 'FAIL', 'lid sits on the base without clashing', f'{vol(base, lidp):.1f} mm3')
+tray, tinfo = C.case_tray_std()
+tray_, base_, lid_, yb = C.assembly()
+v1, v2 = vol(tray_, base_), vol(tray_, lid_)
+rep('PASS' if v1 < 0.5 and v2 < 0.5 else 'FAIL', 'case seated on the S3 tray: no clash', f'base {v1:.1f}, lid {v2:.1f} mm3')
+ok = all(vol(tray_, Pos(dx, 0, dz) * base_) > 1 for dx, dz in ((2.0, 0), (-2.0, 0), (0, 1.0)))
+rep('PASS' if ok else 'FAIL', 'the tray locates the case: guides catch it within 2 mm sideways, the rear stop within 1 mm')
+rep('INFO', 'screws', 'Pi: 4 x M2.5 x 14 countersunk from below, into the HAT spacers; lid: 2 x M2.5 x 8; case to tray: 4 x M3 x 8')
+for n, part, stl_name, plate_tf in (
+        ('case base', base, 'S4_Pi5_AI-HAT2_Case_Base__x1__PETG', 'base'),
+        ('case lid', lid, 'S5_Pi5_AI-HAT2_Case_Lid__x1__PETG', 'lid')):
+    stl = os.path.join(PF, stl_name + '.stl')
+    export_stl(part, stl, tolerance=0.02, angular_tolerance=0.15)
+    export_step(part, os.path.join(DS, 'STEP_for_Onshape', stl_name.split('__')[0].lower().replace('_', '-')[3:] + '.step'))
+    m = trimesh.load(stl, force='mesh')
+    rep('PASS' if m.is_watertight else 'FAIL', f'{n} STL is watertight', f'{len(m.faces)} triangles')
+# plate S4: base floor down, lid top face down, side by side
+pl = []
+for stl_name, R in (('S4_Pi5_AI-HAT2_Case_Base__x1__PETG', trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0])),
+                    ('S5_Pi5_AI-HAT2_Case_Lid__x1__PETG', trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))):
+    m = trimesh.load(os.path.join(PF, stl_name + '.stl'), force='mesh'); m.apply_transform(R)
+    m.apply_translation(-m.bounds[0]); pl.append(m)
+pl[1].apply_translation([0, pl[0].extents[1] + 8, 0])
+both = trimesh.util.concatenate(pl)
+both.apply_translation([(BED - both.extents[0]) / 2, (BED - both.extents[1]) / 2, 0])
+both.export(os.path.join(PF, 'P1S_plates', 'PlateS4.3mf'))
+pm = trimesh.load(os.path.join(PF, 'P1S_plates', 'PlateS4.3mf'), force='mesh')
+ok = abs(pm.bounds[0][2]) < 0.01 and pm.bounds[0][0] >= 0 and pm.bounds[0][1] >= 0 and pm.bounds[1][0] <= BED and pm.bounds[1][1] <= BED
+rep('PASS' if ok else 'FAIL', 'PlateS4.3mf read back: case base (floor down) and lid (top down) on the bed',
+    f'x {pm.bounds[0][0]:.1f}..{pm.bounds[1][0]:.1f}, y {pm.bounds[0][1]:.1f}..{pm.bounds[1][1]:.1f}, {pm.extents[2]:.1f} tall')
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(5, 5))
+ax.add_patch(plt.Rectangle((0, 0), BED, BED, fill=False, lw=1.5))
+for e in pm.section(plane_origin=[0, 0, 1.2], plane_normal=[0, 0, 1]).discrete:
+    ax.plot(e[:, 0], e[:, 1], 'k-', lw=0.5)
+ax.set_aspect('equal'); ax.set_xlim(-5, BED + 5); ax.set_ylim(-5, BED + 5)
+ax.set_title('PlateS4: case base (floor down) + lid (top down)\n256 mm bed', fontsize=8)
+fig.savefig(os.path.join(PF, 'P1S_plates', 'PlateS4_layout.png'), dpi=120); plt.close(fig)
+lines.append('')
+
+# ---------------------------------------------------------------- the Slim Cargo 140 mm rack
+SLIM = os.path.join(ROOT, '04_DESIGN_SOURCE', '10_Slim_Cargo_Rack_140mm', 'STL_for_printing', 'in_rack_coords')
+lines.append('== In the Slim Cargo 140 mm rack (its in_rack_coords STLs; rack frame: +x to the LEFT, y up from the base bars, z back from the front rails) ==')
+def man(tm):
+    return Manifold(Mesh(vert_properties=np.asarray(tm.vertices, np.float32), tri_verts=np.asarray(tm.faces, np.uint32)))
+import glob
+rack = {os.path.basename(f)[:-4]: man(trimesh.load(f, force='mesh')) for f in sorted(glob.glob(os.path.join(SLIM, '*.stl')))}
+def placed(tm, k):
+    q = tm.copy(); q.apply_transform(np.diag([-1, 1, 1, 1]))     # our +x is right, the rack's is left
+    q.apply_translation([0, k * U + U, -FACE_T]); return q
+import tempfile
+def to_mesh(p):
+    f = tempfile.mktemp(suffix='.stl'); export_stl(p, f, tolerance=0.05, angular_tolerance=0.2)
+    m = trimesh.load(f, force='mesh'); os.remove(f); return m
+asm = [trimesh.load(os.path.join(PF, 'S3_Pi5_Case_Tray_2U_10in__x1__PETG.stl'), force='mesh'), to_mesh(base_), to_mesh(lid_)]
+for label, tms in (('S1 Pi 5 stack panel', [trimesh.load(os.path.join(PF, 'S1_Pi5_Stack_2U_10in__x1__PETG.stl'), force='mesh')]),
+                   ('S2 router + UPS panel', [trimesh.load(os.path.join(PF, 'S2_Router_UPS_2U_10in__x1__PETG.stl'), force='mesh')]),
+                   ('S3 tray with the case on it', asm)):
+    bad, zmax, xmax = [], 0, 0
+    for k in range(8):
+        qs = [placed(tm, k) for tm in tms]
+        zmax = max(q.bounds[1][2] for q in qs); xmax = max(np.abs(q.vertices[q.vertices[:, 2] > 0.5][:, 0]).max() for q in qs)
+        for n, r in rack.items():
+            v = sum((man(q) ^ r).volume() for q in qs)
+            if v > 0.5: bad.append(f'U{k + 1}: {n} {v:.0f} mm3')
+    rep('PASS' if not bad else 'FAIL', f'{label} at every 2U position (U1-2 to U8-9): no clash with the slim rack', '; '.join(bad) or f'deepest point z {zmax:.1f} (rear posts start at z 126), widest point behind the rails x {xmax:.1f} (rails at 112)')
+rep('INFO', 'device depth in the slim rack', 'router ends at z 91, UPS at z 101: their rear plugs (about 30 mm) stay inside the 140 mm depth')
+rep('INFO', 'the slim rack is 9U and the October units fill it', 'these panels take 6U with the case tray, so they replace units: which ones is your choice')
+lines.append('')
 
 summary = f"{counts['PASS']} PASS, {counts['FAIL']} FAIL, {counts['WARN']} WARN"
 lines.append(summary)

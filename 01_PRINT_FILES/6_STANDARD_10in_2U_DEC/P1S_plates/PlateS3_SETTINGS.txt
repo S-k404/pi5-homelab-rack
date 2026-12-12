@@ -1,0 +1,14 @@
+Plate S3 (PETG): Pi 5 case tray, standard 10-inch rack, 2U  --  added 12 Dec 2026
+==============================================================================
+Holds: the Pi 5 + AI HAT+ 2 case (S4 base + S5 lid, on plate S4). The case slides in from the rear against the back
+of the face, between two side guides, up to a rear stop, and screws down through its four floor tabs.
+Material: PETG black, at most 136 g (107 cm3 printed solid; less at 20% infill).
+
+BRIM OFF: the panel is 254 mm long on the 256 mm bed (1 mm from each edge). Front face down.
+Settings (Bambu P1S): 0.20mm Standard @BBL P1S, Generic PETG, 3 walls, 20% gyroid, supports OFF,
+Textured PEI no glue, enclosure CLOSED.
+
+On this plate:
+  - Pi 5 case tray, 2U x1                       (../S3_Pi5_Case_Tray_2U_10in__x1__PETG.stl)
+Hardware: 4 x M5 (or M6 cage-nut) screws + washers to the rails; 4 x M3 x 8 self-tapping screws through the case
+tabs into the 2.8 mm pilots in the tray floor.

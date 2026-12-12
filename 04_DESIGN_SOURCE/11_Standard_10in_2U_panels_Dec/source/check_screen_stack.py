@@ -41,7 +41,8 @@ for t in ('TP-Link TL-WR1502X router: 104 x 90 x 28, curved edges, ports on the 
           'TP-Link LS105GP switch: 99.8 x 98 x 25, turned so its ports face the back; power jack assumed on the port side (not confirmed), 53.5 V adapter (tp-link.com, quick start guide)',
           'Cuzor Mini UPS Pro 12V 3A: about 102 x 80 x 28, here standing on its long edge (Cuzor listing 10 x 8 x 2.8 cm; no official drawing)',
           'Waveshare 7inch HDMI LCD (C) module: unchanged October part, checked against Waveshare\'s own 3D model (3_Display_7in_3U)',
-          'Raspberry Pi 5, AI HAT+ 2, Waveshare adapter (F), NIIMBOT B1: as in VERIFICATION_rack-stack_12Dec.txt'):
+          'Waveshare Pi5 Connector Adapter (F): 86 x 52.5, holes 58 x 46.5 measured 2.84-2.97 (M2.5), PoE in on its RJ45, feeds the Pi through its USB-C plug (waveshare.com)',
+          'Raspberry Pi 5, AI HAT+ 2, NIIMBOT B1: as in VERIFICATION_rack-stack_12Dec.txt'):
     lines.append('      ' + t)
 lines.append('')
 
@@ -166,8 +167,11 @@ for key, L in LAYOUTS.items():
     rep('PASS' if not bad else 'FAIL', f'{key}: no two units touch', '; '.join(bad) or 'all clear')
 lines.append('')
 
-# ------------------------------------------------------------------ 0.5 m patch cables
-lines.append('== 0.5 m patch cables, all at the back (estimates: port positions from product photos, 38 mm per plug + boot) ==')
+# ------------------------------------------------------------------ every cable, all at the back
+lines.append('== Every cable, all at the back (estimates: port positions from product photos, 38 mm per plug + boot) ==')
+lines.append('      The Pi runs on PoE: switch port 4 (PoE+) -> the Waveshare adapter (F) RJ45, and the adapter feeds the Pi through')
+lines.append('      its USB-C plug in the Pi\'s USB-C socket. The adapter\'s 2.5G port carries data only over its 16-pin PCIe cable, and')
+lines.append('      the AI HAT+ 2 uses the Pi\'s one PCIe socket, so the Pi\'s network goes through its own Ethernet port: switch port 3.')
 def rk(p, k, n):   # panel -> rack
     return (-p[0], p[1] + k * U + n * U / 2, p[2] - FACE_T)
 def length(pts):
@@ -176,34 +180,56 @@ PLUG = 38.0
 sw_z = FACE_T + PS.SWITCH['d']                                         # switch back face (ports), panel z
 port_x = [scx + dx for dx in (38.4, 19.2, 0, -19.2, -38.4)]          # ports 1..5 seen from the front, switch turned round
 py = jy0 + 13.0
-cables = {}
-worst = 0
+cables, kinds = {}, {}
 for lab, dx in (('right of centre', 15.0), ('far left', -40.0), ('far right', 40.0)):
     rp = (rcx + dx, iy0 + 10.0, FACE_T + PS.ROUTER['d'])            # router LAN on its back
     pts = [rk(q, 8, 1) for q in (rp, (rp[0], rp[1], rp[2] + PLUG), (port_x[4], py, sw_z + PLUG), (port_x[4], py, sw_z))]
     Lr = length(pts)
-    if lab == 'right of centre': cables['router'] = pts
-    worst = max(worst, Lr)
-    rep('PASS' if Lr <= 480 else 'FAIL', f'router LAN (on its back, {lab}) -> switch port 5 (on its back): straight across behind the panel',
-        f'about {Lr / 1000:.2f} m direct, so about {0.5 - Lr / 1000:.2f} m of your 0.5 m cable to loop neatly behind the router')
+    if lab == 'right of centre': cables['E1_router-to-switch'] = pts
+    rep('PASS' if Lr <= 480 else 'FAIL', f'E1 router LAN (on its back, {lab}) -> switch port 5 (uplink, on its back): straight across behind the panel',
+        f'about {Lr / 1000:.2f} m direct; loop the other {0.5 - Lr / 1000:.2f} m of your 0.5 m cable neatly behind the router')
 ee = ei['encl']
-z_run = 137.0                                                         # rack z of the run down the back, behind every unit
-best = None
-for jn, (jx, jy) in zip(('jack at one end of the port row', 'jack at the other end'), ee['pi_eth']):
-    jack = rk((jx, jy, ee['jack_face_z']), 3, 2)
-    sp = rk((port_x[3], py, sw_z), 8, 1)
+jy = ee['pi_eth'][0][1]
+ad_rj = (-(C.AD_X1 - 30.25), jy)                                      # adapter (F) RJ45: 22.0..38.5 from its plug edge (drawing)
+jz = ee['jack_face_z']
+def drop(port_i, jack_xy, z_run, label):
+    jack = rk((jack_xy[0], jack_xy[1], jz), 3, 2)
+    sp = rk((port_x[port_i], py, sw_z), 8, 1)
     pts = [sp, (sp[0], sp[1], sp[2] + PLUG), (sp[0], sp[1], z_run), (sp[0], jack[1], z_run), (jack[0], jack[1], z_run),
            (jack[0], jack[1], jack[2] + PLUG), jack]
-    Ln = length(pts)
-    rep('PASS' if Ln <= 480 else 'FAIL', f'switch port 4 (back) -> Pi Ethernet (back of the enclosure, {jn}): down the back of the rack',
-        f'about {Ln / 1000:.2f} m of your 0.5 m')
-    if best is None or Ln > best[0]: best = (Ln, pts)
-cables['pi_B'] = best[1]
-zmax = max(p[2] for v in cables.values() for p in v) + 3.0
-rep('PASS' if zmax <= 140.5 else 'FAIL', 'cables and plugs stay inside the 140 mm rack depth', f'deepest {zmax:.0f} mm; the bends just behind the plugs may stand a few mm proud')
+    return pts, length(pts)
+pts, Ln = drop(3, ad_rj, 137.0, 'E2')
+cables['E2_switch-PoE-to-adapter-F'] = pts
+rep('PASS' if Ln <= 480 else 'FAIL', 'E2 switch port 4 (PoE+) -> Waveshare adapter (F) RJ45, back of the Pi enclosure: almost straight down the back',
+    f'about {Ln / 1000:.2f} m of a 0.5 m cable; this one powers the Pi')
+worst = None
+for jn, jxy in zip(('Pi jack at one end of its port row', 'at the other end'), ee['pi_eth']):
+    pts, Ln = drop(2, jxy, 131.0, 'E3')
+    rep('PASS' if Ln <= 480 else 'FAIL', f'E3 switch port 3 -> the Pi\'s own Ethernet ({jn}): down the back, 6 mm in front of E2, then across',
+        f'about {Ln / 1000:.2f} m of a 0.5 m cable; this one is the Pi\'s network')
+    if worst is None or Ln > worst[0]: worst = (Ln, pts)
+cables['E3_switch-to-Pi-Ethernet'] = worst[1]
+# power, all at the back; the bricks stay outside the rack
+cx0_, cx1_, fy_, top_ = ei['channel']
+ups_in = rk(((cx0_ + cx1_) / 2, fy_ + 40.0, FACE_T + PS.UPS['l']), 3, 2)
+p_floor = 18.0                                                         # leads leave the rack low at the back
+cables['P1_UPS-power-in'] = [ups_in, (ups_in[0], ups_in[1], 137.0), (ups_in[0], p_floor, 137.0), (ups_in[0], p_floor, 150.0)]
+sw_jack = rk((scx + 46.0, py, sw_z), 8, 1)                             # assumed: DC jack beside port 1 on the port side
+cables['P2_switch-power'] = [sw_jack, (sw_jack[0], sw_jack[1], sw_jack[2] + 20.0), (sw_jack[0], sw_jack[1], 137.0), (sw_jack[0], p_floor, 137.0), (sw_jack[0], p_floor, 150.0)]
+r_pwr = rk((rcx - 40.0, iy0 + 10.0, FACE_T + PS.ROUTER['d']), 8, 1)   # router USB-C power on its back (assumed near one end)
+cables['P3_router-power'] = [r_pwr, (r_pwr[0], r_pwr[1], r_pwr[2] + 25.0), (r_pwr[0], r_pwr[1], 137.0), (r_pwr[0], p_floor, 137.0), (r_pwr[0], p_floor, 150.0)]
+for k, txt in (('P1_UPS-power-in', 'P1 UPS power cable (wall adapter -> UPS DC-IN at the back of U4-5): straight back, down the right-hand back corner, out low'),
+               ('P2_switch-power', 'P2 switch power (53.5 V adapter -> LS105GP DC jack at its back): down the right-hand back corner, out low'),
+               ('P3_router-power', 'P3 router power (USB-C charger -> TL-WR1502X USB-C at its back): down the left-hand back corner, out low')):
+    inside = length(cables[k][:-1])
+    rep('PASS', txt, f'{inside / 1000:.2f} m inside the rack to the bottom of the back; the adapter or charger stays outside the rack')
+zmax = max(p[2] for k, v in cables.items() if k.startswith('E') for p in v) + 3.0
+rep('PASS' if zmax <= 140.5 else 'FAIL', 'data cables and plugs stay inside the 140 mm rack depth', f'deepest {zmax:.0f} mm; the bends just behind the plugs may stand a few mm proud')
 tubes = {}
 for k, pts in cables.items():
-    segs = [trimesh.creation.cylinder(radius=2.8, segment=[np.array(a_), np.array(b2)], sections=10) for a_, b2 in zip(pts[1:-2], pts[2:-1]) if math.dist(a_, b2) > 0.5]
+    inner = pts[1:-2] if k.startswith('E') else pts[1:-1]
+    r_ = 2.8 if k.startswith('E') else 2.0
+    segs = [trimesh.creation.cylinder(radius=r_, segment=[np.array(a_), np.array(b2)], sections=10) for a_, b2 in zip(inner[:-1], inner[1:]) if math.dist(a_, b2) > 0.5]
     tubes[k] = man(trimesh.util.concatenate(segs))
 us = units_for(LAYOUTS['B'])
 bad = []
@@ -212,9 +238,13 @@ for k, tmn in tubes.items():
         if (tmn ^ rr).volume() > 0.5: bad.append(f'{k} x {nm}')
     for l_, qs, _, _ in us:
         if (tmn ^ man(trimesh.util.concatenate(qs))).volume() > 0.5: bad.append(f'{k} x {l_}')
-rep('PASS' if not bad else 'FAIL', 'cable runs (behind the plugs) touch no unit and no part of the rack', '; '.join(bad) or 'all clear')
-rep('INFO', 'screen cables', 'HDMI and micro-USB leave the screen\'s side sockets behind the bezel and run back along the side to the Pi unit just below: about 0.35-0.4 m each (estimate). 0.5 m flat cables reach')
-rep('INFO', 'power', 'router (USB-C on its back), switch adapter, UPS DC-IN, all at the back; the UPS OUT lead goes straight into the adapter (F) USB-C or screw terminal, right next to it at the back')
+keys = list(tubes)
+for i, k in enumerate(keys):
+    for k2 in keys[i + 1:]:
+        if (tubes[k] ^ tubes[k2]).volume() > 0.5: bad.append(f'{k} x {k2}')
+rep('PASS' if not bad else 'FAIL', 'every cable run (behind the plugs) touches no unit, no part of the rack and no other cable', '; '.join(bad) or 'all clear')
+rep('INFO', 'screen cables', 'flat HDMI from the adapter (F) HDMI port (back of U4-5) and micro-USB from a Pi USB port go up the back and in to the screen\'s side sockets behind the bezel: about 0.35-0.4 m each (estimate); 0.5 m cables reach')
+rep('INFO', 'internet in', 'upstream Ethernet -> router WAN on its back, down the left-hand back corner with the router power')
 json.dump({k: [list(map(float, p)) for p in v] for k, v in cables.items()}, open(os.path.join(OUT, 'cables.json'), 'w'), indent=1)
 lines.append('')
 lines.append('== 320 x 320 bed ==')

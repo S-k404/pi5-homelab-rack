@@ -2,7 +2,7 @@ ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('Open CASCADE Model'),'2;1');
 FILE_NAME('TL-WR1502X + LS105GP side by side - 10in 1U',
-  '2026-12-12T16:27:13',('Author'),('Open CASCADE'),
+  '2026-12-12T16:39:54',('Author'),('Open CASCADE'),
   'Open CASCADE STEP processor 8.0','build123d','Unknown');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;

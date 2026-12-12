@@ -187,16 +187,21 @@ rep('PASS' if recess >= 0 else 'FAIL', 'Pi screws: DIN 7991 M2.5 head (Ø5.0) si
 grip = C.T + C.STAND + 1.6
 into = 14.0 + recess - grip
 rep('PASS' if 3.0 <= into <= 6.0 else 'FAIL', 'Pi screws: M2.5 x 14 countersunk reach into the HAT kit spacers (female thread)', f'grip {grip:.1f} mm (floor {C.T} + boss {C.STAND} + PCB 1.6), {into:.1f} mm of thread in the spacer')
-# adapter (F): four bosses on Waveshare's pattern, 2.1 mm pilots for M2.5 self-tapping
+# adapter (F): four bosses on Waveshare's pattern with M2.5 heat-set inserts (board holes measured 2.84-2.97 = M2.5)
 dx = abs(C.AD_HOLES[0][0] - C.AD_HOLES[2][0]); dz = abs(C.AD_HOLES[0][1] - C.AD_HOLES[1][1])
 rep('PASS' if abs(dx - 46.5) < 0.01 and abs(dz - 58.0) < 0.01 else 'FAIL', 'adapter bosses on the drawing pattern 58.0 x 46.5', f'{dz:.2f} x {dx:.2f}')
+z_top = C.T + C.STAND
 for i, (hx, hz) in enumerate(C.AD_HOLES):
-    pil = vol(encl_, probe(hx, hz, C.T + C.STAND - C.AD_PILOT_DEPTH + 0.1, C.AD_PILOT_DEPTH, 2.0))
-    wall = vol(encl_, probe(hx, hz, C.T + C.STAND - C.AD_PILOT_DEPTH + 0.1, C.AD_PILOT_DEPTH - 0.2, 2.4))
-    under = vol(encl_, probe(hx, hz, 0.0, C.T + C.STAND - C.AD_PILOT_DEPTH - 0.1, 2.0))
-    rep('PASS' if pil < 0.05 and wall > 1 and under > 0.5 else 'FAIL', f'adapter hole {i + 1}: 2.1 mm pilot, {C.AD_PILOT_DEPTH:.0f} deep, blind (the floor stays shut)', f'2.0 probe {pil:.2f}, 2.4 probe {wall:.1f}, under the pilot {under:.1f} mm3')
-into = 8.0 - 1.6
-rep('PASS' if into <= C.AD_PILOT_DEPTH - 0.5 and into >= 4 else 'FAIL', 'adapter screws: M2.5 x 8 pan head through the 1.6 mm board', f'{into:.1f} mm into an {C.AD_PILOT_DEPTH:.0f} mm pilot')
+    hole = vol(encl_, probe(hx, hz, z_top - C.AD_INSERT_DEPTH + 0.1, C.AD_INSERT_DEPTH, C.AD_INSERT_D - 0.1))
+    wall = vol(encl_, probe(hx, hz, z_top - C.AD_INSERT_DEPTH + 0.1, C.AD_INSERT_DEPTH - 0.2, C.AD_BOSS - 0.3))
+    under = vol(encl_, probe(hx, hz, 0.0, z_top - C.AD_INSERT_DEPTH - 0.1, 2.0))
+    rep('PASS' if hole < 0.05 and wall > 20 and under > 0.5 else 'FAIL',
+        f'adapter hole {i + 1}: {C.AD_INSERT_D} mm x {C.AD_INSERT_DEPTH:.0f} deep for an M2.5 x {C.AD_INSERT_L:.0f} heat-set insert, {(C.AD_BOSS - C.AD_INSERT_D) / 2:.2f} mm wall, blind (the floor stays shut)',
+        f'hole probe {hole:.2f}, boss {wall:.0f}, under it {under:.1f} mm3')
+into = C.AD_SCREW_L - 1.6
+rep('PASS' if C.AD_INSERT_L <= into + 0.5 and into <= C.AD_INSERT_DEPTH - 0.3 else 'FAIL',
+    f'adapter screws: M2.5 x {C.AD_SCREW_L:.0f} pan head through the 1.6 mm board (holes 2.84-2.97) into the insert',
+    f'{into:.1f} mm of thread: through the {C.AD_INSERT_L:.0f} mm insert, {C.AD_INSERT_DEPTH - into:.1f} mm short of the bottom of the hole')
 # lid: M2.5 x 8 countersunk through the 2.5 mm lid into the rear posts' 2.2 mm pilots (10 deep)
 into = 8.0 - C.T
 rep('PASS' if 4 <= into <= 9.5 else 'FAIL', 'lid screws: M2.5 x 8 countersunk into the rear posts (2.2 mm pilots, 10 deep)', f'{into:.1f} mm of thread in the post')

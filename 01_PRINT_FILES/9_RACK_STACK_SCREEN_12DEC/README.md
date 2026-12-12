@@ -1,10 +1,10 @@
 # Rack stack with the screen (12 Dec, second stack)
 
-Router + switch side by side at U9, the 7-inch screen at U6–8, the Pi 5 + UPS at U4–5, the NIIMBOT B1 at U1–3, in the 9U Slim Cargo rack (140 mm deep). Every cable leaves at the back.
+Router + switch side by side at U9, the 7-inch screen at U6–8, the Pi 5 + UPS at U4–5, the NIIMBOT B1 at U1–3, in the 9U Slim Cargo rack (140 mm deep). Every cable leaves at the back, and the Pi runs on PoE from the switch.
 
 - `1_STL_parts`: every part, named where it goes \_ what it is \_\_ how many \_\_ material.
 - `2_plates_320mm`: 17 plates in build order for a 320 × 320 bed (about 1,835 g, 97 h).
-- `3_checks`: `VERIFICATION_screen-stack_12Dec.txt` (50 PASS, 0 FAIL).
+- `3_checks`: `VERIFICATION_screen-stack_12Dec.txt` (54 PASS, 0 FAIL), `VERIFICATION_standard-10in-2U-panels_12Dec.txt` (66 PASS), `cables_routes.json`.
 - `4_renders`: front and back views with the 0.5 m cables, 3/4 view, back 3/4 view, packed face down in a carry-on suitcase.
 - `BUILD_INSTRUCTIONS.md`: buy list, print order, assembly, cabling, power, travel.
 

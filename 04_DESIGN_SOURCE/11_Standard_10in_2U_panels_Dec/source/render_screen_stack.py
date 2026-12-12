@@ -9,7 +9,7 @@ P = os.path.join(ROOT, '01_PRINT_FILES/9_RACK_STACK_SCREEN_12DEC/1_STL_parts')
 SLIM = os.path.join(ROOT, '04_DESIGN_SOURCE/10_Slim_Cargo_Rack_140mm/STL_for_printing/in_rack_coords')
 U, FT = 44.45, 3.0
 import panels_stack as PS
-cables = json.load(open(sys.argv[3] if len(sys.argv) > 3 else '/tmp/work/r10/parts/cables.json'))  # written by check_screen_stack.py
+cables = json.load(open(sys.argv[3] if len(sys.argv) > 3 else '/tmp/work/r11/parts/cables.json'))  # written by check_screen_stack.py
 def L(f): return trimesh.load(os.path.join(P, f), force='mesh')
 def panel(m, k, n):
     m = m.copy(); m.apply_transform(np.diag([-1, 1, 1, 1])); m.invert(); m.apply_translation([0, k * U + n * U / 2, -FT]); return m
@@ -57,7 +57,9 @@ def scene(layout='B'):
           (dev_panel(73.75, 101.75, -41.0, 39.0, 3.1, 105, pi, 2), '#202020'),                      # UPS on edge, sockets at the back
           (bx(-82.5, 82.5, 6.5 * U - 53.5, 6.5 * U + 53.5, -0.5, 7), '#0c1424'),    # screen glass
           (bx(-66, 66, b1 * U + 1.5 * U - 45.5, b1 * U + 1.5 * U + 45.5, 4, 66), '#f4f4f4')]        # B1 printer
-    S += [(tube(cables['router']), '#1f6fff'), (tube(cables['pi_' + layout]), '#ffc21a')]
+    COL = {'E1': '#1f6fff', 'E2': '#ffc21a', 'E3': '#ff7a1a', 'P1': '#d62728', 'P2': '#d62728', 'P3': '#d62728'}
+    for k, pts in cables.items():
+        S += [(tube(pts, 3.0 if k[0] == 'E' else 2.2), COL.get(k[:2], '#888888'))]
     return S
 def render(ax, S, az, el, T=None, light=(0.4, 0.8, -0.6), alpha=1.0):
     a, e = math.radians(az), math.radians(el)
@@ -89,8 +91,8 @@ render(axs[0], scene(), 0, 0, T=FLIP)
 for s_, u in labels: axs[0].text(150, u * U, s_, fontsize=8, va='center')
 axs[0].set_xlim(-150, 360); axs[0].set_title('Front: no cables, only the faces, lights and the microSD slot', fontsize=10)
 render(axs[1], scene(), 180, 0, T=FLIP)
-axs[1].set_title('Back: every cable. Blue router to switch, yellow switch to Pi', fontsize=10)
-fig.suptitle('10-inch Slim Cargo rack with every cable at the back. Pi in the middle so both 0.5 m cables reach.', fontsize=11)
+axs[1].set_title('Back: blue router-switch, yellow PoE to adapter (F), orange Pi network, red power', fontsize=10)
+fig.suptitle('10-inch Slim Cargo rack with every cable at the back. Pi in the middle so the 0.5 m cables reach; the Pi runs on PoE.', fontsize=11)
 fig.savefig(os.path.join(OUT, 'R1_front-and-back.png'), dpi=120, bbox_inches='tight'); plt.close(fig)
 fig, ax = plt.subplots(figsize=(10, 11))
 render(ax, scene(), 32, -20, T=FLIP)
@@ -98,7 +100,7 @@ ax.set_title('Rack stack with the screen, 3/4 front view: clean front, cables al
 fig.savefig(os.path.join(OUT, 'R2_three-quarter.png'), dpi=120, bbox_inches='tight'); plt.close(fig)
 fig, ax = plt.subplots(figsize=(10, 11))
 render(ax, scene(), 212, -18, T=FLIP)
-ax.set_title('From the back: router and switch ports, Pi ports, UPS sockets and both 0.5 m cables', fontsize=11)
+ax.set_title('From the back: 3 Ethernet cables (blue, yellow PoE, orange) and 3 power leads (red) down the back corners', fontsize=11)
 fig.savefig(os.path.join(OUT, 'R3_back-three-quarter.png'), dpi=120, bbox_inches='tight'); plt.close(fig)
 # ---------------- suitcase: generic 55 x 40 x 23 cm carry-on, inside 51 x 36 x 21, clamshell (two halves of 10.5 cm)
 IL, IW, IH, WALL = 510.0, 360.0, 210.0, 12.0

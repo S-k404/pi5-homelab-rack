@@ -12,5 +12,5 @@ Textured PEI no glue, enclosure CLOSED.
 
 On this plate:
   - Router + UPS panel, 2U x1                   (../S2_Router_UPS_2U_10in__x1__PETG.stl)
-Hardware: 4 x M5 (or M6 cage-nut) screws + washers to the rails; 2 x M3 to hold the router (optional, 2.8 mm
-pilots in the sleeve); a hook-and-loop strap through the cradle's strap slots.
+Hardware: 4 x M5 (or M6 cage-nut) screws + washers to the rails; 2 x M3 x 10 thumb screws to hold the router
+(optional, from the top into 2.5 mm pilots in two bosses on the sleeve; the sleeve is 106 x 31 for the 105 x 30 router); a hook-and-loop strap through the cradle's strap slots.

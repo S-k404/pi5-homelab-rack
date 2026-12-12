@@ -16,6 +16,7 @@ Textured PEI no glue, enclosure CLOSED.
 On this plate:
   - Rack enclosure, 2U x1                       (../S3_Pi5_AI-HAT2_Rack_Enclosure_2U_10in__x1__PETG.stl)
   - Lid x1                                      (../S4_Pi5_AI-HAT2_Rack_Enclosure_Lid__x1__PETG.stl)
-Hardware: 4 x M5 (or M6 cage-nut) screws + washers to the rails; 4 x M2.5 x 14 countersunk screws from under the
-floor, through the Pi into the HAT's 16 mm spacers; 2 x M2.5 x 8 for the lid; zip ties through the floor slots to
-hold the adapter (F) on its rails.
+Hardware (checked 12 Dec): 4 x M5 x 12 button head + M5 washers into the rack rails' M5 inserts (or M6 cage nuts);
+4 x M2.5 x 14 countersunk (DIN 7991) from under the floor, through the Pi into the AI HAT+ 2 kit's spacers (heads sit
+0.4 mm inside the floor); 4 x M2.5 x 8 pan head down through the adapter (F) into the 2.1 mm pilots of its four bosses
+(they cut their own thread); 2 x M2.5 x 8 countersunk for the lid, into the rear posts' 2.2 mm pilots.

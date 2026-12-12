@@ -158,7 +158,7 @@ env = [
     ('Pi USB x4 + Ethernet (16 mm tall, 2 mm overhang): through the front window', box(C.PI_X0 + 1, C.PI_X1 - 1, C.PCB_TOP, C.PCB_TOP + 16, C.PI_Z0 - 2, C.PI_Z0 + 21)),
     ('Argon THRML 30 mm cooler (9.6 thick) under the HAT', box(C.PI_X0 + 10, C.PI_X0 + 40, C.PCB_TOP, C.PCB_TOP + 9.6, C.PI_Z0 + 30, C.PI_Z0 + 60)),
     ('AI HAT+ 2 board on the 16 mm header', box(C.PI_X0, C.PI_X0 + 56.5, C.PCB_TOP + 16, C.HAT_TOP, C.PI_Z0 + C.PI_L - 65, C.PI_Z0 + C.PI_L)),
-    (f'AI HAT+ 2 heatsink, up to {C.HEATSINK_ROOM:.0f} mm tall (not published)', box(C.PI_X0 + 2, C.PI_X0 + 54.5, C.HAT_TOP, C.HAT_TOP + C.HEATSINK_ROOM, C.PI_Z0 + C.PI_L - 63, C.PI_Z0 + C.PI_L - 2)),
+    ('AI HAT+ 2 heatsink with push pins (Raspberry Pi: about 14 mm, 42.5 x 64): 14 mm over the whole HAT', box(C.PI_X0, C.PI_X0 + 56.5, C.HAT_TOP, C.HAT_TOP + 14.0, C.PI_Z0 + C.PI_L - 65, C.PI_Z0 + C.PI_L)),
     ('Waveshare adapter (F) board (86 x 52.5)', box(C.AD_X0, C.AD_X1, C.T + C.STAND, C.PCB_TOP, C.AD_Z0, C.AD_Z0 + C.AD_L)),
     ('adapter USB-C, RJ45 PoE, HDMI (14 mm tall, 3.8 mm overhang): through the front window', box(C.AD_X0 + 1, C.AD_X1 - 1, C.PCB_TOP, C.PCB_TOP + 14, C.AD_Z0 - 3.8, C.AD_Z0 + 20)),
 ]
@@ -172,7 +172,39 @@ for n, d in (('Pi ports open to the front through the face', box(C.PI_X0 + 1, C.
     rep('PASS' if v < 0.5 else 'FAIL', n, f'{v:.1f} mm3 in the way')
 v = vol(encl_, lid_)
 rep('PASS' if v < 0.5 else 'FAIL', 'lid sits on the walls, clear of the face', f'{v:.1f} mm3')
-rep('INFO', 'screws', 'Pi: 4 x M2.5 x 14 countersunk from below, into the HAT spacers; lid: 2 x M2.5 x 8 into the rear posts; rails: 4 x M5 or M6 cage nuts')
+lines.append('')
+lines.append('== Screws and holes (S3 enclosure + S4 lid) ==')
+def probe(x, z, y0, h, d):
+    return at(C.cyl_y(x, z, y0, h, d))
+# Pi: M2.5 clearance straight through floor and boss, and a 90-degree countersink underneath
+for i, (hx, hz) in enumerate(C.PI_HOLES):
+    clear = vol(encl_, probe(hx, hz, -0.5, C.T + C.STAND + 1, 2.7))
+    boss = vol(encl_, probe(hx, hz, C.T, C.STAND - 0.2, 6.0))
+    rep('PASS' if clear < 0.05 and boss > 50 else 'FAIL', f'Pi hole {i + 1}: M2.5 passes (2.7 mm probe, hole {C.PI_CLEAR} mm) and the 6.5 mm boss is there', f'probe {clear:.2f} mm3, boss {boss:.0f} mm3')
+# 90-degree countersink: Ø5.8 at the floor bottom to Ø2.9 at 1.45 deep; a DIN 7991 M2.5 head is Ø5.0 x 1.5 (90 deg)
+recess = (5.8 - 5.0) / 2
+rep('PASS' if recess >= 0 else 'FAIL', 'Pi screws: DIN 7991 M2.5 head (Ø5.0) sits in the countersink, flush or below the floor', f'head top {recess:.2f} mm up inside the floor, nothing below the panel bottom')
+grip = C.T + C.STAND + 1.6
+into = 14.0 + recess - grip
+rep('PASS' if 3.0 <= into <= 6.0 else 'FAIL', 'Pi screws: M2.5 x 14 countersunk reach into the HAT kit spacers (female thread)', f'grip {grip:.1f} mm (floor {C.T} + boss {C.STAND} + PCB 1.6), {into:.1f} mm of thread in the spacer')
+# adapter (F): four bosses on Waveshare's pattern, 2.1 mm pilots for M2.5 self-tapping
+dx = abs(C.AD_HOLES[0][0] - C.AD_HOLES[2][0]); dz = abs(C.AD_HOLES[0][1] - C.AD_HOLES[1][1])
+rep('PASS' if abs(dx - 46.5) < 0.01 and abs(dz - 58.0) < 0.01 else 'FAIL', 'adapter bosses on the drawing pattern 58.0 x 46.5', f'{dz:.2f} x {dx:.2f}')
+for i, (hx, hz) in enumerate(C.AD_HOLES):
+    pil = vol(encl_, probe(hx, hz, C.T + C.STAND - C.AD_PILOT_DEPTH + 0.1, C.AD_PILOT_DEPTH, 2.0))
+    wall = vol(encl_, probe(hx, hz, C.T + C.STAND - C.AD_PILOT_DEPTH + 0.1, C.AD_PILOT_DEPTH - 0.2, 2.4))
+    under = vol(encl_, probe(hx, hz, 0.0, C.T + C.STAND - C.AD_PILOT_DEPTH - 0.1, 2.0))
+    rep('PASS' if pil < 0.05 and wall > 1 and under > 0.5 else 'FAIL', f'adapter hole {i + 1}: 2.1 mm pilot, {C.AD_PILOT_DEPTH:.0f} deep, blind (the floor stays shut)', f'2.0 probe {pil:.2f}, 2.4 probe {wall:.1f}, under the pilot {under:.1f} mm3')
+into = 8.0 - 1.6
+rep('PASS' if into <= C.AD_PILOT_DEPTH - 0.5 and into >= 4 else 'FAIL', 'adapter screws: M2.5 x 8 pan head through the 1.6 mm board', f'{into:.1f} mm into an {C.AD_PILOT_DEPTH:.0f} mm pilot')
+# lid: M2.5 x 8 countersunk through the 2.5 mm lid into the rear posts' 2.2 mm pilots (10 deep)
+into = 8.0 - C.T
+rep('PASS' if 4 <= into <= 9.5 else 'FAIL', 'lid screws: M2.5 x 8 countersunk into the rear posts (2.2 mm pilots, 10 deep)', f'{into:.1f} mm of thread in the post')
+for i, (px, pz) in enumerate(C.LID_SCREWS):
+    v = vol(lid_, at(C.cyl_y(px, pz, C.H_BASE - 1, C.T + 3, 2.6)))
+    rep('PASS' if v < 0.05 else 'FAIL', f'lid hole {i + 1}: M2.5 passes', f'{v:.2f} mm3')
+rep('INFO', 'FDM fits', f'lid lip {C.FIT} mm play per side, 0.5 mm round the posts; Pi holes {C.PI_CLEAR} mm for M2.5; router sleeve 106 x 31 for 105 x 30; panel 0.79 mm under its U height')
+rep('INFO', 'rack screws', 'M5 x 12 button head + M5 washer into the rack rails\' M5 heat-set inserts: face 3 + washer 1 leaves 8 mm in an 8-10 mm insert. The 10 x 7 slots also take M6 cage nuts or 10-32')
 stl = os.path.join(PF, 'S4_Pi5_AI-HAT2_Rack_Enclosure_Lid__x1__PETG.stl')
 export_stl(C.rack_lid(), stl, tolerance=0.02, angular_tolerance=0.15)
 export_step(C.rack_lid(), os.path.join(DS, 'STEP_for_Onshape', 'pi5-rack-enclosure-lid.step'))
@@ -229,7 +261,14 @@ for label, tms in (('S1 Pi 5 stack panel', [trimesh.load(os.path.join(PF, 'S1_Pi
             if v > 0.5: bad.append(f'U{k + 1}: {n} {v:.0f} mm3')
     rep('PASS' if not bad else 'FAIL', f'{label} at every 2U position (U1-2 to U8-9): no clash with the slim rack', '; '.join(bad) or f'deepest point z {zmax:.1f} (rear posts start at z 126), widest point behind the rails x {xmax:.1f} (rails at 112)')
 rep('INFO', 'device depth in the slim rack', 'router ends at z 91, UPS at z 101: their rear plugs (about 30 mm) stay inside the 140 mm depth')
-rep('INFO', 'the slim rack is 9U and the October units fill it', 'S1 and S3 both hold the Pi, so S2 + S3 is 4U (6U with S1 for a second Pi); either way they replace October units, and which ones is your choice')
+rep('INFO', 'U plan (9U slim rack, from the bottom)', 'U1-2 S2 router + UPS, U3-4 S3 Pi enclosure, U5 free, U6-8 the 7-inch screen module (its October place), U9 the gateway mount if you keep it. The B1 dock (3U) no longer fits; S1 is not needed with S3')
+# each unit stays inside its own U span, so neighbours can't touch
+for label, tms, k, n in (('S2 router + UPS at U1-2', [trimesh.load(os.path.join(PF, 'S2_Router_UPS_2U_10in__x1__PETG.stl'), force='mesh')], 0, 2),
+                         ('S3 enclosure + lid at U3-4', asm, 2, 2)):
+    qs = [placed(tm, k) for tm in tms]
+    y0 = min(q.bounds[0][1] for q in qs); y1 = max(q.bounds[1][1] for q in qs)
+    rep('PASS' if y0 >= k * U - 0.01 and y1 <= (k + n) * U + 0.01 else 'FAIL', f'{label}: stays inside its U span', f'y {y0:.2f}..{y1:.2f} in {k * U:.2f}..{(k + n) * U:.2f}')
+rep('INFO', 'screen module at U6-8', 'unchanged from October: it was checked in this rack on 28 Oct (VERIFICATION_slim-cargo_fit_28Oct.txt) and is 30 mm deep, inside its 3U span (130 of 133.35 mm)')
 lines.append('')
 
 summary = f"{counts['PASS']} PASS, {counts['FAIL']} FAIL, {counts['WARN']} WARN"

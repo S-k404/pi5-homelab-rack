@@ -7,9 +7,9 @@ standard, the same one the 9U rack follows): 254 mm wide, rail holes 236.525 mm 
 
 | File | Qty | Material | Size, mm (W × H × D) | What it holds |
 |---|---|---|---|---|
-| `S1_Pi5_Stack_2U_10in__x1__PETG.stl` | 1 | PETG black · 20 % | 254 × 88.1 × 112 | Pi 5 + AI HAT+ 2 + Argon 30 mm cooler, Waveshare adapter (F) beside it, ports through the front |
+| `S1_Pi5_Stack_2U_10in__x1__PETG.stl` (**not needed**: S3 replaces it; its holes were not updated on 12 Dec) | 0 | PETG black · 20 % | 254 × 88.1 × 112 | Pi 5 + AI HAT+ 2 + Argon 30 mm cooler, Waveshare adapter (F) beside it, ports through the front |
 | `S2_Router_UPS_2U_10in__x1__PETG.stl` | 1 | PETG black · 20 % | 254 × 88.1 × 128 | TP-Link TL-WR1502X sleeve (left) + Cuzor Mini UPS Pro cradle (right), seen from the front |
-| `S3_Pi5_AI-HAT2_Rack_Enclosure_2U_10in__x1__PETG.stl` | 1 | PETG black · 20 % | 254 × 88.1 × 101 | face and enclosure in one part: Pi 5 on M2.5 bosses, AI HAT+ 2 on its 16 mm header (30 mm left for its heatsink), Argon 30 mm cooler, adapter (F) on rails beside it; ports through the front window, air in through the face above it and out the rear |
+| `S3_Pi5_AI-HAT2_Rack_Enclosure_2U_10in__x1__PETG.stl` | 1 | PETG black · 20 % | 254 × 88.1 × 101 | face and enclosure in one part: Pi 5 on M2.5 bosses, AI HAT+ 2 on its 16 mm header (30 mm left for its heatsink), Argon 30 mm cooler, adapter (F) on four M2.5 bosses beside it; ports through the front window, air in through the face above it and out the rear |
 | `S4_Pi5_AI-HAT2_Rack_Enclosure_Lid__x1__PETG.stl` | 1 | PETG black · 20 % | 121.5 × 4.5 × 97.7 | vented lid for S3, 2 × M2.5 screws into the rear posts |
 
 **Plates:** `P1S_plates/PlateS1.3mf` and `PlateS2.3mf`, one panel each, face down, **brim off** (254 mm on the 256 mm
@@ -23,3 +23,13 @@ bed). `PlateS3.3mf` has the enclosure (floor down, so the rear wall isn't printe
 
 **Checks:** `../../03_CHECKS/VERIFICATION_standard-10in-2U-panels_12Dec.txt` (49 PASS, including the Slim Cargo 140 mm rack at every 2U position). Source and STEP files:
 `../../04_DESIGN_SOURCE/11_Standard_10in_2U_panels_Dec/`.
+
+## Screws (checked 12 Dec, `03_CHECKS/VERIFICATION_standard-10in-2U-panels_12Dec.txt`)
+| Where | Screw | Qty | Into |
+|---|---|:---:|---|
+| S2, S3 to the rack | M5 × 12 button head (ISO 7380) + M5 washer | 4 each | the rails' M5 heat-set inserts (8 mm left in the insert) |
+| Pi 5 in S3 | M2.5 × 14 countersunk (DIN 7991) | 4 | from under the floor, through the Pi into the AI HAT+ 2 kit's spacers (4.3 mm of thread) |
+| Adapter (F) in S3 | M2.5 × 8 pan head | 4 | 2.1 mm pilots in its bosses, self-tapping (6.4 mm) |
+| S4 lid | M2.5 × 8 countersunk (DIN 7991) | 2 | 2.2 mm pilots in the rear posts (5.5 mm) |
+| Router in S2 (optional) | M3 × 10 thumb screw | 2 | 2.5 mm pilots in the sleeve-top bosses |
+| UPS in S2 | 20 mm hook-and-loop strap | 1 | the cradle's strap slots |

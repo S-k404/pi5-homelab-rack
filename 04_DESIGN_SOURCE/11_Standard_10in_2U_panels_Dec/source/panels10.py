@@ -47,7 +47,7 @@ def router_ups_panel_std():
     body = face
 
     # ---- router sleeve (left)  TP-Link: 105 x 91.3 x 30 mm
-    iw, ih = 105.0 + 0.5, 30.0 + 0.5
+    iw, ih = 105.0 + 1.0, 30.0 + 1.0     # 0.5 mm play each side for FDM
     side_t, tb_t = 2.0, 3.0
     sx1 = 0.0                    # shares the centre wall with the UPS cradle
     ix1 = sx1 - side_t
@@ -60,8 +60,11 @@ def router_ups_panel_std():
     R_DEPTH = 45.0
     body += box(sx0, sx1, sy0, sy1, FACE_T - 0.01, FACE_T + R_DEPTH)
     body -= box(ix0, ix1, iy0, iy1, -1, FACE_T + R_DEPTH + 1)
-    for x in (ix0 + iw * 0.3, ix0 + iw * 0.7):        # optional M3 thumb screws
-        body -= cyl_y(x, FACE_T + R_DEPTH / 2, sy0 - 1, tb_t + 2, 2.8)
+    # optional M3 thumb screws from the top, into 2.5 mm pilots in 4 mm bosses on the sleeve (7 mm of thread in all),
+    # so the heads stay inside this 2U instead of hanging into the unit below
+    for x in (ix0 + iw * 0.3, ix0 + iw * 0.7):
+        body += cyl_y(x, FACE_T + R_DEPTH - 4.5, sy1 - 0.01, 4.01, 7.0)
+        body -= cyl_y(x, FACE_T + R_DEPTH - 4.5, iy1 - 1, tb_t + 6, 2.5)
     for i in range(9):                                # top vents
         body -= floor_slot(ix0 + 10 + i * 10.5, FACE_T + R_DEPTH / 2, 30, 4.0, iy1, tb_t)
     # gusset ribs under-side of the sleeve, joining face and sleeve top

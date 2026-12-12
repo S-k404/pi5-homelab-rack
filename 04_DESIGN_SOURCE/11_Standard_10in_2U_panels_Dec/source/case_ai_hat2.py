@@ -44,6 +44,12 @@ TAB_W, TAB_L = 10.0, 9.0      # floor tabs to screw the case to the rack tray
 TAB_Z = (14.0, D - 14.0)
 POST = 7.0
 
+# Waveshare's drawing (as the October holder, waveshare_f_holder.py): holes at x_d 24.05 / 82.05 from the ports end,
+# y_d 3.0 / 49.5 from the plug edge. Here the ports end faces the front (z = AD_Z0) and the plug edge faces the Pi (x = AD_X1).
+AD_HOLES_D = [(24.05, 3.0), (82.05, 3.0), (24.05, 49.5), (82.05, 49.5)]
+AD_HOLES = [(AD_X1 - yd, AD_Z0 + xd) for xd, yd in AD_HOLES_D]
+AD_BOSS, AD_PILOT, AD_PILOT_DEPTH = 6.0, 2.1, 8.0
+PI_CLEAR = 2.9                # M2.5 clearance through the floor and the Pi bosses (FDM holes print ~0.1-0.2 small)
 PI_HOLES = [(PI_X0 + 3.5 + dx, PI_Z0 + 23.5 + dz) for dx in (0, 49) for dz in (0, 58)]
 WIN = (AD_X0 - 1.0, PI_X1 + 1.0, PCB_TOP - 1.2, PCB_TOP + 17.5)   # front port window (x0, x1, y0, y1)
 WIN_BAR = (-4.5, 0.0)        # between adapter jacks (end x -4.75) and Pi ports (start x 0.25)
@@ -78,14 +84,16 @@ def case_base(tabs=True):
     # Pi bosses: M2.5 x 14 from below, through the Pi into the HAT's 16 mm spacers
     for hx, hz in PI_HOLES:
         b += cyl_y(hx, hz, T - 0.01, STAND + 0.01, 6.5)
-        b -= cyl_y(hx, hz, -1, T + STAND + 2, 2.8)
-        b -= Pos(hx, 0, hz) * Rot(-90, 0, 0) * Cone(2.9, 1.4, 1.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    # adapter rails (it is located by its plugs in the Pi's side ports) and zip-tie slots
+        b -= cyl_y(hx, hz, -1, T + STAND + 2, PI_CLEAR)
+        b -= Pos(hx, 0, hz) * Rot(-90, 0, 0) * Cone(2.9, PI_CLEAR / 2, 1.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    # adapter (F): side rails plus four M2.5 bosses on Waveshare's hole pattern (58 x 46.5); the board screws down
+    # from above with M2.5 x 8 pan heads that cut their own thread in the 2.1 mm pilots (blind, floor stays closed)
     for rx in (AD_X0 + 0.5, AD_X1 - 3.5):
         b += box(rx, rx + 3.0, T - 0.01, T + STAND, AD_Z0 + 2, AD_Z0 + AD_L - 4)
-    for zc in (AD_Z0 + 18, AD_Z0 + 72):
-        b -= box(AD_X0 + 4.0, AD_X0 + 7.5, -1, T + 1, zc - 4, zc + 4)
-        b -= box(AD_X1 - 7.5, AD_X1 - 4.0, -1, T + 1, zc - 4, zc + 4)
+    for hx, hz in AD_HOLES:
+        b += cyl_y(hx, hz, T - 0.01, STAND + 0.01, AD_BOSS)
+    for hx, hz in AD_HOLES:
+        b -= cyl_y(hx, hz, T + STAND - AD_PILOT_DEPTH, AD_PILOT_DEPTH + 1, AD_PILOT)
     # front port window: Pi USB x4 + Ethernet, adapter USB-C + RJ45 PoE + HDMI
     b -= box(WIN[0], WIN[1], WIN[2], WIN[3], -1, T + 1)
     # 4.5 mm bar between the adapter's jacks and the Pi's ports, so the wall above prints as two ~55 mm bridges

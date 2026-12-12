@@ -1,5 +1,7 @@
 # Rack stack, 12 Dec: router on top, switch, B1 printer, Pi at the bottom
 
+> **Replaced** by `../9_RACK_STACK_SCREEN_12DEC` (router + switch side by side so the screen fits, UPS beside the Pi). Kept for reference.
+
 This folder is the current set. Start with **BUILD_INSTRUCTIONS.md**. Older folders (5_, 6_, 7_) are kept for reference.
 
 ![stack](4_preview/rack-stack_front-and-side_12Dec.png)

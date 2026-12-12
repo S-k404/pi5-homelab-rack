@@ -1,0 +1,37 @@
+Standard 10-inch 2U panels (12 Dec 2026): checks on the 3D models, not physical tests
+Standard: 254 mm wide, rail holes 236.525 mm apart (EIA-310 10-inch, as in Jeff Geerling's mini-rack standard),
+1U = 44.45 mm, panel height 2U - 0.79 mm, holes at 6.35 and 38.10 mm in each U, 224 mm clear between the rails.
+
+== pi5-stack-10in-2u ==
+PASS  one valid solid  (1 solid(s))
+PASS  STL is watertight  (21784 triangles)
+PASS  width 254 mm (10 in)  (254.00)
+PASS  height 2U - 0.79 = 88.11 mm  (88.11)
+PASS  ear slot pitch 236.525 mm  (236.520; 8 slots)
+PASS  ear slots at 6.35 / 38.10 mm in each U  (y [-38.1, -6.35, 6.35, 38.1] vs [-38.1, -6.35, 6.35, 38.1])
+PASS  slots take M5 / M6 / 10-32 with float  (10.0 x 7.0 mm)
+PASS  nothing behind the face is wider than the 224 mm rail gap  (max |x| 104.00 mm)
+INFO  depth behind the front rails  (112.0 mm)
+PASS  fits the P1S bed face down (brim off: 254 mm on 256 mm)  (254.0 x 88.1, 112.0 tall)
+INFO  Pi 5 + Waveshare adapter (F) beside it, M2.5 bosses, port window in the face  (window x -97.0..16.5, clear height above the floor 85.1 mm)
+INFO  AI HAT+ 2 and the Argon 30 mm cooler  (stack height is not published: measure it; the side walls are 62 mm tall)
+PASS  PlateS1.3mf read back: on the bed, face down  (x 1.0..255.0, y 83.9..172.1)
+
+== router-ups-10in-2u ==
+PASS  one valid solid  (1 solid(s))
+PASS  STL is watertight  (20778 triangles)
+PASS  width 254 mm (10 in)  (254.00)
+PASS  height 2U - 0.79 = 88.11 mm  (88.11)
+PASS  ear slot pitch 236.525 mm  (236.520; 8 slots)
+PASS  ear slots at 6.35 / 38.10 mm in each U  (y [-38.1, -6.35, 6.35, 38.1] vs [-38.1, -6.35, 6.35, 38.1])
+PASS  slots take M5 / M6 / 10-32 with float  (10.0 x 7.0 mm)
+PASS  nothing behind the face is wider than the 224 mm rail gap  (max |x| 110.00 mm)
+INFO  depth behind the front rails  (128.0 mm)
+PASS  fits the P1S bed face down (brim off: 254 mm on 256 mm)  (254.0 x 88.1, 128.0 tall)
+PASS  TL-WR1502X (105 x 91.3 x 30, TP-Link spec) slides into its sleeve  (opening 105.5 x 30.5; overlap 0.0 mm3)
+PASS  Cuzor Mini UPS Pro (100 x 80 x 28, the repo's model) in the cradle, long side front to back (DC-IN through the front window, switch and OUT at the rear)  (inner width 104.0; overlap 0.0 mm3)
+PASS  Cuzor Mini UPS Pro (100 x 80 x 28, the repo's model) in the cradle, long side across  (inner width 104.0; overlap 0.0 mm3)
+INFO  UPS jacks  (with the long side across, its end faces (jacks) face the cradle walls: put it front to back)
+PASS  PlateS2.3mf read back: on the bed, face down  (x 1.0..255.0, y 83.9..172.1)
+
+23 PASS, 0 FAIL, 0 WARN

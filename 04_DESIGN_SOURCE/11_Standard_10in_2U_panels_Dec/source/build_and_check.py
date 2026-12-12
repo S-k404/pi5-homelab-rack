@@ -1,0 +1,144 @@
+"""Build the two standard 10-inch 2U panels, write the print files and run the checks.
+
+Usage: python3 build_and_check.py REPO_ROOT
+
+Writes:
+  04_DESIGN_SOURCE/11_Standard_10in_2U_panels_Dec/STEP_for_Onshape/*.step
+  01_PRINT_FILES/6_STANDARD_10in_2U_DEC/S1_*.stl, S2_*.stl and P1S_plates/PlateS1.3mf, PlateS2.3mf (+ layout png)
+  03_CHECKS/VERIFICATION_standard-10in-2U-panels_12Dec.txt (and a copy in this folder's checks/)
+
+Frame of these parts: x across (0 = rack centre line, +x to the RIGHT seen from the front), y up
+(0 = middle of the panel), z back from the front face. The face is z 0..3, so the parts print face down.
+Needs build123d, trimesh, manifold3d, shapely, networkx, matplotlib (pip install build123d trimesh ...).
+"""
+import os, sys, shutil
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from build123d import *
+import trimesh, numpy as np
+from shapely.geometry import Polygon
+import panels10 as P10
+
+ROOT = os.path.abspath(sys.argv[1])
+DS = os.path.join(ROOT, '04_DESIGN_SOURCE', '11_Standard_10in_2U_panels_Dec')
+PF = os.path.join(ROOT, '01_PRINT_FILES', '6_STANDARD_10in_2U_DEC')
+for d in (os.path.join(DS, 'STEP_for_Onshape'), os.path.join(DS, 'checks'), os.path.join(PF, 'P1S_plates')):
+    os.makedirs(d, exist_ok=True)
+
+U = 44.45
+BED = 256.0
+PARTS = [
+    ('pi5-stack-10in-2u', P10.pi_panel_std, 'S1_Pi5_Stack_2U_10in__x1__PETG', 'PlateS1'),
+    ('router-ups-10in-2u', P10.router_ups_panel_std, 'S2_Router_UPS_2U_10in__x1__PETG', 'PlateS2'),
+]
+lines, counts = [], {'PASS': 0, 'FAIL': 0, 'WARN': 0, 'INFO': 0}
+def rep(status, what, detail=''):
+    counts[status] += 1
+    lines.append(f"{status:5} {what}" + (f"  ({detail})" if detail else ''))
+
+def face_holes(mesh, z=1.5):
+    s = mesh.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
+    p2, T = s.to_2D()
+    out = []
+    for poly in p2.polygons_full:
+        for h in poly.interiors:
+            b = Polygon(h).bounds
+            out.append(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1]))
+    # to_2D may move the origin: map back with the transform
+    pts = np.array([[c[0], c[1], 0, 1] for c in out]) if out else np.zeros((0, 4))
+    if len(pts):
+        w = (T @ pts.T).T
+        out = [(w[i][0], w[i][1], out[i][2], out[i][3]) for i in range(len(out))]
+    return out
+
+def vol(a, b):
+    try:
+        i = a & b
+        return sum(s.volume for s in i.solids()) if i else 0.0
+    except Exception:
+        return float('nan')
+
+lines.append('Standard 10-inch 2U panels (12 Dec 2026): checks on the 3D models, not physical tests')
+lines.append('Standard: 254 mm wide, rail holes 236.525 mm apart (EIA-310 10-inch, as in Jeff Geerling\'s mini-rack standard),')
+lines.append('1U = 44.45 mm, panel height 2U - 0.79 mm, holes at 6.35 and 38.10 mm in each U, 224 mm clear between the rails.')
+lines.append('')
+
+for name, fn, stl_name, plate in PARTS:
+    part, info = fn()
+    lines.append(f'== {name} ==')
+    rep('PASS' if part.is_valid else 'FAIL', 'one valid solid', f'{len(part.solids())} solid(s)')
+    step = os.path.join(DS, 'STEP_for_Onshape', name + '.step')
+    export_step(part, step)
+    stl = os.path.join(PF, stl_name + '.stl')
+    export_stl(part, stl, tolerance=0.02, angular_tolerance=0.15)
+    m = trimesh.load(stl, force='mesh')
+    rep('PASS' if m.is_watertight else 'FAIL', 'STL is watertight', f'{len(m.faces)} triangles')
+    ex = m.extents
+    rep('PASS' if abs(ex[0] - 254.0) < 0.05 else 'FAIL', 'width 254 mm (10 in)', f'{ex[0]:.2f}')
+    rep('PASS' if abs(ex[1] - (2 * U - 0.79)) < 0.05 else 'FAIL', 'height 2U - 0.79 = 88.11 mm', f'{ex[1]:.2f}')
+    # ear slots
+    holes = [h for h in face_holes(m) if abs(abs(h[0]) - 118.2625) < 3]
+    xs = sorted({round(h[0], 2) for h in holes})
+    pitch = max(xs) - min(xs) if xs else 0
+    rep('PASS' if abs(pitch - 236.525) < 0.1 else 'FAIL', 'ear slot pitch 236.525 mm', f'{pitch:.3f}; {len(holes)} slots')
+    want = sorted([-U + i * U + o for i in (0, 1) for o in (6.35, 38.10)])   # about the 2U centre
+    got = sorted({float(round(h[1], 2)) for h in holes})
+    ok = len(got) == 4 and all(abs(a - b) < 0.1 for a, b in zip(got, want))
+    rep('PASS' if ok else 'FAIL', 'ear slots at 6.35 / 38.10 mm in each U', f'y {got} vs {[round(w, 2) for w in want]}')
+    if holes:
+        rep('PASS' if all(h[3] >= 6.5 and h[2] >= 9.5 for h in holes) else 'FAIL', 'slots take M5 / M6 / 10-32 with float',
+            f'{holes[0][2]:.1f} x {holes[0][3]:.1f} mm')
+    behind = m.vertices[m.vertices[:, 2] > 3.2]
+    reach = np.abs(behind[:, 0]).max()
+    rep('PASS' if reach <= 112.0 else 'FAIL', 'nothing behind the face is wider than the 224 mm rail gap', f'max |x| {reach:.2f} mm')
+    rep('INFO', 'depth behind the front rails', f'{ex[2]:.1f} mm')
+    fits = ex[0] <= 254.1 and ex[1] <= BED - 2 and ex[2] <= 250
+    rep('PASS' if fits else 'FAIL', 'fits the P1S bed face down (brim off: 254 mm on 256 mm)', f'{ex[0]:.1f} x {ex[1]:.1f}, {ex[2]:.1f} tall')
+    # device fits
+    if name.startswith('router'):
+        y0 = -(2 * U - 0.79) / 2
+        rx0, rx1 = info['router_x']
+        ow, oh = info['router_opening']
+        cx = (rx0 + rx1) / 2
+        router = Box(105.0, 30.0, 91.3, align=(Align.CENTER, Align.MIN, Align.MIN)).translate((cx, y0 + 3 + 0.25, 3.0))
+        v = vol(part, router)
+        rep('PASS' if v < 0.5 else 'FAIL', 'TL-WR1502X (105 x 91.3 x 30, TP-Link spec) slides into its sleeve',
+            f'opening {ow} x {oh}; overlap {v:.1f} mm3')
+        for label, w, d in (('long side front to back (DC-IN through the front window, switch and OUT at the rear)', 80.0, 100.0),
+                            ('long side across', 100.0, 80.0)):
+            ups = Box(w, 28.0, d, align=(Align.CENTER, Align.MIN, Align.MIN)).translate((55.0, y0 + 3 + 0.1, 4.0))
+            v = vol(part, ups)
+            rep('PASS' if v < 0.5 else 'FAIL', f'Cuzor Mini UPS Pro (100 x 80 x 28, the repo\'s model) in the cradle, {label}',
+                f'inner width {info["ups_inner_w"]}; overlap {v:.1f} mm3')
+        rep('INFO', 'UPS jacks', 'with the long side across, its end faces (jacks) face the cradle walls: put it front to back')
+    else:
+        rep('INFO', 'Pi 5 + Waveshare adapter (F) beside it, M2.5 bosses, port window in the face',
+            f'window x {info["window"][0]}..{info["window"][1]}, clear height above the floor {info["clear_above_floor"]:.1f} mm')
+        rep('INFO', 'AI HAT+ 2 and the Argon 30 mm cooler', 'stack height is not published: measure it; the side walls are 62 mm tall')
+    # plate: face down, centred on the bed
+    t = m.copy()
+    t.apply_translation([BED / 2 - t.bounds[:, 0].mean(), BED / 2 - t.bounds[:, 1].mean(), -t.bounds[0][2]])
+    plate_path = os.path.join(PF, 'P1S_plates', plate + '.3mf')
+    t.export(plate_path)
+    pm = trimesh.load(plate_path, force='mesh')
+    on_bed = pm.bounds[0][2] > -0.01 and pm.bounds[0][2] < 0.01 and pm.bounds[0][0] >= 0 and pm.bounds[1][0] <= BED and pm.bounds[1][1] <= BED
+    rep('PASS' if on_bed else 'FAIL', f'{plate}.3mf read back: on the bed, face down',
+        f'x {pm.bounds[0][0]:.1f}..{pm.bounds[1][0]:.1f}, y {pm.bounds[0][1]:.1f}..{pm.bounds[1][1]:.1f}')
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(5, 5))
+    ax.add_patch(plt.Rectangle((0, 0), BED, BED, fill=False, lw=1.5))
+    sec = pm.section(plane_origin=[0, 0, 1.5], plane_normal=[0, 0, 1])
+    for e in sec.discrete:
+        ax.plot(e[:, 0], e[:, 1], 'k-', lw=0.5)
+    ax.set_aspect('equal'); ax.set_xlim(-5, BED + 5); ax.set_ylim(-5, BED + 5)
+    ax.set_title(f'{plate}: {stl_name}\nface down, 256 mm bed, brim off', fontsize=8)
+    fig.savefig(os.path.join(PF, 'P1S_plates', plate + '_layout.png'), dpi=120); plt.close(fig)
+    lines.append('')
+
+summary = f"{counts['PASS']} PASS, {counts['FAIL']} FAIL, {counts['WARN']} WARN"
+lines.append(summary)
+txt = '\n'.join(lines) + '\n'
+for p in (os.path.join(ROOT, '03_CHECKS', 'VERIFICATION_standard-10in-2U-panels_12Dec.txt'),
+          os.path.join(DS, 'checks', 'VERIFICATION_standard-10in-2U-panels_12Dec.txt')):
+    open(p, 'w').write(txt)
+print(txt)

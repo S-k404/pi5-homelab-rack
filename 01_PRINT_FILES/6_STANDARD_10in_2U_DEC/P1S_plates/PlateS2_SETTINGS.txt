@@ -1,0 +1,16 @@
+Plate S2 (PETG): travel router sleeve + UPS cradle, standard 10-inch rack, 2U  --  added 12 Dec 2026
+==================================================================================================
+Holds: a TP-Link TL-WR1502X (105 x 91.3 x 30, TP-Link's spec page) in the left sleeve seen from the front, ports to
+the rear; and a Cuzor Mini UPS Pro 12 V (100 x 80 x 28, the model in 04_DESIGN_SOURCE/4_Pi_Unit_2U/Component_Models)
+in the right cradle. Put the UPS long side front to back: DC-IN to the front window, switch, LED and OUT to the rear.
+Before printing: check the router is no wider than 105.5 mm and no taller than 30.5 mm, and the UPS fits 104 mm across.
+Material: PETG black, at most 169 g (133 cm3 printed solid; less at 20% infill).
+
+BRIM OFF: the panel is 254 mm long on the 256 mm bed (1 mm from each edge). Front face down, 128 mm tall.
+Settings (Bambu P1S): 0.20mm Standard @BBL P1S, Generic PETG, 3 walls, 20% gyroid, supports OFF,
+Textured PEI no glue, enclosure CLOSED.
+
+On this plate:
+  - Router + UPS panel, 2U x1                   (../S2_Router_UPS_2U_10in__x1__PETG.stl)
+Hardware: 4 x M5 (or M6 cage-nut) screws + washers to the rails; 2 x M3 to hold the router (optional, 2.8 mm
+pilots in the sleeve); a hook-and-loop strap through the cradle's strap slots.

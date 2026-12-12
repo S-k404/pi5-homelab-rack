@@ -10,7 +10,9 @@
 | Folder map and the build | `README.md` |
 | What the 28 Oct review found and changed | `ULTRAREVIEW/README.md` |
 
-The build:
+**December 2026:** the two 2U panels for a standard 10-inch rack (Pi 5 stack; travel router + UPS) are in `01_PRINT_FILES/6_STANDARD_10in_2U_DEC/` (read its `README.md`).
+
+The October build:
 - the 9U rack
 - B1 dock v5
 - the 7" screen module

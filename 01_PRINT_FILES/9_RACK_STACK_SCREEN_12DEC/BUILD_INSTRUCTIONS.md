@@ -23,6 +23,13 @@ This replaces the first 12 Dec stack in `../8_RACK_STACK_12DEC`. What changed:
   - **From your photos:** the router's vent, mode switch and reset are on its left side (seen from the front). The vent's front half sat behind the sleeve wall, so that wall now has **4 vent slots**; set the mode switch before you slide the router in. The UPS has **IN at one end** and **OUT, the button and the light at the other**: IN goes to the back (its one cable), and the button, light and OUT face the front window.
   - **Your cables are UGREEN Cat7 braided 0.5 m** (30 AWG, F/FTP, round). They are thinner than the 6 mm cable the checks use, so every cable check still holds.
   - **Dust plugs** for the empty ports: 4 for RJ45 (switch ports 1 and 2, plus 2 spare) and 2 for HDMI, on plate P22.
+- **Round 16 (13 Dec), shorter screw list.** No print file changed: every hole is still there, you just fill fewer of them.
+  - **Frame joints:** 2 screws per joint (the front and back bosses), not 3. The two printed alignment keys in each joint keep the sides lined up, so the middle boss stays empty.
+  - **Router panel, B1 dock and screen:** 2 rack screws each, on opposite corners. The Pi enclosure keeps all 4, because it carries the UPS.
+  - **Back cover:** 2 screws per hood, on opposite corners.
+  - **No washers:** the 10 rack screws in the unit slots are flanged button heads instead. The other 32 M5 screws stay plain button heads, because a flange (about 11 to 12 mm across) is too wide for the frame's 10.5 mm counterbores and the cover's 11 mm bores.
+  - **Set screws:** none, unless your UPS is the 2.4 cm version (then 2).
+  - M5: 42 inserts and 42 screws, down from 60 and 60, and no washers. Only melt an insert where a screw goes.
 
 | U | Unit | Printed parts |
 |---|---|---|
@@ -55,11 +62,12 @@ Every printed part's size and weight: `PRINT_DIMENSIONS.md`.
 
 | Item | Qty | For |
 |---|---|---|
-| M5 heat-set inserts (rack rails) | 60 | frame joints, cap, handles, base bars, 4 per unit, and 12 in the rear rails for the back cover |
-| M5 × 12 button head (ISO 7380) + washers | 60 + 16 | same (12 of the screws hold the back cover, no washers) |
+| M5 heat-set inserts (Ø6.4 hole, 10 deep) | 42 | 12 frame joints (2 per joint), 4 cap, 4 handles, 6 base bars, 10 unit rack holes (Pi enclosure 4, router panel 2, B1 dock 2, screen 2), 6 back cover (2 per hood) |
+| M5 × 12 flanged button head (ISO 7380-2) | 10 | unit rack holes only: the flange (about 11 to 12 mm across) covers the 10 × 7 mm slots, so no washers |
+| M5 × 12 button head (ISO 7380, plain) | 32 | frame joints, cap, handles, base bars and back cover (their counterbores are 10.5 and 11 mm, too narrow for a flange) |
 | M3 heat-set inserts (Ø4 hole, 6 deep) | 12 | 4 in the B1 dock, 8 in the screen module (4 ears, 4 clip bosses) |
 | M3 × 8 button head (ISO 7380) | 12 | 8 for the ears (B1 dock and screen body), 4 for the screen clips |
-| M3 × 10 set screws, optional | 6 | 2 router, 2 switch, 2 UPS |
+| M3 × 10 set screws, only for a 2.4 cm UPS | 0 or 2 | press the UPS against the channel wall if it rattles |
 | M2.5 × 14 countersunk (DIN 7991) | 4 | Pi 5 into the AI HAT+ 2 kit's spacers |
 | M2.5 hex nuts (DIN 934 / ISO 4032, 5.0 mm across flats, 2.0 mm thick) | 4 | captive under the adapter (F) pads |
 | M2.5 × 6 pan head (ISO 7045 or DIN 7985) | 4 | adapter (F) down into the nuts |
@@ -106,26 +114,26 @@ Every printed part's size and weight: `PRINT_DIMENSIONS.md`.
 ## 4. Assembly
 
 1. **Inserts.** Soldering iron at about 220 °C for PETG, 200 °C for PLA. Test on P01 first: an M5 × 12 should bite and sit flush.
-2. **Plinth.** Join the two 2U base sides with the three base bars.
-3. **First 3U sides.** Stack them on the plinth. The rack is now U1–5.
-4. **B1 dock (U1–3).** 4 M3 inserts in the body, ears on with M3 × 8 button heads, bolt it at U1–3, stand the B1 in it face out.
+2. **Plinth.** Join the two 2U base sides with the three base bars (6 × M5).
+3. **First 3U sides.** Stack them on the plinth so the 2 keys drop into their slots. Each joint takes **2 × M5 × 12**, in the front and back bosses; leave the middle boss empty. The rack is now U1–5.
+4. **B1 dock (U1–3).** 4 M3 inserts in the body, ears on with M3 × 8 button heads, bolt it at U1–3 with **2 flanged M5 × 12** on opposite corners (top left, bottom right), stand the B1 in it face out.
 5. **Pi + UPS enclosure (U4–5).** The enclosure is turned round: its **port window is in the back wall**.
    - **Nuts first:** push one M2.5 hex nut into the open end of each of the 4 channels under the adapter pads, flat side down, and slide it along until it sits under the slot. A dab of glue or tape keeps it there if the enclosure is tipped. The channel stops it turning.
    - Pi 5 + AI HAT+ 2 exactly as before (4 × M2.5 × 14 countersunk up through the floor into the HAT kit's spacers). Seen from the back, the Pi is on the **right**.
    - Adapter (F), on the **left** seen from the back: push its USB-C and micro-HDMI plugs fully into the Pi's sockets first, then lower it onto the 4 pads. Let it sit wherever the plugs put it (0 to 3 mm from the Pi), then drive the 4 × **M2.5 × 6 pan heads** down through its holes and the slots into the nuts. Snug, not tight. Its RJ45 and HDMI face the back window, flush. The microSD card faces the slot in the front face.
-   - **UPS:** stand it on its long edge and slide it into the right-hand channel **from the back**, the end with the button, light and OUT first (IN stays at the back), until it stops on the 3 mm lip round the front window. Its sockets are at the back, 2 mm proud of the channel. The 2 mm ledges at the top stop it lifting out. Optional: 2 set screws through the outer wall.
-   - **No UPS?** Slide `U04-05_UPS-Bay-Blank` into the same channel from the back, vents to the front: its plug fills the face window flush, the top ledges hold it down, and the 2 set screws (if fitted) press on its side plate. Pull it out with a finger in the slot in its back plate.
-   - Lid on (2 × M2.5 × 8), bolt the panel at U4–5. The enclosure hangs on its 4 rack screws, like the other units.
-6. **Second 3U sides.** Stack them. The rack is now U1–8.
-7. **Screen (U6–8).** 8 M3 inserts in. Lay the screen face down in the body on 1 mm foam tape, press the 4 clips onto its corner tabs (M3 × 8 button heads), screw the 2 ears on (M3 × 8 button heads), bolt it at U6–8. Plug HDMI and micro-USB into its side sockets before you bolt it, and lead both back along the side.
+   - **UPS:** stand it on its long edge and slide it into the right-hand channel **from the back**, the end with the button, light and OUT first (IN stays at the back), until it stops on the 3 mm lip round the front window. Its sockets are at the back, 2 mm proud of the channel. The 2 mm ledges at the top stop it lifting out. Set screws only if it rattles (the 2.4 cm version): 2 through the outer wall.
+   - **No UPS?** Slide `U04-05_UPS-Bay-Blank` into the same channel from the back, vents to the front: its plug fills the face window flush, the top ledges hold it down, and the 2 set screws (if you fitted them) press on its side plate. Pull it out with a finger in the slot in its back plate.
+   - Lid on (2 × M2.5 × 8), bolt the panel at U4–5 with **all 4 flanged M5 × 12**: it is the heaviest unit, with the UPS in it.
+6. **Second 3U sides.** Stack them, 2 × M5 per joint as in step 3. The rack is now U1–8.
+7. **Screen (U6–8).** 8 M3 inserts in. Lay the screen face down in the body on 1 mm foam tape, press the 4 clips onto its corner tabs (M3 × 8 button heads), screw the 2 ears on (M3 × 8 button heads), bolt it at U6–8 with **2 flanged M5 × 12** on opposite corners. Plug HDMI and micro-USB into its side sockets before you bolt it, and lead both back along the side.
 8. **Router + switch (U9).** Both load from the back with their ports to the back.
    - **Switch** (right, seen from the front): turn it round so its **ports face the back**, slide it in from the back, LED end first, until it stops on the face. Its port end stands about 6 mm proud of the sleeve.
    - **Router** (left): set its mode switch (Hotspot / AP / Router) first, because it ends up against the side of the rack. Then slide it in **from the back**, front first, until it stops on the 2 mm lip round the rounded window. Its ports sit over the open tray behind the sleeve.
-   - Optional set screws in from the top for both.
-   - Plug the router-to-switch cable in now (section 5), then bolt the panel at U9.
-9. **Top.** 1U top sides, cap halves, handles.
+   - No set screws needed: the sleeves hold both. The pilot holes are there if one ever rattles.
+   - Plug the router-to-switch cable in now (section 5), then bolt the panel at U9 with **2 flanged M5 × 12** on opposite corners.
+9. **Top.** 1U top sides (2 × M5 per joint), cap halves (4 × M5), handles (4 × M5).
 10. **Cables.** Plug in and dress every cable as in section 5. Tie E1's spare as one flat loop down the back (R3 shows it). Push a dust plug into each empty RJ45 (switch ports 1 and 2), and into the HDMI when the screen is unplugged.
-11. **Back cover (fit last).** Melt 12 M5 inserts into the rear rail holes: the middle hole of the bottom and top U of each hood, both sides (the hoods show where). Drop the lower hood C1 over the power leads so they sit in its two bottom notches, then fit C2 and C3 above it. Each hood takes 4 × M5 × 12 button heads down its screw towers with a 3 mm hex key. Nothing touches a cable: the closest is 4 mm away.
+11. **Back cover (fit last).** Melt 6 M5 inserts into the rear rail holes, 2 per hood on opposite corners: the middle hole of the bottom U on the left and of the top U on the right, seen from the back (the hoods show all 4 places; the other 2 stay empty). Drop the lower hood C1 over the power leads so they sit in its two bottom notches, then fit C2 and C3 above it. Each hood takes 2 plain M5 × 12 button heads down its diagonal screw towers with a 3 mm hex key. Nothing touches a cable: the closest is 4 mm away.
 
 ## 5. Every cable and how it runs (all at the back)
 

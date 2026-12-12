@@ -6,7 +6,7 @@ D, OUT = sys.argv[1], sys.argv[2]
 FDM = 'FDM holes print about 0.1-0.2 mm under size; the ranges below allow for that.'
 # diameter rule: (min, max, what it is, fastener)
 RULES = {
- 'U04-05_Pi5-UPS-Enclosure_2U': [(5.5, 9.0, 'rack slot (10 x 7 stadium, measured as its round equivalent)', 'M5 x 12 button head + washer into the rail insert'),
+ 'U04-05_Pi5-UPS-Enclosure_2U': [(5.5, 9.0, 'rack slot (10 x 7 stadium, measured as its round equivalent)', 'M5 x 12 flanged button head (ISO 7380-2) into the rail insert'),
                                  (2.0, 2.3, 'lid post pilot, 10 deep', 'M2.5 x 8 countersunk self-taps in'),
                                  (2.4, 2.6, 'UPS set-screw pilot through the outer wall', 'M3 x 10 set screw taps in (optional)'),
                                  (2.8, 3.1, 'Pi hole through floor + boss, countersunk below', 'M2.5 x 14 countersunk passes'),
@@ -15,9 +15,9 @@ RULES = {
                                  (3.6, 5.9, 'countersink cone (section part-way down)', 'DIN 7991 M2.5 head 5.0 sits in the 5.8 cone')],
  'U04-05_Pi5-Enclosure-Lid': [(2.8, 3.1, 'lid hole', 'M2.5 x 8 countersunk passes'),
                               (3.6, 5.9, 'countersink cone', 'M2.5 head sits flush')],
- 'U09_Router-Switch-Panel_1U': [(5.5, 9.0, 'rack slot (10 x 7 stadium, measured as its round equivalent)', 'M5 x 12 button head + washer into the rail insert'), (2.4, 2.6, 'set-screw pilot from the top, 2 router + 2 switch', 'M3 x 10 set screw taps in (optional)')],
+ 'U09_Router-Switch-Panel_1U': [(5.5, 9.0, 'rack slot (10 x 7 stadium, measured as its round equivalent)', 'M5 x 12 flanged button head (ISO 7380-2) into the rail insert'), (2.4, 2.6, 'set-screw pilot from the top, 2 router + 2 switch', 'M3 x 10 set screw taps in (optional)')],
  'Ear_3U_B1-and-screen': [(3.3, 3.6, 'ear-to-body hole (countersink filled this round)', 'M3 x 8 button head passes'),
-                          (5.5, 9.0, 'rack hole', 'M5 x 12 button head + M5 washer (OD 10) into the rail insert')],
+                          (5.5, 9.0, 'rack hole', 'M5 x 12 flanged button head (ISO 7380-2, flange about 11 to 12 mm) into the rail insert')],
  'U06-08_Screen-7in-Body_3U': [(3.9, 4.2, 'insert hole, 6 deep: 4 ears + 4 clips', 'M3 heat-set insert (asks for a 4.0 hole)')],
  'U06-08_Screen-Clip': [(3.3, 3.6, 'clip hole', 'M3 x 8 button head passes')],
  'U01-03_B1-Dock-Body_3U': [(3.9, 4.2, 'ear insert hole, 6 deep', 'M3 heat-set insert')],

@@ -30,7 +30,7 @@ This folder has each plate as a 3MF with the parts already placed (one object pe
 - No part needed splitting: the biggest is 254 mm (S2 and S3), so they fit the 320 mm bed with room for a brim if you want one.
 - The longest single plate is S2 at about 8 hours. Everything else is under 7.
 - The two 1U top, 2U base and 3U module pairs are the same file printed twice.
-- Settings as before: PETG, 4 walls on the frame modules and 3 on the rest, no supports. The frame modules print as their STLs are saved, S2 face down, S3 floor down, and the lid top down.
+- Settings as before: 4–5 walls on the frame parts and 3 on the units, no supports. The frame modules print as their STLs are saved, S2 face down, S3 floor down, and the lid top down.
 
 ## Where each unit goes (from the bottom)
 

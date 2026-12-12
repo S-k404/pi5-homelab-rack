@@ -1,5 +1,7 @@
 # Home-lab rack: everything to print, in small steps (12 Dec)
 
+> **12 Dec:** replaced by `../8_RACK_STACK_12DEC/` (router on top, then the switch, the B1 printer and the Pi at the bottom). Kept for reference.
+
 The 9U Slim Cargo rack (140 mm deep) with three units, laid out as 16 small plates for a **320 × 320 mm bed**. Print them in order: after each step you build a bit more of the rack and test it, so a problem shows up before you've spent the filament on the rest.
 
 This folder has each plate as a 3MF with the parts already placed (one object per part), plus a layout picture. The STLs are in `../5_SLIM_CARGO_140mm_TRAVEL_PROTOTYPE`, `../6_STANDARD_10in_2U_DEC`, `../3_WAIT` and `../1_PRINT-NOW` (07, 08). Remake the plates with `04_DESIGN_SOURCE/11_Standard_10in_2U_panels_Dec/source/plates320.py OUT PRINT_ALL_FOLDER`.

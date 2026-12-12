@@ -261,7 +261,7 @@ for label, tms in (('S1 Pi 5 stack panel', [trimesh.load(os.path.join(PF, 'S1_Pi
             if v > 0.5: bad.append(f'U{k + 1}: {n} {v:.0f} mm3')
     rep('PASS' if not bad else 'FAIL', f'{label} at every 2U position (U1-2 to U8-9): no clash with the slim rack', '; '.join(bad) or f'deepest point z {zmax:.1f} (rear posts start at z 126), widest point behind the rails x {xmax:.1f} (rails at 112)')
 rep('INFO', 'device depth in the slim rack', 'router ends at z 91, UPS at z 101: their rear plugs (about 30 mm) stay inside the 140 mm depth')
-rep('INFO', 'U plan (9U slim rack, from the bottom)', 'U1-2 S2 router + UPS, U3-4 S3 Pi enclosure, U5 free, U6-8 the 7-inch screen module (its October place), U9 the gateway mount if you keep it. The B1 dock (3U) no longer fits; S1 is not needed with S3')
+rep('INFO', 'U plan (9U slim rack, from the bottom)', 'replaced on 12 Dec by the router-on-top stack: U1-2 Pi enclosure, U3-4 free, U5-7 B1 dock, U8 switch, U9 router + UPS. See VERIFICATION_rack-stack_12Dec.txt. The S1 and S2 panels here are kept for reference only')
 # each unit stays inside its own U span, so neighbours can't touch
 for label, tms, k, n in (('S2 router + UPS at U1-2', [trimesh.load(os.path.join(PF, 'S2_Router_UPS_2U_10in__x1__PETG.stl'), force='mesh')], 0, 2),
                          ('S3 enclosure + lid at U3-4', asm, 2, 2)):

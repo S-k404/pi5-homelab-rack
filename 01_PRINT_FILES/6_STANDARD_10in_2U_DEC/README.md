@@ -1,5 +1,7 @@
 # 6_STANDARD_10in_2U_DEC: panels for any standard 10-inch rack (12 Dec 2026)
 
+> **12 Dec:** replaced by `../8_RACK_STACK_12DEC/` (router on top, then the switch, the B1 printer and the Pi at the bottom). Kept for reference.
+
 2U panels and a 2U Pi 5 rack enclosure for the December home-lab build, made to the standard 10-inch rack instead of the 9U T0-look rack.
 Each part is 2U. S1 and S3 both hold the Pi 5, so S2 + S3 is the usual pair (**4U**). They bolt into any rack that follows the 10-inch standard (Jeff Geerling's mini-rack
 standard, the same one the 9U rack follows): 254 mm wide, rail holes 236.525 mm apart, 10 × 7 mm slots at 6.35 and

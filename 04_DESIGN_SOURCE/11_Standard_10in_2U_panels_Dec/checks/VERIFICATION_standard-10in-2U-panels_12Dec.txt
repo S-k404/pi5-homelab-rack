@@ -86,7 +86,7 @@ PASS  S1 Pi 5 stack panel at every 2U position (U1-2 to U8-9): no clash with the
 PASS  S2 router + UPS panel at every 2U position (U1-2 to U8-9): no clash with the slim rack  (deepest point z 125.0 (rear posts start at z 126), widest point behind the rails x 110.0 (rails at 112))
 PASS  S3 rack enclosure with its lid at every 2U position (U1-2 to U8-9): no clash with the slim rack  (deepest point z 98.0 (rear posts start at z 126), widest point behind the rails x 63.8 (rails at 112))
 INFO  device depth in the slim rack  (router ends at z 91, UPS at z 101: their rear plugs (about 30 mm) stay inside the 140 mm depth)
-INFO  U plan (9U slim rack, from the bottom)  (U1-2 S2 router + UPS, U3-4 S3 Pi enclosure, U5 free, U6-8 the 7-inch screen module (its October place), U9 the gateway mount if you keep it. The B1 dock (3U) no longer fits; S1 is not needed with S3)
+INFO  U plan (9U slim rack, from the bottom)  (replaced on 12 Dec by the router-on-top stack: U1-2 Pi enclosure, U3-4 free, U5-7 B1 dock, U8 switch, U9 router + UPS. See VERIFICATION_rack-stack_12Dec.txt. The S1 and S2 panels here are kept for reference only)
 PASS  S2 router + UPS at U1-2: stays inside its U span  (y 0.39..88.51 in 0.00..88.90)
 PASS  S3 enclosure + lid at U3-4: stays inside its U span  (y 89.29..177.41 in 88.90..177.80)
 INFO  screen module at U6-8  (unchanged from October: it was checked in this rack on 28 Oct (VERIFICATION_slim-cargo_fit_28Oct.txt) and is 30 mm deep, inside its 3U span (130 of 133.35 mm))

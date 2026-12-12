@@ -11,7 +11,7 @@ This replaces the first 12 Dec stack in `../8_RACK_STACK_12DEC`. What changed:
   - the **Pi enclosure is turned round**: its port window is in the back wall, and the face is closed and vented, with the microSD slot reachable from the front;
   - the **UPS sockets face the back**; its lights show through the window in the face.
 - **The Pi runs on PoE** from the switch, through the Waveshare adapter (F), and the adapter now sits on **M2.5 heat-set inserts** (its holes are M2.5; the Printables cases for Waveshare Pi 5 boards use the same). Every cable is listed in section 5.
-- **Round 12 (12 Dec, late):** your 0.5 m UGREEN Cat 6 **shielded** cables are checked **to scale** with straight plugs and real bends (`4_renders/R5_cables-to-scale.png`). All three reach and none touches the screen, but they need **171 mm** of depth, so in the 140 mm frame the plugs and bends stand **31 mm out of the back**. How to deal with that is your choice (section 7). Every screw hole was measured from the print files: the 3U ears now take **M3 button heads** (their countersink left a 0.8 mm edge). New: an optional **blank for the UPS bay**.
+- **Round 12 (12 Dec, late):** your 0.5 m UGREEN Cat 6 **shielded** cables are checked **to scale** with straight plugs and real bends (`4_renders/R5_cables-to-scale.png`). All three reach and none touches the screen, but they need **171 mm** of depth, so in the 140 mm frame the plugs and bends stand **31 mm out of the back**. You chose to **keep the 140 mm frame** and unplug the three short cables for travel (section 7). Every screw hole was measured from the print files: the 3U ears now take **M3 button heads** (their countersink left a 0.8 mm edge). New: an optional **blank for the UPS bay**.
 
 | U | Unit | Printed parts |
 |---|---|---|
@@ -118,7 +118,7 @@ Checked **to scale** for your UGREEN Cat 6 shielded 0.5 m cables with straight p
 Why two Ethernet cables go to the Pi unit: the adapter (F) takes PoE in on its RJ45 and feeds the Pi through its USB-C plug, so E2 powers the Pi. The adapter's 2.5G port only carries data over its 16-pin PCIe cable, and the AI HAT+ 2 already uses the Pi's one PCIe socket, so the Pi's network goes through its own Ethernet port on E3.
 
 - **The screen is not in the way.** It is 30 mm deep at the front of U6–8; the cables pass about 137 mm behind it.
-- **The depth is what matters.** The deepest jack (the switch) is 98 mm behind the front rails, so a straight plug + bend reaches **171 mm**. The 140 mm frame leaves the plug boots and bends **31 mm out of the back**. Section 7 has the options.
+- **The depth is what matters.** The deepest jack (the switch) is 98 mm behind the front rails, so a straight plug + bend reaches **171 mm**. In the 140 mm frame you chose, the plug boots and bends stand **31 mm out of the back**; unplug them for travel (section 7).
 - No cable touches a unit, the rack frame or another cable (E1–E2 13 mm apart, E2–E3 10 mm). The adapters and chargers stay outside the rack. Switch ports 1–2 stay free.
 
 ## 6. Power
@@ -130,17 +130,17 @@ Why two Ethernet cables go to the Pi unit: the adapter (F) takes PoE in on its R
 - **Screen:** 5 V about 0.5 A from a Pi USB port.
 - **B1:** USB-C from a charger or the Pi; prints over Bluetooth.
 
-## 7. Travel: the suitcase, and how deep the rack should be
+## 7. Travel: the suitcase
 
-`4_renders/R4_in-carry-on-suitcase.png` shows the rack lying **face down** in a generic carry-on clamshell (about 55 × 40 × 23 cm outside, 51 × 36 × 21 cm inside), with the straight shielded cables plugged in. With the plugs standing out of the back it is 458 × 280 × about 174 mm, so on 12 mm of foam it leaves 52 mm along the length, 80 mm across and about **24 mm** above the plugs. Unplug the adapters and chargers and pack them beside the rack. Lay a foam sheet over the screen glass before you close the case.
+`4_renders/R4_in-carry-on-suitcase.png` shows the rack lying **face down** in a generic carry-on clamshell (about 55 × 40 × 23 cm outside, 51 × 36 × 21 cm inside). It is drawn with the cables still plugged in, the worst case: 458 × 280 × about 174 mm, which still leaves 52 mm along the length, 80 mm across and about 24 mm on top. Unplug the adapters and chargers and pack them beside the rack. Lay a foam sheet over the screen glass before you close the case.
 
-The depth is still your choice. These files are the 140 mm frame:
+**Your choice: the 140 mm frame (these files).** In use, the three Ethernet plugs and their bends stand about 31 mm out of the back, so leave room behind the rack on the desk. For travel:
 
-1. **Keep the 140 mm frame (these files).** The plugs and bends stand 31 mm out of the back, unprotected. Thinnest frame; for travel you can unplug the three short cables and the rack is 143 mm deep.
-2. **Deepen the frame to about 175 mm.** The straight cables stay plugged in and inside the frame. The side modules, base bars and cap get reprinted; about 20 mm left in the suitcase.
-3. **Use 90° (up or down angled) or slim flat patch cables instead.** They need about 126 mm, so everything fits inside 140 mm, or a thinner frame. This means buying 3 new cables.
+1. Unplug E1, E2 and E3 at both ends and coil them in a pouch. The power leads stay as they are.
+2. The rack is then 458 × 280 × about 153 mm (frame plus the power leads' bends), which leaves about **45 mm** above it in the suitcase for soft foam.
+3. Plug them back in as in section 5: blue E1 router to switch port 5, yellow E2 switch port 4 to the adapter (F), orange E3 switch port 3 to the Pi.
 
-Moving or shrinking the screen doesn't change the depth: the devices behind it set it.
+Moving or shrinking the screen wouldn't change the depth: the devices behind it set it. If you ever want the cables to stay plugged in, either a 175 mm frame or 90° plugs (about 126 mm) would do it.
 
 ## 8. Real sizes used, with sources
 
@@ -156,7 +156,6 @@ Moving or shrinking the screen doesn't change the depth: the devices behind it s
 ## 9. Not confirmed yet (measure before printing that part)
 
 - **Your cable's real plug + boot length.** Measure from where the plug enters the jack to where the cable starts to bend. The check uses 45 mm; each extra mm makes the rack 1 mm deeper.
-- **Rack depth:** 140 mm (these files), about 175 mm, or angled cables (section 7).
 - **PoE power the adapter (F) can pass to the Pi.** Waveshare lists PoE but not its wattage. If the Pi shows a low-power warning under load, power it from the adapter's USB-C or 7–24 V terminal instead.
 - **Switch power jack.** TP-Link's pages and quick start guide don't show where it is. The design assumes it's on the port side, so it ends up at the back too.
 - **UPS height on its edge (the 80 mm side).** The channel takes up to about 81.4 mm. This is the tightest fit in the stack.

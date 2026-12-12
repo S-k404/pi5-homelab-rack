@@ -25,6 +25,7 @@ SRC = {
  'covmid': ('C2_Back-Cover-Middle_U04-06__x1__PETG.stl', None, 'PETG', 0.20),
  'covup': ('C3_Back-Cover-Upper_U07-09__x1__PETG.stl', None, 'PETG', 0.20),
  'dust': ('A1_Dust-Plugs_4x-RJ45_2x-HDMI__x1__PETG.stl', None, 'PETG', 1.00),
+ 'strip': ('A2_Belkin-Strip-Holder_right-side__x1__PETG.stl', None, 'PETG', 0.30),
 }
 DENS = {'PETG': 1.27, 'PLA': 1.24}
 def load(key):
@@ -44,7 +45,7 @@ def grams(m, mat, inf):
 # plate list in build order: (name, [(key, count)], what to do after it)
 PLATES = [
  ('P01_frame-top-1U_TEST', [('top1U', 1)], 'Test plate. Melt an M5 insert into one rail hole and one joint boss; an M5 x 12 should bite and sit flush. Tune temperature here before the big parts.'),
- ('P02_frame-base-2U_1of2', [('base2U', 1)], '2U base side, 1 of 2.'),
+ ('P02_frame-base-2U_1of2', [('base2U', 1)], '2U base side, 1 of 2. Its outer face has 4 small holes at the posts: they take the M5 inserts for the strip holder.'),
  ('P03_frame-base-2U_2of2', [('base2U', 1)], '2U base side, 2 of 2.'),
  ('P04_frame-base-bars', [('bar', 3)], 'Build the plinth: 2 base sides + 3 bars.'),
  ('P05_frame-3U_1of4', [('mod3U', 1)], '3U side, left, for the middle of the rack.'),
@@ -65,6 +66,7 @@ PLATES = [
  ('P20_back-cover-middle_U04-06', [('covmid', 1)], 'Back cover, middle hood. Back plate down, no supports.'),
  ('P21_back-cover-upper_U07-09', [('covup', 1)], 'Back cover, upper hood. Back plate down, no supports. Fit all three last: 4 x M5 x 12 each into the rear rail inserts.'),
  ('P22_dust-plugs_RJ45-and-HDMI', [('dust', 1)], 'Dust plugs: 4 for RJ45 (switch ports 1-2 + 2 spare), 2 for HDMI. Flanges down, no supports. Print and try one before the rest.'),
+ ('P23_belkin-strip-holder', [('strip', 1)], 'Belkin strip holder. Flat face (the one against the rack) down, no supports. 2 M5 inserts go in the 2U base side, not in this part.'),
 ]
 def pack(meshes):
     # simple shelf packing, largest first, inside BED - 2*MARGIN

@@ -20,7 +20,7 @@ All of it prints in **PLA or PETG** as you like. PETG is listed for the frame, t
 | Part | File | Qty | Material | Size on the bed (X × Y × Z) | Infill | Weight each | Plates |
 |---|---|---|---|---|---|---|---|
 | Frame side, top 1U | `F1_Frame-Side-Top-1U__x2__PETG` | 2 | PETG | **140.0 × 47.5 × 28.0** | 25 % | 58 g | P01, P15 |
-| Frame side, base 2U | `F2_Frame-Side-Base-2U__x2__PETG` | 2 | PETG | **140.0 × 106.9 × 40.0** | 25 % | 113 g | P02, P03 |
+| Frame side, base 2U (4 insert holes for the strip holder) | `F2_Frame-Side-Base-2U__x2__PETG` | 2 | PETG | **140.0 × 106.9 × 40.0** | 25 % | 113 g | P02, P03 |
 | Frame base bar | `F3_Frame-Base-Bar__x3__PETG` | 3 | PETG | **223.4 × 15.0 × 13.0** | 30 % | 30 g | P04 |
 | Frame side, 3U module | `F4_Frame-Side-3U__x4__PETG` | 4 | PETG | **140.0 × 136.4 × 28.0** | 25 % | 132 g | P05, P06, P10, P11 |
 | Frame cap half | `F5_Frame-Cap-Half__x2__PETG` | 2 | PETG | **147.8 × 140.0 × 22.0** | 20 % | 86 g | P16, P17 |
@@ -37,8 +37,9 @@ All of it prints in **PLA or PETG** as you like. PETG is listed for the frame, t
 | Back cover, middle hood (optional) | `C2_Back-Cover-Middle_U04-06__x1__PETG` | 1 | PETG | **280.0 × 132.9 × 37.4** | 20 % | 158 g | P20 |
 | Back cover, upper hood (optional) | `C3_Back-Cover-Upper_U07-09__x1__PETG` | 1 | PETG | **280.0 × 133.1 × 37.4** | 20 % | 185 g | P21 |
 | Dust plugs, 4 RJ45 + 2 HDMI (one plate) | `A1_Dust-Plugs_4x-RJ45_2x-HDMI__x1__PETG` | 1 | PETG | **69.0 × 37.5 × 11.0** | 100 % | 7 g | P22 |
+| Belkin strip holder (optional) | `A2_Belkin-Strip-Holder_right-side__x1__PETG` | 1 | PETG | **45.0 × 126.0 × 51.5** | 30 % | 69 g | P23 |
 
-Total: about **2,135 g PETG + 270 g PLA**, about **126 h** on 22 plates (P18–P21 are the optional UPS blank and back cover: without them about 1,840 g and 98 h). P22 is the dust plugs: print them solid (100 % infill); they're tiny.
+Total: about **2,204 g PETG + 270 g PLA**, about **130 h** on 23 plates (P18–P21 are the optional UPS blank and back cover, P23 the optional strip holder: without them about 1,840 g and 98 h). P22 is the dust plugs: print them solid (100 % infill); they're tiny.
 
 ## The Pi 5 enclosure (U4–5), the part you asked about
 

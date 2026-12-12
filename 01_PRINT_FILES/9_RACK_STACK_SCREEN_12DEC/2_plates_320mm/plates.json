@@ -27,7 +27,7 @@
     1
    ]
   ],
-  "note": "2U base side, 1 of 2.",
+  "note": "2U base side, 1 of 2. Its outer face has 4 small holes at the posts: they take the M5 inserts for the strip holder.",
   "g": 113,
   "h": 5.9,
   "mat": "PETG",
@@ -447,6 +447,26 @@
    69.0,
    37.5,
    11.0
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P23_belkin-strip-holder",
+  "items": [
+   [
+    "strip",
+    1
+   ]
+  ],
+  "note": "Belkin strip holder. Flat face (the one against the rack) down, no supports. 2 M5 inserts go in the 2U base side, not in this part.",
+  "g": 69,
+  "h": 3.7,
+  "mat": "PETG",
+  "size": [
+   45.0,
+   126.0,
+   51.5
   ],
   "ok": true,
   "objects": 1

@@ -30,6 +30,12 @@ This replaces the first 12 Dec stack in `../8_RACK_STACK_12DEC`. What changed:
   - **No washers:** the 10 rack screws in the unit slots are flanged button heads instead. The other 32 M5 screws stay plain button heads, because a flange (about 11 to 12 mm across) is too wide for the frame's 10.5 mm counterbores and the cover's 11 mm bores.
   - **Set screws:** none, unless your UPS is the 2.4 cm version (then 2).
   - M5: 42 inserts and 42 screws, down from 60 and 60, and no washers. Only melt an insert where a screw goes.
+- **Round 16, Belkin strip holder.** A new part, `A2_Belkin-Strip-Holder_right-side`, holds your Belkin 3-socket strip (Economy Series F9E300) upright on the outside of the rack's **right-hand side (seen from the front), at the back**, sockets facing back and flush with the frame. That is the side where the UPS (P1) and switch (P2) leads come out.
+  - It stands on the desk beside the rack (0.3 mm higher than the feet, so the rack still stands on its own feet) and is held upright by 2 × M5 × 12 into inserts in the **2U base side's rear post**.
+  - **F2 (2U base side) changed:** it now has 4 insert holes (Ø6.4 × 10) in the outer face of its posts, 2 per post, so either printed copy can carry the holder. They sit in solid post, 8.5 mm from the rail inserts. If you already printed F2, drill the 2 rear ones yourself: Ø6.4 mm, 10 mm deep, 7 mm in from the back face, 33 and 88 mm above the bottom of the feet.
+  - The strip size is from the listing you sent: about 135 × 41 mm, with the height taken as 41 mm. The channel is 42 × 42 mm. No lips cover the socket face, so a wide adapter sits right on it.
+  - For travel, two zip ties go round the strip through the holder, or you lift the strip out.
+  - Check: `3_checks/VERIFICATION_strip-holder_13Dec.txt` (19 PASS). Drawing: `4_renders/R8_belkin-strip-holder.png`.
 
 | U | Unit | Printed parts |
 |---|---|---|
@@ -39,8 +45,9 @@ This replaces the first 12 Dec stack in `../8_RACK_STACK_12DEC`. What changed:
 | U1–3 | NIIMBOT B1 label printer, standing face out | `U01-03_B1-Dock-Body_3U__x1__PLA` + 2 ears |
 | U4–5, optional | blank that fills the UPS bay when the UPS is out | `U04-05_UPS-Bay-Blank__x1__PETG` |
 | back, optional | back cover, three hoods (C1 U1–3, C2 U4–6, C3 U7–9) | `C1_Back-Cover-Lower_U01-03__x1__PETG`, `C2_Back-Cover-Middle_U04-06__x1__PETG`, `C3_Back-Cover-Upper_U07-09__x1__PETG` |
+| right side, at the back, optional | holder for the Belkin 3-socket strip | `A2_Belkin-Strip-Holder_right-side__x1__PETG` |
 | ears | the same 3U ear for the B1 dock and the screen | `Ear_3U_B1-and-screen__x4__PLA` (print 4) |
-| frame | side modules, base bars, cap, handles | `F1`…`F6` files (unchanged) |
+| frame | side modules, base bars, cap, handles | `F1`…`F6` files (F2 now has 4 insert holes for the strip holder; the rest unchanged) |
 
 File names read: **where it goes \_ what it is \_\_ how many to print \_\_ material**.
 
@@ -55,6 +62,7 @@ Renders, all new (`4_renders/`, true scale, 100 mm black and white scale bars in
 - `R5_side-section_cables-and-cover.png`: side section with the 140, 171 and 177.4 mm dimensions.
 - `R6_in-carry-on-suitcase.png`: packed face down with the cover on and the cables plugged in.
 - `R7_pi5-enclosure_close-up_from-behind.png`: the Pi enclosure seen from behind: top view with the lid off, the back window with every jack, and a cut through one adapter pad with its nut and screw.
+- `R8_belkin-strip-holder.png`: the strip holder seen from above and from behind, with its screws and the strip.
 
 Every printed part's size and weight: `PRINT_DIMENSIONS.md`.
 
@@ -62,9 +70,9 @@ Every printed part's size and weight: `PRINT_DIMENSIONS.md`.
 
 | Item | Qty | For |
 |---|---|---|
-| M5 heat-set inserts (Ø6.4 hole, 10 deep) | 42 | 12 frame joints (2 per joint), 4 cap, 4 handles, 6 base bars, 10 unit rack holes (Pi enclosure 4, router panel 2, B1 dock 2, screen 2), 6 back cover (2 per hood) |
+| M5 heat-set inserts (Ø6.4 hole, 10 deep) | 44 | 12 frame joints (2 per joint), 4 cap, 4 handles, 6 base bars, 10 unit rack holes (Pi enclosure 4, router panel 2, B1 dock 2, screen 2), 6 back cover (2 per hood), 2 strip holder (rear post of the right-hand 2U base side) |
 | M5 × 12 flanged button head (ISO 7380-2) | 10 | unit rack holes only: the flange (about 11 to 12 mm across) covers the 10 × 7 mm slots, so no washers |
-| M5 × 12 button head (ISO 7380, plain) | 32 | frame joints, cap, handles, base bars and back cover (their counterbores are 10.5 and 11 mm, too narrow for a flange) |
+| M5 × 12 button head (ISO 7380, plain) | 34 | frame joints, cap, handles, base bars, back cover and strip holder (their counterbores are 10.5 and 11 mm, too narrow for a flange) |
 | M3 heat-set inserts (Ø4 hole, 6 deep) | 12 | 4 in the B1 dock, 8 in the screen module (4 ears, 4 clip bosses) |
 | M3 × 8 button head (ISO 7380) | 12 | 8 for the ears (B1 dock and screen body), 4 for the screen clips |
 | M3 × 10 set screws, only for a 2.4 cm UPS | 0 or 2 | press the UPS against the channel wall if it rattles |
@@ -73,6 +81,7 @@ Every printed part's size and weight: `PRINT_DIMENSIONS.md`.
 | M2.5 × 6 pan head (ISO 7045 or DIN 7985) | 4 | adapter (F) down into the nuts |
 | M2.5 × 8 countersunk | 2 | lid |
 | 1 mm foam tape | a strip | under the screen's 4 corner tabs |
+| Zip ties, up to 4.8 mm wide | 2 | hold the Belkin strip in its holder for travel |
 | Your UGREEN Cat 6 shielded patch cables, **0.5 m**, straight plugs | 3 (you have 2: one more) | E1 router to switch, E2 PoE to the adapter (F), E3 switch to the Pi's own Ethernet (section 5) |
 | Flat HDMI, 0.5 m | 1 | screen to the adapter (F) HDMI at the back of the Pi unit (route about 0.35–0.4 m, estimate) |
 | Micro-USB (USB-A to micro-B), 0.5 m | 1 | screen touch + 5 V power from a Pi USB port at the back |
@@ -84,12 +93,12 @@ Every printed part's size and weight: `PRINT_DIMENSIONS.md`.
 - Already oriented in the 3MFs: panels face down, the Pi enclosure standing on its floor, the lid top down, the screen body bezel down.
 - Bed 320 × 320 with a 5 mm margin. Every plate reads back inside it.
 
-## 3. Print order (18 small plates + 4 optional, about 2,405 g and 126 h with the blank and the back cover)
+## 3. Print order (18 small plates + 5 optional, about 2,474 g and 130 h with the blank, the back cover and the strip holder)
 
 | Plate | Parts | Material | g | h | After it |
 |---|---|---|---|---|---|
 | P01_frame-top-1U_TEST | top1U x1 | PETG | 58 | 3.2 | Test plate. Melt an M5 insert into one rail hole and one joint boss; an M5 x 12 should bite and sit flush. Tune temperature here before the big parts. |
-| P02_frame-base-2U_1of2 | base2U x1 | PETG | 113 | 5.9 | 2U base side, 1 of 2. |
+| P02_frame-base-2U_1of2 | base2U x1 | PETG | 113 | 5.9 | 2U base side, 1 of 2. Its outer face has 4 small holes at the posts: they take the M5 inserts for the strip holder. |
 | P03_frame-base-2U_2of2 | base2U x1 | PETG | 113 | 5.9 | 2U base side, 2 of 2. |
 | P04_frame-base-bars | bar x3 | PETG | 90 | 4.9 | Build the plinth: 2 base sides + 3 bars. |
 | P05_frame-3U_1of4 | mod3U x1 | PETG | 132 | 6.8 | 3U side, left, for the middle of the rack. |
@@ -110,11 +119,12 @@ Every printed part's size and weight: `PRINT_DIMENSIONS.md`.
 | P20_back-cover-middle_U04-06 | C2 x1 | PETG | 158 | 8.1 | Back cover, middle hood. Back plate down, no supports. |
 | P21_back-cover-upper_U07-09 | C3 x1 | PETG | 185 | 9.5 | Back cover, upper hood. Back plate down, no supports. |
 | P22_dust-plugs_RJ45-and-HDMI | dust plugs x1 plate | PETG | 7 | 0.6 | 4 RJ45 plugs and 2 HDMI plugs, flanges down, 100 % infill. Try one before relying on the rest. |
+| P23_belkin-strip-holder | holder x1 | PETG | 69 | 3.7 | Belkin strip holder. The flat face that goes against the rack goes down on the bed, no supports. |
 
 ## 4. Assembly
 
 1. **Inserts.** Soldering iron at about 220 °C for PETG, 200 °C for PLA. Test on P01 first: an M5 × 12 should bite and sit flush.
-2. **Plinth.** Join the two 2U base sides with the three base bars (6 × M5).
+2. **Plinth.** If you'll fit the Belkin strip holder, first melt 2 M5 inserts into the 2 holes in the outer face of the right-hand base side (seen from the front), the ones next to the back. Then join the two 2U base sides with the three base bars (6 × M5).
 3. **First 3U sides.** Stack them on the plinth so the 2 keys drop into their slots. Each joint takes **2 × M5 × 12**, in the front and back bosses; leave the middle boss empty. The rack is now U1–5.
 4. **B1 dock (U1–3).** 4 M3 inserts in the body, ears on with M3 × 8 button heads, bolt it at U1–3 with **2 flanged M5 × 12** on opposite corners (top left, bottom right), stand the B1 in it face out.
 5. **Pi + UPS enclosure (U4–5).** The enclosure is turned round: its **port window is in the back wall**.
@@ -134,6 +144,7 @@ Every printed part's size and weight: `PRINT_DIMENSIONS.md`.
 9. **Top.** 1U top sides (2 × M5 per joint), cap halves (4 × M5), handles (4 × M5).
 10. **Cables.** Plug in and dress every cable as in section 5. Tie E1's spare as one flat loop down the back (R3 shows it). Push a dust plug into each empty RJ45 (switch ports 1 and 2), and into the HDMI when the screen is unplugged.
 11. **Back cover (fit last).** Melt 6 M5 inserts into the rear rail holes, 2 per hood on opposite corners: the middle hole of the bottom U on the left and of the top U on the right, seen from the back (the hoods show all 4 places; the other 2 stay empty). Drop the lower hood C1 over the power leads so they sit in its two bottom notches, then fit C2 and C3 above it. Each hood takes 2 plain M5 × 12 button heads down its diagonal screw towers with a 3 mm hex key. Nothing touches a cable: the closest is 4 mm away.
+12. **Belkin strip holder (optional).** The 2 inserts went into the right-hand base side in step 2. Stand the holder on the desk against that side, flush with the back, and fix it with 2 plain M5 × 12 button heads from inside the empty channel (3 mm hex key). Slide the strip in from the top, sockets facing back, cord down through the slot in the floor (or out of the top, if its cord leaves the other end). Plug in the UPS adapter (P1), the switch's 53.5 V adapter (P2) and the router's USB-C charger (P3). Hold the strip with one hand when you pull a plug out, because the back is open. P3 comes out on the left, so run it along the bottom of the back cover to the holder (about 0.35 m).
 
 ## 5. Every cable and how it runs (all at the back)
 
@@ -168,7 +179,7 @@ Why two Ethernet cables go to the Pi unit: the adapter (F) takes PoE in on its R
 
 ## 7. Travel: the suitcase
 
-`4_renders/R6_in-carry-on-suitcase.png` shows the rack lying **face down** in a generic carry-on clamshell (about 55 × 40 × 23 cm outside, 51 × 36 × 21 cm inside). Unplug the adapters and chargers and pack them beside the rack. Lay a foam sheet over the screen glass before you close the case.
+`4_renders/R6_in-carry-on-suitcase.png` shows the rack lying **face down** in a generic carry-on clamshell (about 55 × 40 × 23 cm outside, 51 × 36 × 21 cm inside). Unplug the adapters and chargers and pack them beside the rack. With the strip holder on, the rack is about 332 mm across, which leaves about **28 mm** across: put 2 zip ties round the strip through the holder (front wall holes, side grooves) and coil its cord, or lift the strip out. Lay a foam sheet over the screen glass before you close the case.
 
 **With the back cover on (recommended).** The three Ethernet cables and the power leads stay plugged in. The rack is 458 × 280 × about 180 mm (frame 140 + cover 37.4 + the ears), which leaves 52 mm along the length, 80 mm across and about **18 mm** on top for thin foam.
 
@@ -193,7 +204,7 @@ Moving or shrinking the screen wouldn't change the depth: the devices behind it 
 
 ## 9. Not confirmed yet (measure before printing that part)
 
-- **Belkin 3-socket strip holder.** Belkin doesn't publish the strip's size, so its holder waits for your measurements (length, width, height, and where the cord leaves).
+- **Belkin strip height.** The listing you sent gives about 135 × 41 mm but not the height clearly; the holder takes it as 41 mm (channel 42 × 42). A strip up to 41.5 mm fits; a thinner one still stands in it, and the zip ties pull it against the front wall. Measure it before printing P23.
 - **UPS thickness.** Your photo makes it look thicker than the 28 mm in the seller listings. Cuzor lists 10 × 8 × 2.8 cm and the channel is 29.5 × 81.5 mm, so a UPS up to about 29 mm thick fits; measure it before printing P08.
 - **Your cable's real plug + boot length.** Measure from where the plug enters the jack to where the cable starts to bend. The check uses 45 mm; each extra mm makes the rack 1 mm deeper.
 - **PoE power the adapter (F) can pass to the Pi.** Waveshare lists PoE but not its wattage. If the Pi shows a low-power warning under load, power it from the adapter's USB-C or 7–24 V terminal instead.

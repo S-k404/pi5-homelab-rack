@@ -370,5 +370,65 @@
   ],
   "ok": true,
   "objects": 1
+ },
+ {
+  "plate": "P19_back-cover-lower_U01-03",
+  "items": [
+   [
+    "covlo",
+    1
+   ]
+  ],
+  "note": "Back cover, lower hood. Back plate down, no supports. The two notches in its bottom take the power leads.",
+  "g": 183,
+  "h": 9.4,
+  "mat": "PETG",
+  "size": [
+   280.0,
+   133.1,
+   37.4
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P20_back-cover-middle_U04-06",
+  "items": [
+   [
+    "covmid",
+    1
+   ]
+  ],
+  "note": "Back cover, middle hood. Back plate down, no supports.",
+  "g": 158,
+  "h": 8.1,
+  "mat": "PETG",
+  "size": [
+   280.0,
+   132.9,
+   37.4
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P21_back-cover-upper_U07-09",
+  "items": [
+   [
+    "covup",
+    1
+   ]
+  ],
+  "note": "Back cover, upper hood. Back plate down, no supports. Fit all three last: 4 x M5 x 12 each into the rear rail inserts.",
+  "g": 185,
+  "h": 9.5,
+  "mat": "PETG",
+  "size": [
+   280.0,
+   133.1,
+   37.4
+  ],
+  "ok": true,
+  "objects": 1
  }
 ]

@@ -11,7 +11,8 @@ This replaces the first 12 Dec stack in `../8_RACK_STACK_12DEC`. What changed:
   - the **Pi enclosure is turned round**: its port window is in the back wall, and the face is closed and vented, with the microSD slot reachable from the front;
   - the **UPS sockets face the back**; its lights show through the window in the face.
 - **The Pi runs on PoE** from the switch, through the Waveshare adapter (F), and the adapter now sits on **M2.5 heat-set inserts** (its holes are M2.5; the Printables cases for Waveshare Pi 5 boards use the same). Every cable is listed in section 5.
-- **Round 12 (12 Dec, late):** your 0.5 m UGREEN Cat 6 **shielded** cables are checked **to scale** with straight plugs and real bends (`4_renders/R5_cables-to-scale.png`). All three reach and none touches the screen, but they need **171 mm** of depth, so in the 140 mm frame the plugs and bends stand **31 mm out of the back**. You chose to **keep the 140 mm frame** and unplug the three short cables for travel (section 7). Every screw hole was measured from the print files: the 3U ears now take **M3 button heads** (their countersink left a 0.8 mm edge). New: an optional **blank for the UPS bay**.
+- **Round 12 (12 Dec, late):** your 0.5 m UGREEN Cat 6 **shielded** cables are checked **to scale** with straight plugs and real bends (`4_renders/R5_side-section_cables-and-cover.png`). All three reach and none touches the screen, but they need **171 mm** of depth, so in the 140 mm frame the plugs and bends stand **31 mm out of the back**. You chose to **keep the 140 mm frame** and unplug the three short cables for travel (section 7). Every screw hole was measured from the print files: the 3U ears now take **M3 button heads** (their countersink left a 0.8 mm edge). New: an optional **blank for the UPS bay**.
+- **Round 14 (12 Dec, night):** a printed **back cover** in three hoods (U1–3, U4–6, U7–9). Each is 37.4 mm deep and screws into the free rear rail inserts with 4 × M5 × 12. The inside of its back plate is at 175 mm, **4 mm past the deepest plug and bend (171 mm)**, so the cables can stay plugged in for travel. The power leads drop into two notches in the bottom hood. All renders are new and drawn from scratch: every cable at its **full 0.5 m length** with the stiff plug + boot and 25 mm bends, labelled E1, E2 and E3, with 100 mm scale bars. You need **three** 0.5 m cables (E1, E2, E3); you have two, so one more is needed.
 
 | U | Unit | Printed parts |
 |---|---|---|
@@ -20,21 +21,29 @@ This replaces the first 12 Dec stack in `../8_RACK_STACK_12DEC`. What changed:
 | U4–5 | Raspberry Pi 5 + AI HAT+ 2 + Waveshare adapter (F), Cuzor UPS on its edge beside it | `U04-05_Pi5-UPS-Enclosure_2U__x1__PETG` + `U04-05_Pi5-Enclosure-Lid__x1__PETG` |
 | U1–3 | NIIMBOT B1 label printer, standing face out | `U01-03_B1-Dock-Body_3U__x1__PLA` + 2 ears |
 | U4–5, optional | blank that fills the UPS bay when the UPS is out | `U04-05_UPS-Bay-Blank__x1__PETG` |
+| back, optional | back cover, three hoods (C1 U1–3, C2 U4–6, C3 U7–9) | `C1_Back-Cover-Lower_U01-03__x1__PETG`, `C2_Back-Cover-Middle_U04-06__x1__PETG`, `C3_Back-Cover-Upper_U07-09__x1__PETG` |
 | ears | the same 3U ear for the B1 dock and the screen | `Ear_3U_B1-and-screen__x4__PLA` (print 4) |
 | frame | side modules, base bars, cap, handles | `F1`…`F6` files (unchanged) |
 
 File names read: **where it goes \_ what it is \_\_ how many to print \_\_ material**.
 
-Checks: `3_checks/VERIFICATION_screen-stack_12Dec.txt` (60 PASS, 0 FAIL: real device sizes, the rack, every U span, the UPS blank, every data and power cable, the bed), `3_checks/VERIFICATION_cables-to-scale_12Dec.txt` (11 PASS: plugs, bends, lengths, clearances, depth), `3_checks/VERIFICATION_fasteners_12Dec.txt` (48 PASS: every round hole measured from the STL files) and `3_checks/VERIFICATION_standard-10in-2U-panels_12Dec.txt` (the Pi case itself with the screws and the adapter inserts, 66 PASS; the enclosure uses that same case, turned 180°).
+Checks: `3_checks/VERIFICATION_screen-stack_12Dec.txt` (60 PASS, 0 FAIL: real device sizes, the rack, every U span, the UPS blank, every data and power cable, the bed), `3_checks/VERIFICATION_cables-to-scale_12Dec.txt` (11 PASS: plugs, bends, lengths, clearances, depth), `3_checks/VERIFICATION_fasteners_12Dec.txt` (48 PASS: every round hole measured from the STL files) and `3_checks/VERIFICATION_standard-10in-2U-panels_12Dec.txt` (the Pi case itself with the screws and the adapter inserts, 66 PASS; the enclosure uses that same case, turned 180°), `3_checks/VERIFICATION_back-cover_12Dec.txt` (19 PASS: no clash with the frame, rims on solid post, all 12 screws over inserts, every cable clear, the bed) and `3_checks/VERIFICATION_cables-full-length_12Dec.txt` (11 PASS: E1 laid at its full 0.5 m with a flat loop, every bend 25 mm or more, clear of the other cables and the cover).
 
-Renders: `4_renders/` (front and back views with the cables, 3/4 view, back 3/4 view, the rack packed face down in a carry-on suitcase, and `R5_cables-to-scale.png`: side, back and top views at true scale with the plugs and bends).
+Renders, all new (`4_renders/`, true scale, 100 mm black and white scale bars in every view):
+
+- `R1_front-and-back_to-scale.png`: straight-on front and back, every cable labelled.
+- `R2_three-quarter-front.png`: 3/4 front with the back cover on.
+- `R3_three-quarter-back_cables.png`: 3/4 back, cover off, every cable labelled.
+- `R4_back-cover.png`: the cover fitted, and pulled 110 mm back to show the screw towers, ribs and notches.
+- `R5_side-section_cables-and-cover.png`: side section with the 140, 171 and 177.4 mm dimensions.
+- `R6_in-carry-on-suitcase.png`: packed face down with the cover on and the cables plugged in.
 
 ## 1. Buy first
 
 | Item | Qty | For |
 |---|---|---|
-| M5 heat-set inserts (rack rails) | 48 | frame joints, cap, handles, base bars, and 4 per unit |
-| M5 × 12 button head (ISO 7380) + washers | 48 + 16 | same |
+| M5 heat-set inserts (rack rails) | 60 | frame joints, cap, handles, base bars, 4 per unit, and 12 in the rear rails for the back cover |
+| M5 × 12 button head (ISO 7380) + washers | 60 + 16 | same (12 of the screws hold the back cover, no washers) |
 | M3 heat-set inserts (Ø4 hole, 6 deep) | 12 | 4 in the B1 dock, 8 in the screen module (4 ears, 4 clip bosses) |
 | M3 × 8 button head (ISO 7380) | 12 | 8 for the ears (B1 dock and screen body), 4 for the screen clips |
 | M3 × 10 set screws, optional | 6 | 2 router, 2 switch, 2 UPS |
@@ -43,7 +52,7 @@ Renders: `4_renders/` (front and back views with the cables, 3/4 view, back 3/4 
 | M2.5 × 6 pan head | 4 | adapter (F) into the inserts |
 | M2.5 × 8 countersunk | 2 | lid |
 | 1 mm foam tape | a strip | under the screen's 4 corner tabs |
-| Your UGREEN Cat 6 shielded patch cables, **0.5 m**, straight plugs | 3 | E1 router to switch, E2 PoE to the adapter (F), E3 switch to the Pi's own Ethernet (section 5) |
+| Your UGREEN Cat 6 shielded patch cables, **0.5 m**, straight plugs | 3 (you have 2: one more) | E1 router to switch, E2 PoE to the adapter (F), E3 switch to the Pi's own Ethernet (section 5) |
 | Flat HDMI, 0.5 m | 1 | screen to the adapter (F) HDMI at the back of the Pi unit (route about 0.35–0.4 m, estimate) |
 | Micro-USB (USB-A to micro-B), 0.5 m | 1 | screen touch + 5 V power from a Pi USB port at the back |
 
@@ -54,7 +63,7 @@ Renders: `4_renders/` (front and back views with the cables, 3/4 view, back 3/4 
 - Already oriented in the 3MFs: panels face down, the Pi enclosure standing on its floor, the lid top down, the screen body bezel down.
 - Bed 320 × 320 with a 5 mm margin. Every plate reads back inside it.
 
-## 3. Print order (17 small plates + 1 optional, about 1,874 g and 99 h with the blank)
+## 3. Print order (17 small plates + 4 optional, about 2,400 g and 126 h with the blank and the back cover)
 
 | Plate | Parts | Material | g | h | After it |
 |---|---|---|---|---|---|
@@ -76,6 +85,9 @@ Renders: `4_renders/` (front and back views with the cables, 3/4 view, back 3/4 
 | P16_frame-cap_1of2 | cap x1 | PETG | 86 | 4.6 | Cap half. |
 | P17_frame-cap_2of2 | cap x1 | PETG | 86 | 4.6 | Cap half. Join the halves, screw the cap and handles on: done. |
 | P18_U04-05_UPS-bay-blank_OPTIONAL | blank x1 | PETG | 39 | 2.2 | Only if the UPS is out. Prints lying on its side plate, no supports. |
+| P19_back-cover-lower_U01-03 | C1 x1 | PETG | 183 | 9.4 | Back cover, lower hood. Back plate down, no supports. The two notches in its bottom take the power leads. |
+| P20_back-cover-middle_U04-06 | C2 x1 | PETG | 158 | 8.1 | Back cover, middle hood. Back plate down, no supports. |
+| P21_back-cover-upper_U07-09 | C3 x1 | PETG | 185 | 9.5 | Back cover, upper hood. Back plate down, no supports. |
 
 ## 4. Assembly
 
@@ -98,14 +110,16 @@ Renders: `4_renders/` (front and back views with the cables, 3/4 view, back 3/4 
    - Optional set screws in from the top for both.
    - Plug the router-to-switch cable in now (section 5), then bolt the panel at U9.
 9. **Top.** 1U top sides, cap halves, handles.
+10. **Cables.** Plug in and dress every cable as in section 5. Tie E1's spare as one flat loop down the back (R3 shows it).
+11. **Back cover (fit last).** Melt 12 M5 inserts into the rear rail holes: the middle hole of the bottom and top U of each hood, both sides (the hoods show where). Drop the lower hood C1 over the power leads so they sit in its two bottom notches, then fit C2 and C3 above it. Each hood takes 4 × M5 × 12 button heads down its screw towers with a 3 mm hex key. Nothing touches a cable: the closest is 4 mm away.
 
 ## 5. Every cable and how it runs (all at the back)
 
-Checked **to scale** for your UGREEN Cat 6 shielded 0.5 m cables with straight plugs (`3_checks/VERIFICATION_cables-to-scale_12Dec.txt`, `4_renders/R5_cables-to-scale.png`). UGREEN doesn't publish the plug or bend sizes, so the check uses estimates: **45 mm** of stiff plug + boot straight out of each jack, then bends of at least **25 mm** radius (4 × a 6 mm cable). Colours match the renders.
+Checked **to scale** for your UGREEN Cat 6 shielded 0.5 m cables with straight plugs (`3_checks/VERIFICATION_cables-to-scale_12Dec.txt`, `3_checks/VERIFICATION_cables-full-length_12Dec.txt`, `4_renders/R5_side-section_cables-and-cover.png`). UGREEN doesn't publish the plug or bend sizes, so the check uses estimates: **45 mm** of stiff plug + boot straight out of each jack, then bends of at least **25 mm** radius (4 × a 6 mm cable). Colours match the renders.
 
 | Cable | From → to | Length used | Route |
 |---|---|---|---|
-| **E1** blue | router LAN → switch port 5 (uplink) | about 0.18 m | Out of both jacks, then one U-turn of 25 mm radius behind the plugs. About 0.3 m spare: loop it behind the router with a velcro tie. |
+| **E1** blue | router LAN → switch port 5 (uplink) | shortest path 0.18 m, full 0.5 m drawn | Out of both jacks and bent down the back. Its 0.3 m spare is laid as one flat hairpin loop, down to about 200 mm above the rack floor behind the screen, 12 mm clear of E2. Hold it flat with a velcro tie. |
 | **E2** yellow | switch port 4 (PoE+) → adapter (F) RJ45 | about 0.34 m | Out of the switch, one bend, straight down the back, one bend into the adapter. **This powers the Pi.** |
 | **E3** orange | switch port 3 → the Pi's own Ethernet | about 0.44 m | Down the back beside E2, under the end of E2 (10 mm clear), then across to the Pi's jack. **This is the Pi's network.** Only about 60 mm spare: the tightest cable. |
 | **P1** red, UPS power cable | wall adapter → UPS DC-IN | 0.19 m inside the rack | Straight back from the UPS, down the right-hand back corner, out low. |
@@ -132,15 +146,17 @@ Why two Ethernet cables go to the Pi unit: the adapter (F) takes PoE in on its R
 
 ## 7. Travel: the suitcase
 
-`4_renders/R4_in-carry-on-suitcase.png` shows the rack lying **face down** in a generic carry-on clamshell (about 55 × 40 × 23 cm outside, 51 × 36 × 21 cm inside). It is drawn with the cables still plugged in, the worst case: 458 × 280 × about 174 mm, which still leaves 52 mm along the length, 80 mm across and about 24 mm on top. Unplug the adapters and chargers and pack them beside the rack. Lay a foam sheet over the screen glass before you close the case.
+`4_renders/R6_in-carry-on-suitcase.png` shows the rack lying **face down** in a generic carry-on clamshell (about 55 × 40 × 23 cm outside, 51 × 36 × 21 cm inside). Unplug the adapters and chargers and pack them beside the rack. Lay a foam sheet over the screen glass before you close the case.
 
-**Your choice: the 140 mm frame (these files).** In use, the three Ethernet plugs and their bends stand about 31 mm out of the back, so leave room behind the rack on the desk. For travel:
+**With the back cover on (recommended).** The three Ethernet cables and the power leads stay plugged in. The rack is 458 × 280 × about 180 mm (frame 140 + cover 37.4 + the ears), which leaves 52 mm along the length, 80 mm across and about **18 mm** on top for thin foam.
+
+**Without the cover.** The three Ethernet plugs and their bends stand about 31 mm out of the back. For travel:
 
 1. Unplug E1, E2 and E3 at both ends and coil them in a pouch. The power leads stay as they are.
 2. The rack is then 458 × 280 × about 153 mm (frame plus the power leads' bends), which leaves about **45 mm** above it in the suitcase for soft foam.
 3. Plug them back in as in section 5: blue E1 router to switch port 5, yellow E2 switch port 4 to the adapter (F), orange E3 switch port 3 to the Pi.
 
-Moving or shrinking the screen wouldn't change the depth: the devices behind it set it. If you ever want the cables to stay plugged in, either a 175 mm frame or 90° plugs (about 126 mm) would do it.
+Moving or shrinking the screen wouldn't change the depth: the devices behind it set it.
 
 ## 8. Real sizes used, with sources
 

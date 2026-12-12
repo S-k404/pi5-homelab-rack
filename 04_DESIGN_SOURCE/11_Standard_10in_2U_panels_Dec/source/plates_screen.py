@@ -21,6 +21,9 @@ SRC = {
  'clip': ('U06-08_Screen-Clip__x4__PLA.stl', None, 'PLA', 0.30),
  'panel': ('U09_Router-Switch-Panel_1U__x1__PETG.stl', None, 'PETG', 0.20),
  'blank': ('U04-05_UPS-Bay-Blank__x1__PETG.stl', None, 'PETG', 0.15),
+ 'covlo': ('C1_Back-Cover-Lower_U01-03__x1__PETG.stl', None, 'PETG', 0.20),
+ 'covmid': ('C2_Back-Cover-Middle_U04-06__x1__PETG.stl', None, 'PETG', 0.20),
+ 'covup': ('C3_Back-Cover-Upper_U07-09__x1__PETG.stl', None, 'PETG', 0.20),
 }
 DENS = {'PETG': 1.27, 'PLA': 1.24}
 def load(key):
@@ -57,6 +60,9 @@ PLATES = [
  ('P16_frame-cap_1of2', [('cap', 1)], 'Cap half.'),
  ('P17_frame-cap_2of2', [('cap', 1)], 'Cap half. Join the halves, screw the cap and handles on: done.'),
  ('P18_U04-05_UPS-bay-blank_OPTIONAL', [('blank', 1)], 'Only if the UPS is out: slide the blank into the UPS channel from the back, vents to the front. Lying on its side plate, no supports.'),
+ ('P19_back-cover-lower_U01-03', [('covlo', 1)], 'Back cover, lower hood. Back plate down, no supports. The two notches in its bottom take the power leads.'),
+ ('P20_back-cover-middle_U04-06', [('covmid', 1)], 'Back cover, middle hood. Back plate down, no supports.'),
+ ('P21_back-cover-upper_U07-09', [('covup', 1)], 'Back cover, upper hood. Back plate down, no supports. Fit all three last: 4 x M5 x 12 each into the rear rail inserts.'),
 ]
 def pack(meshes):
     # simple shelf packing, largest first, inside BED - 2*MARGIN

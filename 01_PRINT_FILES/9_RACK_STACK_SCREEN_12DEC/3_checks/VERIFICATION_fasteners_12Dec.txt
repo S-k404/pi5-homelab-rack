@@ -14,30 +14,26 @@ PASS  hole 4.00 mm, 6.0 deep, along y at [210.0, 20.0]: ear insert hole, 6 deep 
 PASS  hole 4.00 mm, 6.0 deep, along y at [210.0, 110.0]: ear insert hole, 6 deep -> M3 heat-set insert
 
 == U04-05_Pi5-Enclosure-Lid__x1__PETG.stl ==
-PASS  hole 2.90 mm, 2.0 deep, along y at [-54.8, 3.2]: lid hole -> M2.5 x 8 countersunk passes
 PASS  hole 2.90 mm, 2.0 deep, along y at [54.8, 3.2]: lid hole -> M2.5 x 8 countersunk passes
+PASS  hole 2.90 mm, 2.0 deep, along y at [-54.7, 3.2]: lid hole -> M2.5 x 8 countersunk passes
 
 == U04-05_Pi5-UPS-Enclosure_2U__x1__PETG.stl ==
 PASS  hole 2.20 mm, 10.0 deep, along y at [-54.7, 6.5]: lid post pilot, 10 deep -> M2.5 x 8 countersunk self-taps in
 PASS  hole 2.20 mm, 10.0 deep, along y at [54.8, 6.5]: lid post pilot, 10 deep -> M2.5 x 8 countersunk self-taps in
 PASS  hole 2.50 mm, 4.0 deep, along x at [-1.1, 33.0]: UPS set-screw pilot through the outer wall -> M3 x 10 set screw taps in (optional)
 PASS  hole 2.50 mm, 4.0 deep, along x at [-1.1, 83.0]: UPS set-screw pilot through the outer wall -> M3 x 10 set screw taps in (optional)
-PASS  hole 2.90 mm, 8.5 deep, along y at [-2.8, 15.5]: Pi hole through floor + boss, countersunk below -> M2.5 x 14 countersunk passes
-PASS  hole 2.90 mm, 8.5 deep, along y at [-51.8, 15.5]: Pi hole through floor + boss, countersunk below -> M2.5 x 14 countersunk passes
-PASS  hole 2.90 mm, 8.5 deep, along y at [-2.8, 73.5]: Pi hole through floor + boss, countersunk below -> M2.5 x 14 countersunk passes
-PASS  hole 2.90 mm, 8.5 deep, along y at [-51.8, 73.5]: Pi hole through floor + boss, countersunk below -> M2.5 x 14 countersunk passes
-PASS  hole 3.50 mm, 5.0 deep, along y at [53.2, 71.9]: adapter (F) insert hole, 5 deep -> M2.5 x 4 heat-set insert, OD 3.5
-PASS  hole 3.50 mm, 5.0 deep, along y at [53.2, 13.9]: adapter (F) insert hole, 5 deep -> M2.5 x 4 heat-set insert, OD 3.5
-PASS  hole 3.50 mm, 5.0 deep, along y at [6.8, 71.9]: adapter (F) insert hole, 5 deep -> M2.5 x 4 heat-set insert, OD 3.5
-PASS  hole 3.50 mm, 5.0 deep, along y at [6.8, 13.9]: adapter (F) insert hole, 5 deep -> M2.5 x 4 heat-set insert, OD 3.5
+PASS  hole 2.90 mm, 8.5 deep, along y at [2.8, 15.2]: Pi hole through floor + boss, countersunk below -> M2.5 x 14 countersunk passes
+PASS  hole 2.90 mm, 8.5 deep, along y at [51.8, 15.2]: Pi hole through floor + boss, countersunk below -> M2.5 x 14 countersunk passes
+PASS  hole 2.90 mm, 8.5 deep, along y at [2.8, 73.1]: Pi hole through floor + boss, countersunk below -> M2.5 x 14 countersunk passes
+PASS  hole 2.90 mm, 8.5 deep, along y at [51.8, 73.1]: Pi hole through floor + boss, countersunk below -> M2.5 x 14 countersunk passes
 PASS  hole 8.70 mm, 3.0 deep, along z at [118.3, 38.1]: rack slot (10 x 7 stadium, measured as its round equivalent) -> M5 x 12 button head + washer into the rail insert
-PASS  hole 8.70 mm, 3.0 deep, along z at [-118.3, 38.1]: rack slot (10 x 7 stadium, measured as its round equivalent) -> M5 x 12 button head + washer into the rail insert
 PASS  hole 8.70 mm, 3.0 deep, along z at [118.3, -38.1]: rack slot (10 x 7 stadium, measured as its round equivalent) -> M5 x 12 button head + washer into the rail insert
+PASS  hole 8.70 mm, 3.0 deep, along z at [-118.3, 38.1]: rack slot (10 x 7 stadium, measured as its round equivalent) -> M5 x 12 button head + washer into the rail insert
 PASS  hole 8.70 mm, 3.0 deep, along z at [-118.3, -38.1]: rack slot (10 x 7 stadium, measured as its round equivalent) -> M5 x 12 button head + washer into the rail insert
 PASS  hole 8.70 mm, 3.0 deep, along z at [-118.3, 6.4]: rack slot (10 x 7 stadium, measured as its round equivalent) -> M5 x 12 button head + washer into the rail insert
+PASS  hole 8.70 mm, 3.0 deep, along z at [118.3, -6.4]: rack slot (10 x 7 stadium, measured as its round equivalent) -> M5 x 12 button head + washer into the rail insert
 PASS  hole 8.70 mm, 3.0 deep, along z at [118.3, 6.4]: rack slot (10 x 7 stadium, measured as its round equivalent) -> M5 x 12 button head + washer into the rail insert
 PASS  hole 8.70 mm, 3.0 deep, along z at [-118.3, -6.4]: rack slot (10 x 7 stadium, measured as its round equivalent) -> M5 x 12 button head + washer into the rail insert
-PASS  hole 8.70 mm, 3.0 deep, along z at [118.3, -6.4]: rack slot (10 x 7 stadium, measured as its round equivalent) -> M5 x 12 button head + washer into the rail insert
 
 == U04-05_UPS-Bay-Blank__x1__PETG.stl ==
 PASS  no holes: nothing to screw (slides in, held by the channel)
@@ -73,11 +69,10 @@ PASS  hole 8.70 mm, 3.0 deep, along z at [118.3, 15.9]: rack slot (10 x 7 stadiu
   U04-05_Pi5-UPS-Enclosure_2U: 2 x 2.2 mm, lid post pilot, 10 deep: M2.5 x 8 countersunk self-taps in
   U04-05_Pi5-UPS-Enclosure_2U: 2 x 2.5 mm, UPS set-screw pilot through the outer wall: M3 x 10 set screw taps in (optional)
   U04-05_Pi5-UPS-Enclosure_2U: 4 x 2.9 mm, Pi hole through floor + boss, countersunk below: M2.5 x 14 countersunk passes
-  U04-05_Pi5-UPS-Enclosure_2U: 4 x 3.5 mm, adapter (F) insert hole, 5 deep: M2.5 x 4 heat-set insert, OD 3.5
   U04-05_Pi5-UPS-Enclosure_2U: 8 x 8.7 mm, rack slot (10 x 7 stadium, measured as its round equivalent): M5 x 12 button head + washer into the rail insert
   U06-08_Screen-7in-Body_3U: 8 x 4.0 mm, insert hole, 6 deep: 4 ears + 4 clips: M3 heat-set insert (asks for a 4.0 hole)
   U06-08_Screen-Clip: 1 x 3.4 mm, clip hole: M3 x 8 button head passes
   U09_Router-Switch-Panel_1U: 4 x 2.5 mm, set-screw pilot from the top, 2 router + 2 switch: M3 x 10 set screw taps in (optional)
   U09_Router-Switch-Panel_1U: 4 x 8.7 mm, rack slot (10 x 7 stadium, measured as its round equivalent): M5 x 12 button head + washer into the rail insert
 
-48 PASS, 0 FAIL
+44 PASS, 0 FAIL

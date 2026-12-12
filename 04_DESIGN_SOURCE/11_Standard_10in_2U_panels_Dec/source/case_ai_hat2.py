@@ -21,14 +21,22 @@ AD_W, AD_L = 52.5, 86.0       # Waveshare outline drawing
 PI_W, PI_L = 56.0, 85.0       # Raspberry Pi 5
 GAP = 3.0
 XI0 = -58.25                  # inner faces of the side walls
-AD_X0 = XI0 + 2.0
-AD_X1 = AD_X0 + AD_W
-PI_X0 = AD_X1 + GAP
-PI_X1 = PI_X0 + PI_W
-XI1 = PI_X1 + 3.0             # 58.25
-PI_Z0 = T + 1.5               # Pi port edge (USB / Ethernet overhang ~2 mm into the front wall)
-AD_Z0 = T + 2.5               # adapter port edge (its jacks overhang 3.8 mm)
-ZI1 = max(PI_Z0 + PI_L, AD_Z0 + AD_L) + 7.0     # room at the rear for the lid screw posts
+# Round 15 (your photo): seen from OUTSIDE the port window, a real Pi 5 lying component side up has its USB-C and
+# micro-HDMI edge, and so the adapter (F), on the LEFT, with its Ethernet jack the port nearest the adapter.
+# This frame is right-handed (x across, y up, z in from the window), so a viewer outside the window has -x on the
+# right and +x on the left: the adapter goes at +x and the Pi at -x. (Until round 14 they were the other way round,
+# a mirror image: the boards fitted their screws, but the Pi's plug edge faced the wall, away from the adapter.)
+PI_X0 = XI0 + 3.0             # -55.25
+PI_X1 = PI_X0 + PI_W          # 0.75: the Pi's USB-C / micro-HDMI edge
+AD_X0 = PI_X1 + GAP           # 3.75: the adapter's plug edge, facing the Pi
+AD_X1 = AD_X0 + AD_W          # 56.25
+XI1 = AD_X1 + 2.0             # 58.25
+PI_Z0 = T + 1.85              # 4.35: Pi port edge. Round 15: set so the adapter's deepest jack face (3.8 mm overhang) is
+                              # flush with the outside of the port wall (case z 0, the back face of the rack stack).
+                              # The Pi's USB/Ethernet faces (about 2 mm overhang) then sit 2.35 mm inside the 2.5 mm wall.
+# 12 Dec (round 15): the adapter's USB-C plug is 7.7 mm from its far hole pair and the Pi's USB-C socket is 7.7 mm from
+AD_Z0 = PI_Z0 - 0.55          # 3.80: adapter port edge (its jacks overhang 3.3-3.8 mm, out through the window)
+ZI1 = 98.0                    # inner depth, kept as before (room at the rear for the lid screw posts)
 STAND = 6.0                   # PCB underside above the floor top
 PCB_TOP = T + STAND + 1.6     # 10.1
 HEADER = 16.0                 # AI HAT+ 2 stacking header (Raspberry Pi spec)
@@ -45,19 +53,32 @@ TAB_Z = (14.0, D - 14.0)
 POST = 7.0
 
 # Waveshare's drawing (as the October holder, waveshare_f_holder.py): holes at x_d 24.05 / 82.05 from the ports end,
-# y_d 3.0 / 49.5 from the plug edge. Here the ports end faces the front (z = AD_Z0) and the plug edge faces the Pi (x = AD_X1).
+# y_d 3.0 / 49.5 from the plug edge. Here the ports end faces the window (z = AD_Z0) and the plug edge faces the Pi (x = AD_X0).
 AD_HOLES_D = [(24.05, 3.0), (82.05, 3.0), (24.05, 49.5), (82.05, 49.5)]
-AD_HOLES = [(AD_X1 - yd, AD_Z0 + xd) for xd, yd in AD_HOLES_D]
+AD_HOLES = [(AD_X0 + yd, AD_Z0 + xd) for xd, yd in AD_HOLES_D]
 # 12 Dec: the board's holes measure 2.84-2.97 (M2.5 clearance, DIMENSIONS_adapter_F.txt). Printables cases for Waveshare
 # Pi 5 boards use M2.5 heat-set inserts with M2.5 screws, so the bosses now take M2.5 x 4 (OD 3.5) inserts:
 # 3.5 hole, 5.0 deep (1 mm below the insert for melt), in 7 mm bosses, and the board goes on with M2.5 x 6 pan heads.
-AD_BOSS, AD_INSERT_D, AD_INSERT_DEPTH, AD_INSERT_L = 7.0, 3.5, 5.0, 4.0
-AD_SCREW_L = 6.0
-AD_PILOT, AD_PILOT_DEPTH = AD_INSERT_D, AD_INSERT_DEPTH   # old names, kept for older scripts
+# Round 15: Waveshare gives no assembled gap between the two boards, and the plugs reach only 6.4 mm past the adapter's
+# edge, so fixed bosses 3 mm from the Pi could leave the plugs half in. The adapter now FLOATS across x: its four pads
+# have 2.9 mm slots that let it slide AD_FLOAT mm toward the Pi, with a captive M2.5 nut in a channel under each slot.
+# Plug the adapter into the Pi first, then tighten the four M2.5 x 6 pan heads from above.
+AD_FLOAT = 3.0                # travel toward the Pi (-x): board gap 3.0 (as drawn, AD_X0) down to 0.0
+AD_PAD_W = 8.5                # pad width along z
+AD_SLOT = 2.9                 # M2.5 clearance slot
+NUT_AF, NUT_T = 5.0, 2.0      # M2.5 hex nut (DIN 934): 5.0 across flats, 2.0 thick
+NUT_CH_W, NUT_CH_H = 5.3, 2.6 # nut channel: the nut slides along x but cannot turn
+NUT_CH_Y0 = T + 1.0           # channel floor; 2.4 mm of pad above it under the board
+AD_SCREW_L = 6.0              # M2.5 x 6 pan head: 1.6 board + 2.4 pad + 2.0 nut
+AD_BOSS = AD_PAD_W            # old names, kept for older scripts
+AD_INSERT_D = AD_INSERT_DEPTH = AD_INSERT_L = 0.0
+AD_PILOT, AD_PILOT_DEPTH = AD_SLOT, 0.0
 PI_CLEAR = 2.9                # M2.5 clearance through the floor and the Pi bosses (FDM holes print ~0.1-0.2 small)
 PI_HOLES = [(PI_X0 + 3.5 + dx, PI_Z0 + 23.5 + dz) for dx in (0, 49) for dz in (0, 58)]
-WIN = (AD_X0 - 1.0, PI_X1 + 1.0, PCB_TOP - 1.2, PCB_TOP + 17.5)   # front port window (x0, x1, y0, y1)
-WIN_BAR = (-4.5, 0.0)        # between adapter jacks (end x -4.75) and Pi ports (start x 0.25)
+# port window (x0, x1, y0, y1). Round 15: no bar. The adapter's HDMI jack slides to within 1.6 mm of the Pi's ports and
+# every plug has to pass through the wall, so the window is one opening; its top is 1.5 mm higher to allow for bridge sag.
+WIN = (PI_X0 - 1.0, AD_X1 + 1.0, PCB_TOP - 1.2, PCB_TOP + 19.0)
+WIN_BAR = None
 LID_SCREWS = [(XI0 + POST / 2, ZI1 - POST / 2), (XI1 - POST / 2, ZI1 - POST / 2)]
 
 
@@ -91,18 +112,19 @@ def case_base(tabs=True):
         b += cyl_y(hx, hz, T - 0.01, STAND + 0.01, 6.5)
         b -= cyl_y(hx, hz, -1, T + STAND + 2, PI_CLEAR)
         b -= Pos(hx, 0, hz) * Rot(-90, 0, 0) * Cone(2.9, PI_CLEAR / 2, 1.5, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    # adapter (F): side rails plus four bosses on Waveshare's hole pattern (58 x 46.5) with M2.5 heat-set inserts;
-    # the board screws down from above with M2.5 x 6 pan heads (blind holes, the floor stays closed)
-    for rx in (AD_X0 + 0.5, AD_X1 - 3.5):
-        b += box(rx, rx + 3.0, T - 0.01, T + STAND, AD_Z0 + 2, AD_Z0 + AD_L - 4)
+    # adapter (F): four slotted pads on Waveshare's hole pattern (58 x 46.5). Each has a 2.9 mm slot along x and a nut
+    # channel under it, open at one end (inner pads away from the Pi, outer pads toward it) to drop the M2.5 nut in.
+    # The board slides toward the Pi (-x), so each slot runs from hx - AD_FLOAT to hx.
     for hx, hz in AD_HOLES:
-        b += cyl_y(hx, hz, T - 0.01, STAND + 0.01, AD_BOSS)
+        b += box(hx - AD_FLOAT - 3.5, hx + 3.5, T - 0.01, T + STAND, hz - AD_PAD_W / 2, hz + AD_PAD_W / 2)
     for hx, hz in AD_HOLES:
-        b -= cyl_y(hx, hz, T + STAND - AD_INSERT_DEPTH, AD_INSERT_DEPTH + 1, AD_INSERT_D)
-    # front port window: Pi USB x4 + Ethernet, adapter USB-C + RJ45 PoE + HDMI
+        b -= box(hx - AD_FLOAT - AD_SLOT / 2, hx + AD_SLOT / 2, NUT_CH_Y0, T + STAND + 1, hz - AD_SLOT / 2, hz + AD_SLOT / 2) \
+            + cyl_y(hx, hz, NUT_CH_Y0, STAND + 1, AD_SLOT) + cyl_y(hx - AD_FLOAT, hz, NUT_CH_Y0, STAND + 1, AD_SLOT)
+        inner = hx < (AD_X0 + AD_X1) / 2
+        cx0, cx1 = (hx - AD_FLOAT - 3.1, hx + 6.0) if inner else (hx - AD_FLOAT - 6.0, hx + 3.1)
+        b -= box(cx0, cx1, NUT_CH_Y0, NUT_CH_Y0 + NUT_CH_H, hz - NUT_CH_W / 2, hz + NUT_CH_W / 2)
+    # back port window: Pi USB x4 + Ethernet, adapter USB-C + RJ45 PoE + HDMI (one opening, no bar)
     b -= box(WIN[0], WIN[1], WIN[2], WIN[3], -1, T + 1)
-    # 4.5 mm bar between the adapter's jacks and the Pi's ports, so the wall above prints as two ~55 mm bridges
-    b += box(WIN_BAR[0], WIN_BAR[1], WIN[2] - 0.01, WIN[3] + 0.01, 0, T)
     # rear: microSD slot under the Pi's rear edge, vents
     pc = (PI_X0 + PI_X1) / 2
     b -= box(pc - 8, pc + 8, T + STAND - 4.0, T + STAND + 0.5, ZI1 - 1, D + 1)
@@ -162,17 +184,14 @@ def rack_enclosure_std(heatsink_room=RACK_HEATSINK_ROOM):
     face, h = P10.std_face(2)
     yb = -h / 2
     body = face + Pos(0, yb, ZO) * case_base(tabs=False)
-    # port window through the face, with the bar between the two boards
+    # port window through the face (one opening, no bar)
     body -= box(WIN[0], WIN[1], yb + WIN[2], yb + WIN[3], -1, FACE_T + 1)
-    body += box(WIN_BAR[0], WIN_BAR[1], yb + WIN[2] - 0.01, yb + WIN[3] + 0.01, 0, FACE_T)
     # front air intake into the enclosure above the window (the rear vents are the exhaust)
     v0, v1 = yb + WIN[3] + 5, yb + YI1 - 4
     for i in range(16):
         x = XI0 + 5 + i * 8.0
         if x > XI1 - 4:
             break
-        if WIN_BAR[0] - 2.5 < x < WIN_BAR[1] + 2.5:
-            continue
         body -= vslot_xy(x, (v0 + v1) / 2, v1 - v0, 4.0)
     # face vents outside the enclosure
     for side in (-1, 1):

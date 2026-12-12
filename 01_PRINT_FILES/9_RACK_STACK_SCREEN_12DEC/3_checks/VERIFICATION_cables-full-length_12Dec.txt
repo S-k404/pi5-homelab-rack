@@ -2,9 +2,9 @@
       E1 router -> switch, E2 switch PoE+ -> Pi adapter (F), E3 switch -> Pi network. All lie flat at z 168 behind the plugs.
 PASS  E1 drawn at its full 0.5 m, spare dressed as one flat hairpin loop  (500.0 mm; loop hangs down to 201 mm above the rack floor, behind the screen)
 PASS  E1 loop: every bend at least 25 mm radius  (tightest 25.0 mm)
-PASS  E2 reaches with its 0.5 m  (path 342 mm, 158 mm spare, taken up as a looser bow along its run)
-PASS  E3 reaches with its 0.5 m  (path 440 mm, 60 mm spare, taken up as a looser bow along its run)
-PASS  E1 and E2 keep apart  (12.4 mm between the cable surfaces)
+PASS  E2 reaches with its 0.5 m  (path 378 mm, 122 mm spare, taken up as a looser bow along its run)
+PASS  E3 reaches with its 0.5 m  (path 367 mm, 133 mm spare, taken up as a looser bow along its run)
+PASS  E1 and E2 keep apart  (13.2 mm between the cable surfaces)
 PASS  E1 and E3 keep apart  (32.4 mm between the cable surfaces)
 PASS  E1 and P1 keep apart  (83.9 mm between the cable surfaces)
 PASS  E1 and P2 keep apart  (79.8 mm between the cable surfaces)

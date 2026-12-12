@@ -10,7 +10,8 @@ RULES = {
                                  (2.0, 2.3, 'lid post pilot, 10 deep', 'M2.5 x 8 countersunk self-taps in'),
                                  (2.4, 2.6, 'UPS set-screw pilot through the outer wall', 'M3 x 10 set screw taps in (optional)'),
                                  (2.8, 3.1, 'Pi hole through floor + boss, countersunk below', 'M2.5 x 14 countersunk passes'),
-                                 (3.2, 3.6, 'adapter (F) insert hole, 5 deep', 'M2.5 x 4 heat-set insert, OD 3.5'),
+                                 # round 15: the adapter (F) sits on 4 slotted pads (2.9 x 5.9 slots, captive M2.5 nuts),
+                                 # checked in VERIFICATION_standard-10in-2U-panels; slots are not round, so not measured here
                                  (3.6, 5.9, 'countersink cone (section part-way down)', 'DIN 7991 M2.5 head 5.0 sits in the 5.8 cone')],
  'U04-05_Pi5-Enclosure-Lid': [(2.8, 3.1, 'lid hole', 'M2.5 x 8 countersunk passes'),
                               (3.6, 5.9, 'countersink cone', 'M2.5 head sits flush')],

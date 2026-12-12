@@ -77,10 +77,11 @@ for k, (a, b) in J.items():
     if k.startswith('E1'):
         poly = [a, a + [0, 0, PLUG], (a[0], a[1], Z_RUN), (b[0], b[1], Z_RUN), b + [0, 0, PLUG], b]
     else:
-        if abs(a[0] - b[0]) < 2 * R + 1:       # nearly straight down: no sideways jog, the cable just leans a little
+        raw_dip = b[1] - raw[k][3][1] if len(raw[k]) == 7 else 0.0
+        if abs(a[0] - b[0]) < 2 * R + 1 and abs(raw_dip) < 0.5:   # nearly straight down: no sideways jog, the cable just leans a little
             poly = [a, a + [0, 0, PLUG], (a[0], a[1], Z_RUN), (b[0], b[1], Z_RUN), b + [0, 0, PLUG], b]
         else:
-            dip = (b[1] - raw[k][3][1])
+            dip = raw_dip                       # keep the low (or high) point the stack routing chose
             poly = [a, a + [0, 0, PLUG], (a[0], a[1], Z_RUN), (a[0], b[1] - dip, Z_RUN), (b[0], b[1], Z_RUN), b + [0, 0, PLUG], b]
     pts, rmin = fillet(poly, R)
     routes[k] = pts

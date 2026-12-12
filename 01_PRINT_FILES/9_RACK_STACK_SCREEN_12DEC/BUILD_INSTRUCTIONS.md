@@ -10,9 +10,19 @@ This replaces the first 12 Dec stack in `../8_RACK_STACK_12DEC`. What changed:
   - the **switch goes in turned round**, ports to the back;
   - the **Pi enclosure is turned round**: its port window is in the back wall, and the face is closed and vented, with the microSD slot reachable from the front;
   - the **UPS sockets face the back**; its lights show through the window in the face.
-- **The Pi runs on PoE** from the switch, through the Waveshare adapter (F), and the adapter now sits on **M2.5 heat-set inserts** (its holes are M2.5; the Printables cases for Waveshare Pi 5 boards use the same). Every cable is listed in section 5.
+- **The Pi runs on PoE** from the switch, through the Waveshare adapter (F). Since round 15 the adapter sits on **4 slotted pads with captive M2.5 nuts** (its holes are M2.5). Every cable is listed in section 5.
 - **Round 12 (12 Dec, late):** your 0.5 m UGREEN Cat 6 **shielded** cables are checked **to scale** with straight plugs and real bends (`4_renders/R5_side-section_cables-and-cover.png`). All three reach and none touches the screen, but they need **171 mm** of depth, so in the 140 mm frame the plugs and bends stand **31 mm out of the back**. You chose to **keep the 140 mm frame** and unplug the three short cables for travel (section 7). Every screw hole was measured from the print files: the 3U ears now take **M3 button heads** (their countersink left a 0.8 mm edge). New: an optional **blank for the UPS bay**.
 - **Round 14 (12 Dec, night):** a printed **back cover** in three hoods (U1–3, U4–6, U7–9). Each is 37.4 mm deep and screws into the free rear rail inserts with 4 × M5 × 12. The inside of its back plate is at 175 mm, **4 mm past the deepest plug and bend (171 mm)**, so the cables can stay plugged in for travel. The power leads drop into two notches in the bottom hood. All renders are new and drawn from scratch: every cable at its **full 0.5 m length** with the stiff plug + boot and 25 mm bends, labelled E1, E2 and E3, with 100 mm scale bars. You need **three** 0.5 m cables (E1, E2, E3); you have two, so one more is needed.
+- **Round 15 (12 Dec, late night), from your photo of the adapter (F) on the Pi 5:**
+  - **The Pi enclosure was a mirror image.** Seen from the back, a real Pi 5 has its USB-C / micro-HDMI edge, and so the adapter (F), on the **left**. The old case had the adapter on the right. Both boards' screw patterns are symmetric, so it would have screwed together, but the plugs would have faced away from the Pi's sockets. Now the **Pi is on the right and the adapter on the left, seen from the back** (`4_renders/R7_pi5-enclosure_close-up_from-behind.png`). A new check proves the side.
+  - **The plugs line up exactly** front to back: the adapter's USB-C and micro-HDMI plugs sit at the same depth as the Pi's sockets (they were 1.55 mm off).
+  - **The adapter floats.** Its four inserts are gone. It sits on 4 pads with 3 mm slots and **captive M2.5 nuts** underneath, so it slides to wherever the plugs put it (0 to 3 mm from the Pi) before you tighten it. No strain on the Pi's sockets.
+  - **Flush back.** The adapter's deepest jack is level with the outer back face; its other jack is 0.5 mm inside and the Pi's ports 2.4 mm inside. Nothing sticks out of the enclosure.
+  - **One clean window.** The bar across the back window is gone (it sat in front of the adapter's HDMI).
+  - **The Pi's Ethernet is the jack next to the adapter**, as on every Pi 5. E2 (switch port 4, PoE+) now goes to the adapter on the left and E3 (port 3) to the Pi; both lean the same way, so they never cross.
+  - **From your photos:** the router's vent, mode switch and reset are on its left side (seen from the front). The vent's front half sat behind the sleeve wall, so that wall now has **4 vent slots**; set the mode switch before you slide the router in. The UPS has **IN at one end** and **OUT, the button and the light at the other**: IN goes to the back (its one cable), and the button, light and OUT face the front window.
+  - **Your cables are UGREEN Cat7 braided 0.5 m** (30 AWG, F/FTP, round). They are thinner than the 6 mm cable the checks use, so every cable check still holds.
+  - **Dust plugs** for the empty ports: 4 for RJ45 (switch ports 1 and 2, plus 2 spare) and 2 for HDMI, on plate P22.
 
 | U | Unit | Printed parts |
 |---|---|---|
@@ -27,7 +37,7 @@ This replaces the first 12 Dec stack in `../8_RACK_STACK_12DEC`. What changed:
 
 File names read: **where it goes \_ what it is \_\_ how many to print \_\_ material**.
 
-Checks: `3_checks/VERIFICATION_screen-stack_12Dec.txt` (60 PASS, 0 FAIL: real device sizes, the rack, every U span, the UPS blank, every data and power cable, the bed), `3_checks/VERIFICATION_cables-to-scale_12Dec.txt` (11 PASS: plugs, bends, lengths, clearances, depth), `3_checks/VERIFICATION_fasteners_12Dec.txt` (48 PASS: every round hole measured from the STL files) and `3_checks/VERIFICATION_standard-10in-2U-panels_12Dec.txt` (the Pi case itself with the screws and the adapter inserts, 66 PASS; the enclosure uses that same case, turned 180°), `3_checks/VERIFICATION_back-cover_12Dec.txt` (19 PASS: no clash with the frame, rims on solid post, all 12 screws over inserts, every cable clear, the bed) and `3_checks/VERIFICATION_cables-full-length_12Dec.txt` (11 PASS: E1 laid at its full 0.5 m with a flat loop, every bend 25 mm or more, clear of the other cables and the cover).
+Checks: `3_checks/VERIFICATION_screen-stack_12Dec.txt` (59 PASS, 0 FAIL: real device sizes, the rack, every U span, the UPS blank, every data and power cable, the bed), `3_checks/VERIFICATION_cables-to-scale_12Dec.txt` (10 PASS + 2 info: plugs, bends, lengths, clearances, depth), `3_checks/VERIFICATION_fasteners_12Dec.txt` (44 PASS: every round hole measured from the STL files) and `3_checks/VERIFICATION_standard-10in-2U-panels_12Dec.txt` (the Pi case itself: screws, nuts, the adapter's slide, plug line-up, which side is which, flush back, 81 PASS; the enclosure uses that same case, turned 180°), `3_checks/VERIFICATION_back-cover_12Dec.txt` (19 PASS: no clash with the frame, rims on solid post, all 12 screws over inserts, every cable clear, the bed) and `3_checks/VERIFICATION_cables-full-length_12Dec.txt` (11 PASS: E1 laid at its full 0.5 m with a flat loop, every bend 25 mm or more, clear of the other cables and the cover).
 
 Renders, all new (`4_renders/`, true scale, 100 mm black and white scale bars in every view):
 
@@ -37,6 +47,9 @@ Renders, all new (`4_renders/`, true scale, 100 mm black and white scale bars in
 - `R4_back-cover.png`: the cover fitted, and pulled 110 mm back to show the screw towers, ribs and notches.
 - `R5_side-section_cables-and-cover.png`: side section with the 140, 171 and 177.4 mm dimensions.
 - `R6_in-carry-on-suitcase.png`: packed face down with the cover on and the cables plugged in.
+- `R7_pi5-enclosure_close-up_from-behind.png`: the Pi enclosure seen from behind: top view with the lid off, the back window with every jack, and a cut through one adapter pad with its nut and screw.
+
+Every printed part's size and weight: `PRINT_DIMENSIONS.md`.
 
 ## 1. Buy first
 
@@ -48,8 +61,8 @@ Renders, all new (`4_renders/`, true scale, 100 mm black and white scale bars in
 | M3 × 8 button head (ISO 7380) | 12 | 8 for the ears (B1 dock and screen body), 4 for the screen clips |
 | M3 × 10 set screws, optional | 6 | 2 router, 2 switch, 2 UPS |
 | M2.5 × 14 countersunk (DIN 7991) | 4 | Pi 5 into the AI HAT+ 2 kit's spacers |
-| M2.5 × 4 heat-set inserts (OD 3.5) | 4 | adapter (F) bosses |
-| M2.5 × 6 pan head | 4 | adapter (F) into the inserts |
+| M2.5 hex nuts (DIN 934 / ISO 4032, 5.0 mm across flats, 2.0 mm thick) | 4 | captive under the adapter (F) pads |
+| M2.5 × 6 pan head (ISO 7045 or DIN 7985) | 4 | adapter (F) down into the nuts |
 | M2.5 × 8 countersunk | 2 | lid |
 | 1 mm foam tape | a strip | under the screen's 4 corner tabs |
 | Your UGREEN Cat 6 shielded patch cables, **0.5 m**, straight plugs | 3 (you have 2: one more) | E1 router to switch, E2 PoE to the adapter (F), E3 switch to the Pi's own Ethernet (section 5) |
@@ -63,7 +76,7 @@ Renders, all new (`4_renders/`, true scale, 100 mm black and white scale bars in
 - Already oriented in the 3MFs: panels face down, the Pi enclosure standing on its floor, the lid top down, the screen body bezel down.
 - Bed 320 × 320 with a 5 mm margin. Every plate reads back inside it.
 
-## 3. Print order (17 small plates + 4 optional, about 2,400 g and 126 h with the blank and the back cover)
+## 3. Print order (18 small plates + 4 optional, about 2,405 g and 126 h with the blank and the back cover)
 
 | Plate | Parts | Material | g | h | After it |
 |---|---|---|---|---|---|
@@ -74,7 +87,7 @@ Renders, all new (`4_renders/`, true scale, 100 mm black and white scale bars in
 | P05_frame-3U_1of4 | mod3U x1 | PETG | 132 | 6.8 | 3U side, left, for the middle of the rack. |
 | P06_frame-3U_2of4 | mod3U x1 | PETG | 132 | 6.8 | 3U side, right. Stack both on the plinth: the rack is now 5U (U1-5). |
 | P07_U01-03_B1-dock-and-ears | dock x1, ear x2 | PLA | 162 | 8.5 | B1 dock body and its 2 ears. Inserts in, ears on, bolt it at U1-3, stand the B1 in it. |
-| P08_U04-05_pi5-UPS-enclosure | encl x1 | PETG | 218 | 11.2 | Pi + UPS enclosure. Test-fit the Pi 5, AI HAT+ 2, adapter (F) and slide the UPS into its channel. |
+| P08_U04-05_pi5-UPS-enclosure | encl x1 | PETG | 216 | 11.0 | Pi + UPS enclosure. Test-fit the Pi 5, AI HAT+ 2, adapter (F) and slide the UPS into its channel. |
 | P09_U04-05_pi5-lid | lid x1 | PETG | 29 | 1.7 | Lid. Close the enclosure and bolt it at U4-5. |
 | P10_frame-3U_3of4 | mod3U x1 | PETG | 132 | 6.8 | 3U side, left, for the top. |
 | P11_frame-3U_4of4 | mod3U x1 | PETG | 132 | 6.8 | 3U side, right. Stack both: the rack is now 8U. |
@@ -88,6 +101,7 @@ Renders, all new (`4_renders/`, true scale, 100 mm black and white scale bars in
 | P19_back-cover-lower_U01-03 | C1 x1 | PETG | 183 | 9.4 | Back cover, lower hood. Back plate down, no supports. The two notches in its bottom take the power leads. |
 | P20_back-cover-middle_U04-06 | C2 x1 | PETG | 158 | 8.1 | Back cover, middle hood. Back plate down, no supports. |
 | P21_back-cover-upper_U07-09 | C3 x1 | PETG | 185 | 9.5 | Back cover, upper hood. Back plate down, no supports. |
+| P22_dust-plugs_RJ45-and-HDMI | dust plugs x1 plate | PETG | 7 | 0.6 | 4 RJ45 plugs and 2 HDMI plugs, flanges down, 100 % infill. Try one before relying on the rest. |
 
 ## 4. Assembly
 
@@ -96,21 +110,21 @@ Renders, all new (`4_renders/`, true scale, 100 mm black and white scale bars in
 3. **First 3U sides.** Stack them on the plinth. The rack is now U1–5.
 4. **B1 dock (U1–3).** 4 M3 inserts in the body, ears on with M3 × 8 button heads, bolt it at U1–3, stand the B1 in it face out.
 5. **Pi + UPS enclosure (U4–5).** The enclosure is turned round: its **port window is in the back wall**.
-   - **Adapter (F) inserts:** melt the 4 M2.5 × 4 inserts into the 4 adapter bosses (3.5 mm holes, 5 deep), flush with the top.
-   - Pi 5 + AI HAT+ 2 exactly as before (4 × M2.5 × 14 countersunk up through the floor into the HAT kit's spacers).
-   - Adapter (F): push its USB-C and micro-HDMI plugs into the Pi's sockets, drop it onto the 4 bosses and screw it down with 4 × **M2.5 × 6 pan heads** (4.4 mm of thread in each insert). Its RJ45 and HDMI face the back window. The microSD card faces the slot in the front face.
-   - **UPS:** stand it on its long edge and slide it into the right-hand channel **from the back**, lights end first, until it stops on the 3 mm lip round the front window. Its sockets are at the back, 2 mm proud of the channel. The 2 mm ledges at the top stop it lifting out. Optional: 2 set screws through the outer wall.
+   - **Nuts first:** push one M2.5 hex nut into the open end of each of the 4 channels under the adapter pads, flat side down, and slide it along until it sits under the slot. A dab of glue or tape keeps it there if the enclosure is tipped. The channel stops it turning.
+   - Pi 5 + AI HAT+ 2 exactly as before (4 × M2.5 × 14 countersunk up through the floor into the HAT kit's spacers). Seen from the back, the Pi is on the **right**.
+   - Adapter (F), on the **left** seen from the back: push its USB-C and micro-HDMI plugs fully into the Pi's sockets first, then lower it onto the 4 pads. Let it sit wherever the plugs put it (0 to 3 mm from the Pi), then drive the 4 × **M2.5 × 6 pan heads** down through its holes and the slots into the nuts. Snug, not tight. Its RJ45 and HDMI face the back window, flush. The microSD card faces the slot in the front face.
+   - **UPS:** stand it on its long edge and slide it into the right-hand channel **from the back**, the end with the button, light and OUT first (IN stays at the back), until it stops on the 3 mm lip round the front window. Its sockets are at the back, 2 mm proud of the channel. The 2 mm ledges at the top stop it lifting out. Optional: 2 set screws through the outer wall.
    - **No UPS?** Slide `U04-05_UPS-Bay-Blank` into the same channel from the back, vents to the front: its plug fills the face window flush, the top ledges hold it down, and the 2 set screws (if fitted) press on its side plate. Pull it out with a finger in the slot in its back plate.
    - Lid on (2 × M2.5 × 8), bolt the panel at U4–5. The enclosure hangs on its 4 rack screws, like the other units.
 6. **Second 3U sides.** Stack them. The rack is now U1–8.
 7. **Screen (U6–8).** 8 M3 inserts in. Lay the screen face down in the body on 1 mm foam tape, press the 4 clips onto its corner tabs (M3 × 8 button heads), screw the 2 ears on (M3 × 8 button heads), bolt it at U6–8. Plug HDMI and micro-USB into its side sockets before you bolt it, and lead both back along the side.
 8. **Router + switch (U9).** Both load from the back with their ports to the back.
    - **Switch** (right, seen from the front): turn it round so its **ports face the back**, slide it in from the back, LED end first, until it stops on the face. Its port end stands about 6 mm proud of the sleeve.
-   - **Router** (left): slide it in **from the back**, front first, until it stops on the 2 mm lip round the rounded window. Its ports sit over the open tray behind the sleeve.
+   - **Router** (left): set its mode switch (Hotspot / AP / Router) first, because it ends up against the side of the rack. Then slide it in **from the back**, front first, until it stops on the 2 mm lip round the rounded window. Its ports sit over the open tray behind the sleeve.
    - Optional set screws in from the top for both.
    - Plug the router-to-switch cable in now (section 5), then bolt the panel at U9.
 9. **Top.** 1U top sides, cap halves, handles.
-10. **Cables.** Plug in and dress every cable as in section 5. Tie E1's spare as one flat loop down the back (R3 shows it).
+10. **Cables.** Plug in and dress every cable as in section 5. Tie E1's spare as one flat loop down the back (R3 shows it). Push a dust plug into each empty RJ45 (switch ports 1 and 2), and into the HDMI when the screen is unplugged.
 11. **Back cover (fit last).** Melt 12 M5 inserts into the rear rail holes: the middle hole of the bottom and top U of each hood, both sides (the hoods show where). Drop the lower hood C1 over the power leads so they sit in its two bottom notches, then fit C2 and C3 above it. Each hood takes 4 × M5 × 12 button heads down its screw towers with a 3 mm hex key. Nothing touches a cable: the closest is 4 mm away.
 
 ## 5. Every cable and how it runs (all at the back)
@@ -120,8 +134,8 @@ Checked **to scale** for your UGREEN Cat 6 shielded 0.5 m cables with straight p
 | Cable | From → to | Length used | Route |
 |---|---|---|---|
 | **E1** blue | router LAN → switch port 5 (uplink) | shortest path 0.18 m, full 0.5 m drawn | Out of both jacks and bent down the back. Its 0.3 m spare is laid as one flat hairpin loop, down to about 200 mm above the rack floor behind the screen, 12 mm clear of E2. Hold it flat with a velcro tie. |
-| **E2** yellow | switch port 4 (PoE+) → adapter (F) RJ45 | about 0.34 m | Out of the switch, one bend, straight down the back, one bend into the adapter. **This powers the Pi.** |
-| **E3** orange | switch port 3 → the Pi's own Ethernet | about 0.44 m | Down the back beside E2, under the end of E2 (10 mm clear), then across to the Pi's jack. **This is the Pi's network.** Only about 60 mm spare: the tightest cable. |
+| **E2** yellow | switch port 4 (PoE+) → adapter (F) RJ45 (left, seen from the back) | about 0.38 m, 122 mm spare | Out of the switch, down the back to about 44 mm above the Pi's jacks, then leaning across above E3 to the adapter. **This powers the Pi.** |
+| **E3** orange | switch port 3 → the Pi's own Ethernet (the jack next to the adapter) | about 0.37 m, 133 mm spare | Down the back beside E2, further down to about 22 mm above the jacks, then leaning under E2 to the Pi's jack. Both lean the same way, so they never cross (13 mm apart). **This is the Pi's network.** |
 | **P1** red, UPS power cable | wall adapter → UPS DC-IN | 0.19 m inside the rack | Straight back from the UPS, down the right-hand back corner, out low. |
 | **P2** red, switch power | 53.5 V adapter → switch DC jack | 0.39 m inside the rack | Down the right-hand back corner, out low. |
 | **P3** red, router power | USB-C charger → router USB-C | 0.40 m inside the rack | Down the left-hand back corner, out low. |
@@ -133,7 +147,7 @@ Why two Ethernet cables go to the Pi unit: the adapter (F) takes PoE in on its R
 
 - **The screen is not in the way.** It is 30 mm deep at the front of U6–8; the cables pass about 137 mm behind it.
 - **The depth is what matters.** The deepest jack (the switch) is 98 mm behind the front rails, so a straight plug + bend reaches **171 mm**. In the 140 mm frame you chose, the plug boots and bends stand **31 mm out of the back**; unplug them for travel (section 7).
-- No cable touches a unit, the rack frame or another cable (E1–E2 13 mm apart, E2–E3 10 mm). The adapters and chargers stay outside the rack. Switch ports 1–2 stay free.
+- No cable touches a unit, the rack frame or another cable (E1–E2 13 mm apart, E2–E3 13 mm, E1–E3 32 mm). The adapters and chargers stay outside the rack. Switch ports 1–2 stay free.
 
 ## 6. Power
 
@@ -171,10 +185,12 @@ Moving or shrinking the screen wouldn't change the depth: the devices behind it 
 
 ## 9. Not confirmed yet (measure before printing that part)
 
+- **Belkin 3-socket strip holder.** Belkin doesn't publish the strip's size, so its holder waits for your measurements (length, width, height, and where the cord leaves).
+- **UPS thickness.** Your photo makes it look thicker than the 28 mm in the seller listings. Cuzor lists 10 × 8 × 2.8 cm and the channel is 29.5 × 81.5 mm, so a UPS up to about 29 mm thick fits; measure it before printing P08.
 - **Your cable's real plug + boot length.** Measure from where the plug enters the jack to where the cable starts to bend. The check uses 45 mm; each extra mm makes the rack 1 mm deeper.
 - **PoE power the adapter (F) can pass to the Pi.** Waveshare lists PoE but not its wattage. If the Pi shows a low-power warning under load, power it from the adapter's USB-C or 7–24 V terminal instead.
 - **Switch power jack.** TP-Link's pages and quick start guide don't show where it is. The design assumes it's on the port side, so it ends up at the back too.
 - **UPS height on its edge (the 80 mm side).** The channel takes up to about 81.4 mm. This is the tightest fit in the stack.
 - **Router port and USB-C positions on its back.** Every LAN position across the back reaches.
-- **Which end of the Pi's port row has the Ethernet jack.** Both ends are checked and fit.
-- **Adapter (F) inserts.** The holes are 3.5 mm for M2.5 × 4 inserts that ask for a 3.2–3.6 mm hole. If your insert's listing asks for a 4 mm hole, drill the four holes out to 4.0 mm; the 7 mm bosses still leave a 1.5 mm wall.
+- **The Pi's Ethernet end.** Confirmed from your photo and the Pi 5 layout: the jack next to the adapter (F). The enclosure is built that way.
+- **Where the adapter's USB-C power socket sits across its edge.** Waveshare's drawing doesn't show it. It isn't used (the Pi runs on PoE), and the window is open along the whole edge.

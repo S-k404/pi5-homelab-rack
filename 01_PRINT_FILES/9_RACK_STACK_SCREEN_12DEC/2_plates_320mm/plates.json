@@ -152,8 +152,8 @@
    ]
   ],
   "note": "Pi + UPS enclosure. Test-fit the Pi 5, AI HAT+ 2, adapter (F) and slide the UPS into its channel.",
-  "g": 218,
-  "h": 11.2,
+  "g": 216,
+  "h": 11.0,
   "mat": "PETG",
   "size": [
    254.0,
@@ -427,6 +427,26 @@
    280.0,
    133.1,
    37.4
+  ],
+  "ok": true,
+  "objects": 1
+ },
+ {
+  "plate": "P22_dust-plugs_RJ45-and-HDMI",
+  "items": [
+   [
+    "dust",
+    1
+   ]
+  ],
+  "note": "Dust plugs: 4 for RJ45 (switch ports 1-2 + 2 spare), 2 for HDMI. Flanges down, no supports. Print and try one before the rest.",
+  "g": 7,
+  "h": 0.6,
+  "mat": "PETG",
+  "size": [
+   69.0,
+   37.5,
+   11.0
   ],
   "ok": true,
   "objects": 1

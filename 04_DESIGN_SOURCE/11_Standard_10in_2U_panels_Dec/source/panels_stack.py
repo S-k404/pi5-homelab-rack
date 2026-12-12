@@ -168,8 +168,12 @@ def router_switch_1u(rear_cables=True):
         body -= floor_slot(ix0 + 10 + i * 10.5, FACE_T + 26, 16, 4.0, iy1, tb_t)
     for i in range(4):
         body -= box(ix0 + 12 + i * 24, ix0 + 26 + i * 24, yb - 1, iy0 + 1, FACE_T + 52, FACE_T + 84)
+    # round 15: the TL-WR1502X has its vent, mode switch and reset on its left side (seen from the front), and the vent
+    # sits in its front half, behind this wall. Four slots let it breathe; the rest of that side is over the open tray.
+    for yy in (iy0 + 7.0, iy0 + 13.0, iy0 + 19.0, iy0 + 25.0):
+        body -= wall_slot(sx0 + side_t / 2, yy, FACE_T + 24.0, 32.0, 3.5, side_t)
     body += _gusset(sx0, side_t, sy1, yt - sy1 - 0.3, 30)
-    r_info = dict(inner=(ix0, ix1, iy0, iy1), depth=(S_DEPTH, T_DEPTH), screws=r_scr, window=r_win)
+    r_info = dict(inner=(ix0, ix1, iy0, iy1), depth=(S_DEPTH, T_DEPTH), screws=r_scr, window=r_win, side_vents=True)
     # ---- switch (right): left wall 0..4 joins the router's wall, ports through a front window
     jw, jh = 101.0, 26.5
     jx0, jx1 = 4.0, 4.0 + jw
@@ -243,7 +247,8 @@ def pi_enclosure_rear_2u():
     back_z = C.ZO + C.D                                              # outside of the back wall
     jy = yb + C.PCB_TOP + 6.75                                       # Pi Ethernet jack centre height
     info = dict(h=h, yb=yb, back_window=win, back_z=back_z, sd_slot=sd, place=(0, yb, C.ZO),
-                pi_eth=[(-(C.PI_X1 - 10.25), jy), (-(C.PI_X0 + 10.25), jy)], jack_face_z=back_z - 2.0,
+                pi_eth=[(-(C.PI_X1 - 10.25), jy)], jack_face_z=back_z - (C.PI_Z0 - 2.0),
+                # round 15: on a Pi 5 the Ethernet jack is the end of the port row next to the adapter (your photo)
                 pi_x=(-C.PI_X1, -C.PI_X0), ad_x=(-C.AD_X1, -C.AD_X0))
     return body, lid, base, info
 

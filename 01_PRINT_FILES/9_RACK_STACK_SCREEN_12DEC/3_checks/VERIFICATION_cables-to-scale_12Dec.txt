@@ -6,17 +6,16 @@
 PASS  E1_router-to-switch: every bend at least 25 mm radius  (tightest 25.0 mm)
 PASS  E1_router-to-switch: 0.5 m is long enough with real plugs and bends  (route 183 mm, 317 mm spare to tuck in a loop (a loop needs about 50 mm across))
 PASS  E2_switch-PoE-to-adapter-F: every bend at least 25 mm radius  (tightest 25.0 mm)
-PASS  E2_switch-PoE-to-adapter-F: 0.5 m is long enough with real plugs and bends  (route 342 mm, 158 mm spare to tuck in a loop (a loop needs about 50 mm across))
+PASS  E2_switch-PoE-to-adapter-F: 0.5 m is long enough with real plugs and bends  (route 378 mm, 122 mm spare to tuck in a loop (a loop needs about 50 mm across))
 PASS  E3_switch-to-Pi-Ethernet: every bend at least 25 mm radius  (tightest 25.0 mm)
-PASS  E3_switch-to-Pi-Ethernet: 0.5 m is long enough with real plugs and bends  (route 440 mm, 60 mm spare to tuck in a loop (a loop needs about 50 mm across))
+PASS  E3_switch-to-Pi-Ethernet: 0.5 m is long enough with real plugs and bends  (route 367 mm, 133 mm spare to tuck in a loop (a loop needs about 50 mm across))
 PASS  E1 and E2 keep apart behind the plugs  (13.2 mm between the cable surfaces at the closest point)
 PASS  E1 and E3 keep apart behind the plugs  (32.4 mm between the cable surfaces at the closest point)
-PASS  E2 and E3 keep apart behind the plugs  (10.0 mm between the cable surfaces at the closest point)
+PASS  E2 and E3 keep apart behind the plugs  (13.2 mm between the cable surfaces at the closest point)
 
       Deepest point of the data cables: 171 mm behind the front rails (jack 98 + plug 45 + bend 25 + half the cable 3).
 INFO  rack 140 mm deep: straight shielded plugs stay inside  (no: the plug boots and bends stand 31 mm out of the back of the frame)
-PASS  rack 175 mm deep: straight shielded plugs stay inside  (yes)
 PASS  the screen (U6-8, 30 mm deep at the front) is not in the way of the cables that pass behind it  (137 mm between the back of the screen module and the nearest cable)
 INFO  if the cables had 90-degree (up or down angled) plugs instead  (deepest point about 126 mm: inside a 140 mm rack)
 
-11 PASS, 0 FAIL, 2 INFO
+10 PASS, 0 FAIL, 2 INFO

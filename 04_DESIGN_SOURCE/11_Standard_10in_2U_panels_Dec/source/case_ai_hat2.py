@@ -1,12 +1,13 @@
-"""Pi 5 case for the AI HAT+ 2, with the Waveshare Pi5 Connector Adapter (F) beside the Pi, and a 2U
-standard 10-inch rack tray that holds it.
+"""2U standard 10-inch rack enclosure for the Pi 5 + AI HAT+ 2, with the Waveshare Pi5 Connector Adapter (F)
+beside the Pi: the face plate and the enclosure are one part, with a separate vented lid.
 
 Two-piece like the 52Pi P33 tall case Shamit sent (a base with walls and a vented lid), made wider for the
 adapter (F) and taller for the AI HAT+ 2 on its 16 mm stacking header with the Argon THRML 30 mm cooler
 under it. His uploaded case files are not changed or copied.
 
 Frame (same as panels10.py): x across (+x to the right seen from the front), y up, z back from the front.
-Case: floor at y 0, front wall at z 0..2.5, ports face the front. Units: mm.
+case_base(): floor at y 0, front wall at z 0..2.5, ports face the front. Units: mm.
+rack_enclosure_std(): that base fused to the back of a 2U face, floor along the bottom edge of the panel.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -49,11 +50,23 @@ WIN_BAR = (-4.5, 0.0)        # between adapter jacks (end x -4.75) and Pi ports 
 LID_SCREWS = [(XI0 + POST / 2, ZI1 - POST / 2), (XI1 - POST / 2, ZI1 - POST / 2)]
 
 
-def case_base():
+RACK_HEATSINK_ROOM = 30.0     # the rack enclosure has room to spare in 2U: 30 mm above the HAT
+
+
+def configure(heatsink_room):
+    """Set the room above the AI HAT+ 2 board; the walls, vents and lid follow."""
+    global HEATSINK_ROOM, YI1, H_BASE
+    HEATSINK_ROOM = heatsink_room
+    YI1 = HAT_TOP + HEATSINK_ROOM + 3.0
+    H_BASE = YI1
+    DIMS.update(H=H_BASE + T, inner=(XI1 - XI0, YI1 - T, ZI1 - T), heatsink_room=HEATSINK_ROOM)
+
+
+def case_base(tabs=True):
     x0, x1 = XI0 - T, XI1 + T
     b = box(x0, x1, 0, H_BASE, 0, D) - box(XI0, XI1, T, H_BASE + 1, T, ZI1)
     # floor tabs, two per side
-    for zc in TAB_Z:
+    for zc in (TAB_Z if tabs else ()):
         for tx0, tx1 in ((x0 - TAB_L, x0 + 0.01), (x1 - 0.01, x1 + TAB_L)):
             b += box(tx0, tx1, 0, T, zc - TAB_W / 2, zc + TAB_W / 2)
             hx = (tx0 + tx1) / 2
@@ -127,59 +140,54 @@ def case_lid():
     return l
 
 
-def case_tray_std():
-    """2U standard 10-inch panel with a floor the case screws to; its window lines up with the case's."""
+ZO = FACE_T - T                # the base's front wall sits inside the back of the face
+
+
+def rack_enclosure_std(heatsink_room=RACK_HEATSINK_ROOM):
+    """2U standard 10-inch face with the Pi enclosure built onto its back. Printed floor down."""
+    configure(heatsink_room)
     face, h = P10.std_face(2)
     yb = -h / 2
-    FT = 3.0
-    yf = yb + FT
-    cz0 = FACE_T                         # case front wall against the back of the face
-    x0, x1 = XI0 - T - TAB_L - 4, XI1 + T + TAB_L + 4
-    body = face
-    body += box(x0, x1, yb, yf, FACE_T - 0.01, cz0 + D + 6)
-    # rear stop and two side guides
-    body += box(XI0 - T, XI1 + T, yf - 0.01, yf + 6, cz0 + D + 0.4, cz0 + D + 4)
-    for gx0 in (x0, x1 - 3):
-        body += box(gx0, gx0 + 3, yf - 0.01, yf + 25, FACE_T - 0.01, cz0 + D + 6)
-    for gx in (x0 - 3, x1):
-        body += extrude(Plane.YZ.offset(gx) * make_face(Polyline(
-            (yb, FACE_T - 0.01), (yb + 40, FACE_T - 0.01), (yb, FACE_T + 30), close=True)), 3.0)
-    # M3 pilots under the case tabs
-    for zc in TAB_Z:
-        for hx in (XI0 - T - TAB_L / 2, XI1 + T + TAB_L / 2):
-            body -= cyl_y(hx, cz0 + zc, yb - 1, FT + 2, 2.8)
-    # window: the case's front window, 1 mm bigger all round
-    body -= box(WIN[0] - 1, WIN[1] + 1, yf + WIN[2] - 1, yf + WIN[3] + 1, -1, FACE_T + 1)
-    # face vents above the window and at the sides
-    top = yf + WIN[3] + 6
+    body = face + Pos(0, yb, ZO) * case_base(tabs=False)
+    # port window through the face, with the bar between the two boards
+    body -= box(WIN[0], WIN[1], yb + WIN[2], yb + WIN[3], -1, FACE_T + 1)
+    body += box(WIN_BAR[0], WIN_BAR[1], yb + WIN[2] - 0.01, yb + WIN[3] + 0.01, 0, FACE_T)
+    # front air intake into the enclosure above the window (the rear vents are the exhaust)
+    v0, v1 = yb + WIN[3] + 5, yb + YI1 - 4
     for i in range(16):
-        x = WIN[0] + 4 + i * 8.0
-        if x > WIN[1] - 2:
+        x = XI0 + 5 + i * 8.0
+        if x > XI1 - 4:
             break
-        body -= vslot_xy(x, (top + h / 2 - 6) / 2, (h / 2 - 6) - top, 4.0)
+        if WIN_BAR[0] - 2.5 < x < WIN_BAR[1] + 2.5:
+            continue
+        body -= vslot_xy(x, (v0 + v1) / 2, v1 - v0, 4.0)
+    # face vents outside the enclosure
     for side in (-1, 1):
-        for i in range(3):
-            x = side * (x1 + 7 + i * 8.0) if side > 0 else (x0 - 7 - i * 8.0)
+        for i in range(4):
+            x = side * (XI1 + T + 9 + i * 8.0)
             if abs(x) > P10.STD_EAR_X - 11:
                 break
             body -= vslot_xy(x, 0, h - 26, 4.0)
-    # floor vents under the case
-    for i in range(9):
-        x = XI0 + 10 + i * 12.0
-        if x > XI1 - 6:
-            break
-        body -= floor_slot(x, cz0 + D / 2, D - 30, 5.0, yb, FT)
-    info = dict(h=h, case_W=W, case_D=D, case_H=H_BASE + T, tray_depth=cz0 + D + 6, reach=max(abs(x0 - 3), x1 + 3))
+    # gussets from the face to the enclosure side walls
+    for gx in (XI0 - T - 3, XI1 + T):
+        body += extrude(Plane.YZ.offset(gx) * make_face(Polyline(
+            (yb, FACE_T - 0.01), (yb + YI1 - 6, FACE_T - 0.01), (yb, FACE_T + 35), close=True)), 3.0)
+    info = dict(h=h, encl_W=W, encl_H=H_BASE + T, encl_D=ZO + D, inner=(XI1 - XI0, YI1 - T, ZI1 - T),
+                heatsink_room=HEATSINK_ROOM, yb=yb)
     return body, info
 
 
-def assembly():
-    """Case base, lid and tray in the tray's frame, for checks and previews."""
-    tray, info = case_tray_std()
-    yb = -info['h'] / 2 + 3.0
-    base = Pos(0, yb, FACE_T) * case_base()
-    lid = Pos(0, yb + H_BASE, FACE_T) * case_lid()
-    return tray, base, lid, yb
+def rack_lid():
+    """The case lid, cut back at the front so it clears the back of the face by 0.3 mm. Printed top down."""
+    return case_lid() - box(-200, 200, -20, 20, -1, (FACE_T - ZO) + 0.3)
+
+
+def rack_assembly():
+    """Enclosure and lid in the panel frame, plus the offset that puts case-frame parts in it."""
+    encl, info = rack_enclosure_std()
+    yb = info['yb']
+    lid = Pos(0, yb + H_BASE, ZO) * rack_lid()
+    return encl, lid, (0, yb, ZO), info
 
 
 DIMS = dict(W=W, D=D, H=H_BASE + T, inner=(XI1 - XI0, YI1 - T, ZI1 - T), pcb_top=PCB_TOP, hat_top=HAT_TOP,

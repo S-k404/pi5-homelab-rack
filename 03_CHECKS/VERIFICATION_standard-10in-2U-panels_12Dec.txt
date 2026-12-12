@@ -34,45 +34,40 @@ PASS  Cuzor Mini UPS Pro (100 x 80 x 28, the repo's model) in the cradle, long s
 INFO  UPS jacks  (with the long side across, its end faces (jacks) face the cradle walls: put it front to back)
 PASS  PlateS2.3mf read back: on the bed, face down  (x 1.0..255.0, y 83.9..172.1)
 
-== pi5-case-tray-10in-2u ==
+== pi5-rack-enclosure-10in-2u ==
 PASS  one valid solid  (1 solid(s))
-PASS  STL is watertight  (14672 triangles)
+PASS  STL is watertight  (19100 triangles)
 PASS  width 254 mm (10 in)  (254.00)
 PASS  height 2U - 0.79 = 88.11 mm  (88.11)
 PASS  ear slot pitch 236.525 mm  (236.520; 8 slots)
 PASS  ear slots at 6.35 / 38.10 mm in each U  (y [-38.1, -6.35, 6.35, 38.1] vs [-38.1, -6.35, 6.35, 38.1])
 PASS  slots take M5 / M6 / 10-32 with float  (10.0 x 7.0 mm)
-PASS  nothing behind the face is wider than the 224 mm rail gap  (max |x| 76.75 mm)
-INFO  depth behind the front rails  (109.5 mm)
-PASS  fits the P1S bed face down (brim off: 254 mm on 256 mm)  (254.0 x 88.1, 109.5 tall)
-INFO  holds the AI HAT+ 2 case (S4 base + S5 lid) on four M3 tabs, rear stop and side guides  (case 121.5 x 49.2 x 100.5 mm (W x H x D, tabs not counted))
-PASS  PlateS3.3mf read back: on the bed, face down  (x 1.0..255.0, y 83.9..172.1)
-
-== pi5-ai-hat2-case (S4 base, S5 lid) ==
-PASS  case base is one valid solid
-PASS  case lid is one valid solid
-INFO  case outside (tabs not counted)  (121.5 x 49.2 x 100.5 mm; inside 116.5 x 44.2 x 95.5)
-PASS  Pi 5 board (85 x 56 x 1.6)  (overlap base 0.0, lid 0.0 mm3)
-PASS  Pi USB x4 + Ethernet (16 mm tall, 2 mm overhang): through the front window  (overlap base 0.0, lid 0.0 mm3)
-PASS  Pi underside parts (2.5 mm), away from the four screw bosses  (overlap base 0.0, lid 0.0 mm3)
-PASS  Argon THRML 30 mm cooler (9.6 thick) under the HAT  (overlap base 0.0, lid 0.0 mm3)
-PASS  AI HAT+ 2 board on the 16 mm header  (overlap base 0.0, lid 0.0 mm3)
-PASS  AI HAT+ 2 heatsink, up to 16 mm tall (not published)  (overlap base 0.0, lid 0.0 mm3)
-PASS  Waveshare adapter (F) board (86 x 52.5)  (overlap base 0.0, lid 0.0 mm3)
-PASS  adapter USB-C, RJ45 PoE, HDMI (14 mm tall, 3.8 mm overhang): through the front window  (overlap base 0.0, lid 0.0 mm3)
-PASS  lid sits on the base without clashing  (0.0 mm3)
-PASS  case seated on the S3 tray: no clash  (base 0.0, lid 0.0 mm3)
-PASS  the tray locates the case: guides catch it within 2 mm sideways, the rear stop within 1 mm
-INFO  screws  (Pi: 4 x M2.5 x 14 countersunk from below, into the HAT spacers; lid: 2 x M2.5 x 8; case to tray: 4 x M3 x 8)
-PASS  case base STL is watertight  (10048 triangles)
-PASS  case lid STL is watertight  (1940 triangles)
-PASS  PlateS4.3mf read back: case base (floor down) and lid (top down) on the bed  (x 58.2..197.8, y 23.5..232.5, 46.7 tall)
+PASS  nothing behind the face is wider than the 224 mm rail gap  (max |x| 63.75 mm)
+INFO  depth behind the front rails  (101.0 mm)
+PASS  fits the P1S bed floor down (brim off: 254 mm on 256 mm)  (254.0 x 88.1, 101.0 tall)
+INFO  face and Pi enclosure in one part; the S4 lid closes it  (enclosure 121.5 x 63.2 x 101.0 mm (W x H with lid x D), inside 116.5 x 58.2 x 95.5)
+== pi5-rack-enclosure-10in-2u (S3) with its lid (S4) ==
+PASS  lid is one valid solid
+PASS  Pi 5 board (85 x 56 x 1.6)  (overlap enclosure 0.0, lid 0.0 mm3)
+PASS  Pi underside parts (2.5 mm), away from the four screw bosses  (overlap enclosure 0.0, lid 0.0 mm3)
+PASS  Pi USB x4 + Ethernet (16 mm tall, 2 mm overhang): through the front window  (overlap enclosure 0.0, lid 0.0 mm3)
+PASS  Argon THRML 30 mm cooler (9.6 thick) under the HAT  (overlap enclosure 0.0, lid 0.0 mm3)
+PASS  AI HAT+ 2 board on the 16 mm header  (overlap enclosure 0.0, lid 0.0 mm3)
+PASS  AI HAT+ 2 heatsink, up to 30 mm tall (not published)  (overlap enclosure 0.0, lid 0.0 mm3)
+PASS  Waveshare adapter (F) board (86 x 52.5)  (overlap enclosure 0.0, lid 0.0 mm3)
+PASS  adapter USB-C, RJ45 PoE, HDMI (14 mm tall, 3.8 mm overhang): through the front window  (overlap enclosure 0.0, lid 0.0 mm3)
+PASS  Pi ports open to the front through the face  (0.0 mm3 in the way)
+PASS  adapter ports open to the front through the face  (0.0 mm3 in the way)
+PASS  lid sits on the walls, clear of the face  (0.0 mm3)
+INFO  screws  (Pi: 4 x M2.5 x 14 countersunk from below, into the HAT spacers; lid: 2 x M2.5 x 8 into the rear posts; rails: 4 x M5 or M6 cage nuts)
+PASS  lid STL is watertight  (1940 triangles)
+PASS  PlateS3.3mf read back: enclosure floor down (brim off: 254 mm on 256 mm) and lid top down  (x 1.0..255.0, y 24.6..231.4, 88.1 tall)
 
 == In the Slim Cargo 140 mm rack (its in_rack_coords STLs; rack frame: +x to the LEFT, y up from the base bars, z back from the front rails) ==
 PASS  S1 Pi 5 stack panel at every 2U position (U1-2 to U8-9): no clash with the slim rack  (deepest point z 109.0 (rear posts start at z 126), widest point behind the rails x 104.0 (rails at 112))
 PASS  S2 router + UPS panel at every 2U position (U1-2 to U8-9): no clash with the slim rack  (deepest point z 125.0 (rear posts start at z 126), widest point behind the rails x 110.0 (rails at 112))
-PASS  S3 tray with the case on it at every 2U position (U1-2 to U8-9): no clash with the slim rack  (deepest point z 106.5 (rear posts start at z 126), widest point behind the rails x 76.8 (rails at 112))
+PASS  S3 rack enclosure with its lid at every 2U position (U1-2 to U8-9): no clash with the slim rack  (deepest point z 98.0 (rear posts start at z 126), widest point behind the rails x 63.8 (rails at 112))
 INFO  device depth in the slim rack  (router ends at z 91, UPS at z 101: their rear plugs (about 30 mm) stay inside the 140 mm depth)
-INFO  the slim rack is 9U and the October units fill it  (these panels take 6U with the case tray, so they replace units: which ones is your choice)
+INFO  the slim rack is 9U and the October units fill it  (S1 and S3 both hold the Pi, so S2 + S3 is 4U (6U with S1 for a second Pi); either way they replace October units, and which ones is your choice)
 
-52 PASS, 0 FAIL, 0 WARN
+49 PASS, 0 FAIL, 0 WARN

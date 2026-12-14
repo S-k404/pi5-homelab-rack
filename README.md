@@ -39,6 +39,21 @@ The whole build is checked on the 3D models (calculations, not physical tests). 
 | **Checklist** | [`FINAL_TODO/FINAL_TODO.md`](FINAL_TODO/FINAL_TODO.md) covers orders, printing, building, wiring and power-up |
 <!-- /datasheet:figure -->
 
+## Current build: the slim rack stack (12 December 2026)
+
+<p align="center">
+  <img src="01_PRINT_FILES/9_RACK_STACK_SCREEN_12DEC/4_renders/R2_three-quarter-front.png" alt="Three-quarter render of the 140 mm slim rack stack with its back cover on, at true scale" width="48%">
+  <img src="01_PRINT_FILES/9_RACK_STACK_SCREEN_12DEC/4_renders/R1_front-and-back_to-scale.png" alt="Front and back of the slim rack stack at true scale, every cable labelled" width="48%">
+</p>
+
+The current design, in the 9U Slim Cargo rack (140 mm deep): a TP-Link router and PoE switch side by side at U9,
+the 7-inch touchscreen at U6–8, the Pi 5 with its AI HAT+ 2 and the UPS at U4–5, and the NIIMBOT B1 label printer at U1–3.
+The Pi runs on PoE from the switch, every cable leaves at the back, and an optional printed cover in three parts hides
+them. Unplug the three network cables and it packs into a carry-on. Print files, plates, checks and renders:
+[`01_PRINT_FILES/9_RACK_STACK_SCREEN_12DEC/`](01_PRINT_FILES/9_RACK_STACK_SCREEN_12DEC/), starting with its
+[`BUILD_INSTRUCTIONS.md`](01_PRINT_FILES/9_RACK_STACK_SCREEN_12DEC/BUILD_INSTRUCTIONS.md). As everywhere here, the
+checks are calculations on the 3D models, not physical tests.
+
 ## December 2026: panels for a standard 10-inch rack
 
 Two 2U panels for the current build, made for **any** standard 10-inch rack rather than only the 9U one: a Pi 5 stack

@@ -78,7 +78,7 @@ The rest of this page is the October 9U build.
 | `ULTRAREVIEW/` | The 28 Oct review: findings, every change (with the old files in `before/`), new checks and renders |
 | **[`Pi5_HomeLab_9U_COMBINED_FOR_ONSHAPE.step`](Pi5_HomeLab_9U_COMBINED_FOR_ONSHAPE.step)** | **Master 2-in-1 Combined STEP**: Standard 200 mm & Slim Cargo 140 mm racks side-by-side in one file for Onshape. For viewing only: its UCG unit is the unused custom shelf, it has the pre-28-Oct holder, and its Slim Cargo rack shows a brick cradle that doesn't fit there (`04_DESIGN_SOURCE/ONSHAPE_PROJECT/README.md`) |
 | **[`Pi5_HomeLab_9U_Onshape_Project_Package.zip`](Pi5_HomeLab_9U_Onshape_Project_Package.zip)** | **Complete Onshape Import Archive**: Both master assemblies, 30 component STEPs, and dimensioned schematics |
-| **`01_PRINT_FILES/`** | **Every print file, and nothing else**, sorted: `1_PRINT-NOW`, `2_CHECK-UPS-FIRST`, `3_WAIT`, `4_OPTIONAL_spare-spacers`, and `5_SLIM_CARGO_140mm_TRAVEL_PROTOTYPE` (an *alternative* rack frame, not part of the order: the brick cradle doesn't fit it). STLs for Robu plus P1S plates. Start with its `README.md` |
+| **`01_PRINT_FILES/`** | **Every print file, and nothing else**, sorted: `1_PRINT-NOW`, `2_CHECK-UPS-FIRST`, `3_WAIT`, `4_OPTIONAL_spare-spacers`, and `5_SLIM_CARGO_140mm_TRAVEL_PROTOTYPE` (an *alternative* rack frame, not part of the October order: the brick cradle doesn't fit it; the December stack uses the Slim Cargo rack with the parts in `8_` and `9_RACK_STACK_*_12DEC`). STLs for Robu plus P1S plates. Start with its `README.md` |
 | **`01_PRINT_FILES/6_STANDARD_10in_2U_DEC/`** | **December: two 2U panels for any standard 10-inch rack** (Pi 5 stack; travel router + UPS), with P1S plates |
 | `02_RENDERS/` | 18 renders of this build, re-rendered 28 Oct with every cable (`FINAL_sheet.png` = all on one page; 17–18 = the wiring), the Blender scene; plus 360° turntable / exploded videos made by another tool before the review |
 | `03_CHECKS/` | Every check report (calculations on the 3D models, not physical tests) |
@@ -137,7 +137,7 @@ The rest of this page is the October 9U build.
 
 * The checks are calculations on the 3D models, not physical tests.
 * The rack tips forward at about 5.8 N on the back of the gateway: fix it to the desk, or plug the gateway in before racking it.
-* The 9U Slim Cargo (140 mm) variant in `05_PLATES_250x250_BED/` and `ROBU_UPLOAD_SLIM_CARGO/` is an alternative, not part of the current order.
+* For the October 9U build, the 9U Slim Cargo (140 mm) variant in `05_PLATES_250x250_BED/` and `ROBU_UPLOAD_SLIM_CARGO/` is an alternative, not part of that order (its brick cradle does not fit). The current December build is different: it uses the Slim Cargo rack with its own parts, in `01_PRINT_FILES/9_RACK_STACK_SCREEN_12DEC/` (see "Current build" at the top).
 * The open items, and the notes on the retired "Antigravity v7.3" version, are at the end of [`FINAL_TODO/FINAL_TODO.md`](FINAL_TODO/FINAL_TODO.md).
 
 ## First power-up

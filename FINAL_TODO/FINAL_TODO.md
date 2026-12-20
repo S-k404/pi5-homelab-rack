@@ -1,5 +1,7 @@
 # Pi 5 HomeLab: the final to-do list (28 Oct 2026, after the ultrareview)
 
+> **Out of date in part (noted 2026-12-20).** This list was written on 28 October for the 9U build with the 12 V brick cradle and the Argon Poly+ 5 case. It predates the 12 December slim rack stack (router and PoE switch, 7-inch screen, Pi 5 on PoE, NIIMBOT B1, 9U Slim Cargo 140 mm rack), whose files and checks are in `01_PRINT_FILES/9_RACK_STACK_SCREEN_12DEC/` (start with its `BUILD_INSTRUCTIONS.md`). Treat the sections on the brick cradle, the brick bay and the "The build" summary, and any buy, print or wiring item that depends on them, as the October build only, and check each open item against the December stack before acting on it. The open items have not been re-sorted yet: which ones still apply is the owner's call.
+
 This is the **one** to-do list. `START_HERE.md` points here; the print list is `01_PRINT_FILES/README.md`; the buy list is `PARTS_LIST.md`; what the review found and changed is `ULTRAREVIEW/README.md`.
 
 **The build:** 9U T0-look rack · B1 dock v5 · 7" screen module · Pi 5 in the Argon Poly+ 5 with the adapter (F) in its holder beside it (fit test first) · Cuzor UPS · 12 V brick in the plate 13 cradle · **clean faceplate** (no window, no notch: the brick's lead stays behind it) · Printables 942972 UCG-Ultra mount.

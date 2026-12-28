@@ -6,70 +6,85 @@ Pi box as printed: y 133.7..221.9, back z 100.0; v4 shell: y 133.3..221.5, back 
 PASS  splitter 102.5 x 29.6 x 24.8 sits in the cradle: overlap 0.00 mm3
 PASS  a splitter 0.6 wider and 1.8 longer still fits: overlap 0.00 mm3
 PASS  network plug (15 x 15 x 45) clear of the cradle: gap 2.7
+PASS  room for the leads beside the splitter: 35.6 wide, 30.4 front to back, open above and below
+PASS  room above the splitter, to the router's panel: 27.3
+PASS  straight plug and its bend end 4.5 before the left post
 
 2. Everything around it: overlap in mm3 / smallest gap in mm
-PASS  frame 3                                mount 0.00 / 0.0   splitter 0.00 / 53.7   plug gap 91.5
-PASS  frame 5                                mount 0.00 / 0.0   splitter 0.00 / 53.7   plug gap 61.0
-PASS  screen body                            mount 0.00 / 98.0   splitter 0.00 / 85.2   plug gap 91.5
-PASS  screen ear                             mount 0.00 / 178.6   splitter 0.00 / 172.0   plug gap 180.7
-PASS  screen ear 2                           mount 0.00 / 133.0   splitter 0.00 / 122.2   plug gap 129.3
-PASS  7 inch screen                          mount 0.00 / 112.9   splitter 0.00 / 100.8   plug gap 105.6
-PASS  clip                                   mount 0.00 / 159.7   splitter 0.00 / 154.4   plug gap 154.2
-PASS  clip 2                                 mount 0.00 / 123.9   splitter 0.00 / 114.5   plug gap 108.9
-PASS  clip 3                                 mount 0.00 / 152.3   splitter 0.00 / 145.3   plug gap 163.6
-PASS  clip 4                                 mount 0.00 / 114.5   splitter 0.00 / 102.3   plug gap 121.6
-PASS  Pi box shell v4                        mount 0.00 / 30.0   splitter 0.00 / 17.2   plug gap 93.2
-PASS  Pi drawer v4                           mount 0.00 / 38.4   splitter 0.00 / 46.9   plug gap 148.8
-PASS  adapter carrier v4                     mount 0.00 / 63.1   splitter 0.00 / 58.6   plug gap 151.2
-PASS  Pi box as printed                      mount 0.00 / 30.0   splitter 0.00 / 17.2   plug gap 98.6
-PASS  router + switch panel as printed       mount 0.00 / 71.3   splitter 0.00 / 69.5   plug gap 34.8
-PASS  router + switch panel v3               mount 0.00 / 70.9   splitter 0.00 / 69.1   plug gap 34.5
-PASS  back cover C2                          mount 0.00 / 1.1   splitter 0.00 / 22.6   plug gap 38.9
-PASS  back cover C3                          mount 0.00 / 3.0   splitter 0.00 / 22.6   plug gap 30.6
-PASS  printer dock v8                        mount 0.00 / 39.4   splitter 0.00 / 27.7   plug gap 109.2
-PASS  switch's power adapter                 mount 0.00 / 5.6   splitter 0.00 / 9.9   plug gap 108.2
-PASS  switch                                 mount 0.00 / 73.8   splitter 0.00 / 77.0   plug gap 49.6
-PASS  router                                 mount 0.00 / 73.9   splitter 0.00 / 72.2   plug gap 36.9
-PASS  switch's power lead (planned route)    mount 0.00 / 13.6   splitter 0.00 / 25.3   plug gap 8.9
+PASS  frame 5                                mount 0.00 / 0.0   splitter 0.00 / 44.1   plug gap 146.9
+PASS  frame 7                                mount 0.00 / 14.6   splitter 0.00 / 51.9   plug gap 150.2
+PASS  screen body                            mount 0.00 / 61.2   splitter 0.00 / 67.3   plug gap 75.5
+PASS  screen ear                             mount 0.00 / 108.3   splitter 0.00 / 113.3   plug gap 102.4
+PASS  screen ear 2                           mount 0.00 / 89.8   splitter 0.00 / 98.2   plug gap 167.1
+PASS  7 inch screen                          mount 0.00 / 73.3   splitter 0.00 / 76.8   plug gap 89.1
+PASS  clip                                   mount 0.00 / 87.7   splitter 0.00 / 90.2   plug gap 87.8
+PASS  clip 2                                 mount 0.00 / 76.0   splitter 0.00 / 80.4   plug gap 141.3
+PASS  clip 3                                 mount 0.00 / 104.7   splitter 0.00 / 111.9   plug gap 112.9
+PASS  clip 4                                 mount 0.00 / 97.3   splitter 0.00 / 103.9   plug gap 158.4
+PASS  Pi box shell v4                        mount 0.00 / 84.3   splitter 0.00 / 90.9   plug gap 89.6
+PASS  Pi drawer v4                           mount 0.00 / 154.7   splitter 0.00 / 160.2   plug gap 166.1
+PASS  adapter carrier v4                     mount 0.00 / 152.2   splitter 0.00 / 158.1   plug gap 169.4
+PASS  Pi box as printed                      mount 0.00 / 83.9   splitter 0.00 / 90.5   plug gap 89.2
+PASS  router + switch panel as printed       mount 0.00 / 15.0   splitter 0.00 / 27.7   plug gap 32.7
+PASS  router + switch panel v3               mount 0.00 / 14.6   splitter 0.00 / 27.3   plug gap 31.2
+PASS  back cover C2                          mount 0.00 / 31.6   splitter 0.00 / 52.5   plug gap 61.8
+PASS  back cover C3                          mount 0.00 / 1.1   splitter 0.00 / 37.2   plug gap 43.4
+PASS  printer dock v8                        mount 0.00 / 110.9   splitter 0.00 / 116.5   plug gap 159.7
+PASS  switch's power adapter                 mount 0.00 / 114.5   splitter 0.00 / 120.0   plug gap 161.8
+PASS  switch                                 mount 0.00 / 40.6   splitter 0.00 / 30.3   plug gap 34.2
+PASS  router V2                              mount 0.00 / 17.6   splitter 0.00 / 30.4   plug gap 50.8
 
 3. Screws
-PASS  hole at y 228.60 lies over a free M5 insert hole of the back rail
+PASS  hole at y 304.80 lies over a free M5 insert hole of the back rail
 PASS  M5 x 12 head up to 11.8 wide clear of the back cover: gap 2.0
 PASS  hex key reaches it straight from behind
-PASS  hole at y 260.35 lies over a free M5 insert hole of the back rail
-PASS  M5 x 12 head up to 11.8 wide clear of the back cover: gap 2.0
+PASS  hole at y 333.38 lies over a free M5 insert hole of the back rail
+PASS  M5 x 12 head up to 11.8 wide clear of the back cover: gap 12.8
 PASS  hex key reaches it straight from behind
 
 4. Getting things in and out (moved in 5 mm steps)
 PASS  the mount goes on straight from behind, back cover off
-PASS  (control) the splitter can't fall through the plate
-PASS  with the mount off, the splitter lifts out to the front
-PASS  Pi drawer slides out: Pi and HAT up to the full height of the box
-PASS  Pi drawer slides out with adapter (F) still on it: parts up to y 168 (its network jack ends at about 162)
-PASS  UPS slides out
-PASS  router slides out of its panel
-PASS  the switch's power adapter still goes in and out from behind
+PASS  (control) the splitter can't slide out over the lip by itself
+PASS  the splitter goes in and out from behind with the mount in place: 7 up, then back
+PASS  router and switch still slide out of their panel
+PASS  the screen still comes out of the front
+PASS  Pi drawer and the switch's power adapter still slide out
 
 5. Control: must overlap
-PASS  mount moved 5 mm towards the frame does hit it
-PASS  mount moved 8 mm up does hit the back cover's screw tower
+PASS  mount moved 5 mm towards the post does hit it
+PASS  mount moved 5 mm down does hit the back cover's screw tower
 
-6. Leads (lengths measured from the splitter's end face to the plug's tip; bends 15 mm radius at the middle of the lead)
-      USB-C lead to the Pi's USB-C socket: 171 mm (smallest bend 15)
-      RJ45 lead to the Pi's network socket: 154 mm (smallest bend 14)
-      for comparison, splitter in the free UPS bay with its leads to the back: USB-C 287 mm, RJ45 190 mm, and its network jack would face the front
-PASS  USB-C lead clear of the Pi box shell v4: gap 9.3
-PASS  USB-C lead clear of the Pi drawer v4: gap 4.0
-PASS  USB-C lead clear of the back cover C2: gap 37.1
-PASS  USB-C lead clear of the switch's power adapter: gap 18.3
-PASS  USB-C lead clear of the printer dock v8: gap 18.8
-PASS  USB-C lead clear of the mount: gap 2.2
-PASS  RJ45 lead clear of the Pi box shell v4: gap 13.9
-PASS  RJ45 lead clear of the Pi drawer v4: gap 5.9
-PASS  RJ45 lead clear of the back cover C2: gap 10.2
-PASS  RJ45 lead clear of the switch's power adapter: gap 23.8
-PASS  RJ45 lead clear of the printer dock v8: gap 40.2
-PASS  RJ45 lead clear of the mount: gap 1.7
-      patch cable from the splitter's jack to a switch port near the middle: about 234 mm
+6. Cables, each as a solid at its real thickness. Lengths from end to end, with the plugs
+      USB-C lead                           106 mm, smallest bend 15
+      RJ45 lead                            127 mm, smallest bend 11
+      cable from switch port 4             160 mm, smallest bend 18
+      switch's power lead                  313 mm, smallest bend 14
+      cable switch port 1 to adapter (F)   186 mm, smallest bend 25
+      cable switch port 2 to the Pi        175 mm, smallest bend 25
+PASS  USB-C lead                           to the mount 5.9; nearest other part: router + switch panel v3 7.6
+PASS  RJ45 lead                            to the mount 5.4; nearest other part: router + switch panel v3 9.9
+PASS  cable from switch port 4             to the mount 7.9; nearest other part: back cover C3 8.6
+PASS  switch's power lead                  to the mount 16.5, to the splitter 21.2; nearest other part: back cover C3 12.0
+PASS  cable switch port 1 to adapter (F)   to the mount 7.2, to the splitter 10.2; nearest other part: back cover C2 22.2
+PASS  cable switch port 2 to the Pi        to the mount 7.2, to the splitter 10.2; nearest other part: back cover C2 22.3
+PASS  USB-C lead and RJ45 lead: 1.0 apart
+PASS  switch's power lead and cable switch port 1 to adapter (F): 5.0 apart
+PASS  switch's power lead and cable switch port 2 to the Pi: 5.2 apart
+PASS  USB-C lead: needs 106, I estimate it is about 183 long (from the photo), so about 77 to spare
+PASS  RJ45 lead: needs 127, I estimate it is about 200 long (from the photo), so about 73 to spare
+
+7. The same leads at about their full estimated length: the spare bows out behind, under the back cover
+PASS  USB-C lead, 186 mm long: to the mount 5.4; nearest other part: router + switch panel v3 7.6; back cover C3 7.8
+PASS  RJ45 lead, 187 mm long: to the mount 1.0; nearest other part: back cover C3 3.2; back cover C3 3.2
+
+8. The plugs in the router
+PASS  USB-C plug (12 x 7 x 28) to the router + switch panel v3: 6.3
+PASS  USB-C plug (12 x 7 x 28) to the router + switch panel as printed: 10.1
+PASS  USB-C plug (12 x 7 x 28) to the back cover C3: 25.5
+PASS  USB-C plug (12 x 7 x 28) to the mount and splitter: 30.6
+PASS  network plug (15 x 15 x 45) to the router + switch panel v3: 2.4
+PASS  network plug (15 x 15 x 45) to the router + switch panel as printed: 6.1
+PASS  network plug (15 x 15 x 45) to the back cover C3: 17.9
+PASS  network plug (15 x 15 x 45) to the mount and splitter: 36.8
 
 0 checks failed

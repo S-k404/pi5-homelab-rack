@@ -1,0 +1,4 @@
+U09_Router-Switch-Display-Panel_v3__x1__PETG   254.0 x 43.7 x 127.8 mm, 135.7 cm3
+U09_Display-Holder_v3__x1__PETG                76.2 x 38.0 x 2.8 mm, 4.2 cm3
+Frame-Handle_260mm__x1__PETG                   272.0 x 260.0 x 44.0 mm, 315.3 cm3
+Frame-Top-Plate_270mm__x1__PETG                280.0 x 270.0 x 22.0 mm, 230.1 cm3

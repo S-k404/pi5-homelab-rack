@@ -13,6 +13,17 @@
 ![Router and UPS panel](images/router-ups-10in-2u-preview.png)
 ![Pi 5 + AI HAT+ 2 rack enclosure](images/pi5-rack-enclosure-preview.png)
 
+## Source as printed, December build (rounds 15 and 16)
+The source is now the version that was printed for `../../01_PRINT_FILES/9_RACK_STACK_SCREEN_12DEC/`. Until round 15 the
+Pi box was a mirror image: +x was taken as right seen from the front, so the adapter (F) sat on the wrong side of the Pi.
+
+**Not rebuilt, still the mirrored Pi box:** `pi5-stack-10in-2u.step` and `pi5-rack-enclosure-10in-2u.step` here, `S1` and
+`S3` in `6_STANDARD_10in_2U_DEC`, and `U01-02_Pi5-Enclosure_2U` in `8_RACK_STACK_12DEC`. Don't print those. The first
+picture and the third one above show them too.
+
+**Known fault in the printed box:** the Pi and the adapter (F) stand on supports of the same height (8.5 mm), but on the
+real boards the adapter sits at a different height. The next version fixes this.
+
 ## Slim Cargo 140 mm rack
 All three 2U parts (the enclosure with its lid on) were placed in the Slim Cargo rack's own in-rack STLs at every 2U position (U1–2 to U8–9) and
 tested for overlap: none. The deepest part ends at 125 mm, before the rear posts at 126 mm, and nothing behind the
@@ -43,7 +54,7 @@ networkx and matplotlib: `pip install build123d trimesh manifold3d shapely netwo
 the STEP files here, the STLs and P1S plates in `01_PRINT_FILES/6_STANDARD_10in_2U_DEC/`, and the check report in
 `03_CHECKS/` and `checks/`.
 
-**Frame:** x across (0 = rack centre line, **+x to the RIGHT seen from the front**, unlike the rack parts), y up
+**Frame:** x across (0 = rack centre line, **+x to the LEFT seen from the front**, like the rack parts), y up
 (0 = middle of the panel), z back from the front face. The face is z 0..3, so the parts print face down.
 
 **Files:** `source/panels10.py` has the standard face and the two panels; it uses the helpers and the Pi layout in

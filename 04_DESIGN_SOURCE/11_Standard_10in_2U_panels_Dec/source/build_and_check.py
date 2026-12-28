@@ -159,7 +159,7 @@ env = [
     ('Argon THRML 30 mm cooler (9.6 thick) under the HAT', box(C.PI_X0 + 10, C.PI_X0 + 40, C.PCB_TOP, C.PCB_TOP + 9.6, C.PI_Z0 + 30, C.PI_Z0 + 60)),
     ('AI HAT+ 2 board on the 16 mm header', box(C.PI_X0, C.PI_X0 + 56.5, C.PCB_TOP + 16, C.HAT_TOP, C.PI_Z0 + C.PI_L - 65, C.PI_Z0 + C.PI_L)),
     ('AI HAT+ 2 heatsink with push pins (Raspberry Pi: about 14 mm, 42.5 x 64): 14 mm over the whole HAT', box(C.PI_X0, C.PI_X0 + 56.5, C.HAT_TOP, C.HAT_TOP + 14.0, C.PI_Z0 + C.PI_L - 65, C.PI_Z0 + C.PI_L)),
-    ('Waveshare adapter (F) board (86 x 52.5)', box(C.AD_X0, C.AD_X1, C.T + C.STAND, C.PCB_TOP, C.AD_Z0, C.AD_Z0 + C.AD_L)),
+    ('Waveshare adapter (F) board (86 x 52.5)', box(C.AD_X0, C.AD_X1, C.T + C.STAND + 0.05, C.PCB_TOP, C.AD_Z0, C.AD_Z0 + C.AD_L)),
     ('adapter USB-C, RJ45 PoE, HDMI (14 mm tall, 3.8 mm overhang): through the front window', box(C.AD_X0 + 1, C.AD_X1 - 1, C.PCB_TOP, C.PCB_TOP + 14, C.AD_Z0 - 3.8, C.AD_Z0 + 20)),
 ]
 for n, d in env:
@@ -187,21 +187,48 @@ rep('PASS' if recess >= 0 else 'FAIL', 'Pi screws: DIN 7991 M2.5 head (Ø5.0) si
 grip = C.T + C.STAND + 1.6
 into = 14.0 + recess - grip
 rep('PASS' if 3.0 <= into <= 6.0 else 'FAIL', 'Pi screws: M2.5 x 14 countersunk reach into the HAT kit spacers (female thread)', f'grip {grip:.1f} mm (floor {C.T} + boss {C.STAND} + PCB 1.6), {into:.1f} mm of thread in the spacer')
-# adapter (F): four bosses on Waveshare's pattern with M2.5 heat-set inserts (board holes measured 2.84-2.97 = M2.5)
+# adapter (F), round 15: four slotted pads on Waveshare's pattern; the board floats AD_FLOAT mm across x on captive M2.5 nuts
 dx = abs(C.AD_HOLES[0][0] - C.AD_HOLES[2][0]); dz = abs(C.AD_HOLES[0][1] - C.AD_HOLES[1][1])
-rep('PASS' if abs(dx - 46.5) < 0.01 and abs(dz - 58.0) < 0.01 else 'FAIL', 'adapter bosses on the drawing pattern 58.0 x 46.5', f'{dz:.2f} x {dx:.2f}')
+rep('PASS' if abs(dx - 46.5) < 0.01 and abs(dz - 58.0) < 0.01 else 'FAIL', 'adapter pads on the drawing pattern 58.0 x 46.5', f'{dz:.2f} x {dx:.2f}')
 z_top = C.T + C.STAND
+ch_top = C.NUT_CH_Y0 + C.NUT_CH_H
 for i, (hx, hz) in enumerate(C.AD_HOLES):
-    hole = vol(encl_, probe(hx, hz, z_top - C.AD_INSERT_DEPTH + 0.1, C.AD_INSERT_DEPTH, C.AD_INSERT_D - 0.1))
-    wall = vol(encl_, probe(hx, hz, z_top - C.AD_INSERT_DEPTH + 0.1, C.AD_INSERT_DEPTH - 0.2, C.AD_BOSS - 0.3))
-    under = vol(encl_, probe(hx, hz, 0.0, z_top - C.AD_INSERT_DEPTH - 0.1, 2.0))
-    rep('PASS' if hole < 0.05 and wall > 20 and under > 0.5 else 'FAIL',
-        f'adapter hole {i + 1}: {C.AD_INSERT_D} mm x {C.AD_INSERT_DEPTH:.0f} deep for an M2.5 x {C.AD_INSERT_L:.0f} heat-set insert, {(C.AD_BOSS - C.AD_INSERT_D) / 2:.2f} mm wall, blind (the floor stays shut)',
-        f'hole probe {hole:.2f}, boss {wall:.0f}, under it {under:.1f} mm3')
-into = C.AD_SCREW_L - 1.6
-rep('PASS' if C.AD_INSERT_L <= into + 0.5 and into <= C.AD_INSERT_DEPTH - 0.3 else 'FAIL',
-    f'adapter screws: M2.5 x {C.AD_SCREW_L:.0f} pan head through the 1.6 mm board (holes 2.84-2.97) into the insert',
-    f'{into:.1f} mm of thread: through the {C.AD_INSERT_L:.0f} mm insert, {C.AD_INSERT_DEPTH - into:.1f} mm short of the bottom of the hole')
+    for s_ in (0.0, C.AD_FLOAT):
+        x = hx - s_
+        slot = vol(encl_, probe(x, hz, ch_top - 0.1, z_top - ch_top + 0.6, 2.7))
+        nut = vol(encl_, at(box(x - 2.9, x + 2.9, C.NUT_CH_Y0 + 0.05, C.NUT_CH_Y0 + C.NUT_T + 0.05, hz - C.NUT_AF / 2, hz + C.NUT_AF / 2)))
+        turn = vol(encl_, at(box(x - 2.0, x + 2.0, C.NUT_CH_Y0 + 0.3, C.NUT_CH_Y0 + 1.7, hz - 2.9, hz + 2.9)))
+        pad = vol(encl_, at(box(x - 3.4, x + 3.4, ch_top + 0.1, z_top - 0.1, hz - 4.0, hz + 4.0)))
+        rep('PASS' if slot < 0.05 and nut < 0.05 and turn > 1.0 and pad > 40 else 'FAIL',
+            f'adapter pad {i + 1}, board slid {s_:.1f} mm toward the Pi: M2.5 passes the 2.9 slot, the nut (5.0 AF x 2.0) fits and cannot turn, 2.4 mm of pad under the board',
+            f'slot {slot:.2f}, nut {nut:.2f}, corner stop {turn:.1f}, pad {pad:.0f} mm3')
+    floor = vol(encl_, at(box(hx - C.AD_FLOAT - 1, hx + 1, 0.1, C.NUT_CH_Y0 - 0.1, hz - 1, hz + 1)))
+    rep('PASS' if floor > 5 else 'FAIL', f'adapter pad {i + 1}: floor shut under the nut channel', f'{floor:.1f} mm3')
+grip = 1.6 + (z_top - ch_top)
+into = C.AD_SCREW_L - grip
+tip_room = ch_top - C.NUT_T - (z_top - (C.AD_SCREW_L - 1.6))
+rep('PASS' if into >= C.NUT_T - 0.2 and (z_top - (C.AD_SCREW_L - 1.6)) > C.NUT_CH_Y0 + 0.2 else 'FAIL',
+    f'adapter screws: M2.5 x {C.AD_SCREW_L:.0f} pan head through the 1.6 mm board and 2.4 mm pad into the nut',
+    f'{into:.1f} mm through the {C.NUT_T} mm nut, tip {(z_top - (C.AD_SCREW_L - 1.6)) - C.NUT_CH_Y0:.1f} mm above the channel floor')
+# plug alignment: Waveshare drawing (from the adapter's ports end) vs the Pi 5 drawing (from the Pi's far end)
+for n, ad, pi in (('USB-C', 74.35, 11.2), ('micro-HDMI 0', 59.75, 25.8)):
+    za, zp = C.AD_Z0 + ad, C.PI_Z0 + C.PI_L - pi
+    rep('PASS' if abs(za - zp) <= 0.3 else 'FAIL', f'adapter {n} plug lines up with the Pi socket along the board', f'plug {za:.2f}, socket {zp:.2f}, off by {za - zp:+.2f} mm')
+g0, g1 = C.AD_X0 - C.PI_X1 - C.AD_FLOAT, C.AD_X0 - C.PI_X1
+rep('PASS' if g0 <= 0.0 + 0.01 and g1 >= 2.5 else 'FAIL', 'adapter floats to suit the real board gap (Waveshare gives none; plug tips reach 6.4 mm past its edge)', f'gap {g0:.1f} to {g1:.1f} mm: plug it into the Pi, then tighten')
+fwd, up = np.array([0.0, 0.0, 1.0]), np.array([0.0, 1.0, 0.0])   # a viewer outside the port window looks in (+z), head up
+left = -np.cross(fwd, up)                                          # the viewer's left, in this right-handed frame
+ad_c, pi_c = (C.AD_X0 + C.AD_X1) / 2, (C.PI_X0 + C.PI_X1) / 2
+rep('PASS' if (ad_c - pi_c) * left[0] > 0 and C.AD_X0 > C.PI_X1 else 'FAIL',
+    'handedness: seen from outside the port window, the adapter (F) is on the LEFT of the Pi, on its USB-C / micro-HDMI edge, as on a real Pi 5 (component side up)',
+    f'viewer\'s left is {"+x" if left[0] > 0 else "-x"}; adapter centre x {ad_c:+.1f}, Pi centre x {pi_c:+.1f}')
+jf = C.AD_Z0 - 3.8; outer = 0.0
+rep('PASS' if abs(jf - outer) <= 0.1 else 'FAIL', 'flush back: the adapter\'s deepest jack face is level with the outside of the port wall (the stack\'s back face)', f'jack {jf:.2f}, face {outer:.2f}; its shorter jacks sit {3.8 - 3.3:.1f} mm in, the Pi\'s ports {C.PI_Z0 - 2.0 - outer:.2f} mm in')
+for s_ in (C.AD_FLOAT,):
+    for n, d in ((f'adapter board slid {s_:.0f} mm toward the Pi: clear of the enclosure', box(C.AD_X0 - s_, C.AD_X1 - s_, C.T + C.STAND + 0.05, C.PCB_TOP, C.AD_Z0, C.AD_Z0 + C.AD_L)),
+                 (f'adapter jacks slid {s_:.0f} mm: clear through the window to the face', box(C.AD_X0 + 1 - s_, C.AD_X1 - 1 - s_, C.PCB_TOP + 0.5, C.PCB_TOP + 13.5, -C.ZO - 2, C.AD_Z0 + 20))):
+        v = vol(encl_, at(d)) + vol(lid_, at(d))
+        rep('PASS' if v < 0.5 else 'FAIL', n, f'{v:.1f} mm3 in the way')
 # lid: M2.5 x 8 countersunk through the 2.5 mm lid into the rear posts' 2.2 mm pilots (10 deep)
 into = 8.0 - C.T
 rep('PASS' if 4 <= into <= 9.5 else 'FAIL', 'lid screws: M2.5 x 8 countersunk into the rear posts (2.2 mm pilots, 10 deep)', f'{into:.1f} mm of thread in the post')

@@ -1,0 +1,29 @@
+Belkin 3-socket strip holder (A2) on the right-hand side of the rack, seen from the front, at the back.
+Rack frame: +x right seen from the front, y up (0 = bottom of U1, feet at -18), z back from the front rails (back face 140).
+Strip taken as 135 x 41 x 41 mm (from the listing; the height is not given clearly), 0.5 mm room each side.
+
+[PASS] F2 with the new holes is one closed solid: watertight, volume 138.1 cm3
+[PASS] all 4 insert holes are in solid post (nothing was hollow there): 1283 mm3 removed, 4 x Ø6.4 x 10 = 1287 mm3
+[PASS] wall round each new insert in the rear post: 3.8 mm to the post inside face, 3.8 mm to the back face
+[PASS] new insert hole clear of the rear rail insert holes: hole ends at x 130.0, rail hole reaches x 121.5: 8.5 mm of plastic
+[PASS] new holes clear of the top joint bosses of the 2U side: highest hole edge y 73.2, bosses start at y 76.9
+[PASS] new holes clear of the base-bar ledges and the feet: lowest hole edge y 11.8, ledges and feet end at y -8
+[PASS] holder is one closed solid: print pose 45.0 x 126.0 x 51.5 mm
+[PASS] holder prints flat on its frame-side face on the 320 mm bed: no supports: the counterbores open upward, the tie holes bridge 2 mm
+[PASS] holder stays outside the frame side (nothing goes into the frame): x 140.0 .. 191.5, frame face at 140
+[PASS] holder ends flush with the back of the frame: z 95.0 .. 140.0
+[PASS] the rack still stands on its own feet: holder bottom 0.3 mm above the desk, top at y 108.3 (rack top about 422)
+[PASS] no clash with the back cover (it stays inside x ±140): cover reaches |x| 140.0, holder starts at 140.0
+[PASS] the strip fits the channel without touching: 0.5 mm each side; overlap 0.00 mm3
+[PASS] socket face fully open at the back, so a wide adapter sits right on it: no wall or lip over the 42 mm channel at the back face
+[PASS] strip slides in from the top and its top end stands proud to grab: walls stop 12 mm below the strip top
+[PASS] zip-tie path round the strip (for travel): 2 holes in the front wall and 2 mm grooves in both side walls at y -10 and 103; a 1.2 mm tie has 1.5 mm beside the strip
+[INFO] if the strip is a little smaller than 41 x 41: it still stands on the floor; the zip ties pull it against the front wall
+[PASS] M5 x 12 button head sits flush in the channel: counterbore 3.0 mm, head 2.75 mm
+[PASS] M5 x 12 thread length in the insert: 9.0 mm in a 10 mm insert, tip short of the hole bottom
+[PASS] hex key reaches both screws from inside the empty channel: channel 42 x 42 mm
+[INFO] load: strip 372 g + three adapters (about 0.8 kg, estimate) = 11 N, mostly on the desk through the holder floor; the 2 screws only hold it upright
+[INFO] width with the holder: 280 + 52 = 332 mm across; unplug the adapters for the suitcase
+[INFO] power leads: P1 (UPS) and P2 (switch) leave the bottom hood on this side, next to the holder; P3 (router) leaves on the other side and runs along the back of the bottom hood, about 0.35 m
+
+19 PASS, 0 FAIL

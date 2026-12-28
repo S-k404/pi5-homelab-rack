@@ -115,11 +115,9 @@ v0 = sum(s_.volume for s_ in placed.solids()); v = vol(E, placed)
 rep('PASS' if v0 - v < 40 else 'FAIL', 'Pi enclosure turned round whole: every boss, screw hole, rail and wall of the checked case is in the part',
     f'{v:.0f} of {v0:.0f} mm3 (the case from VERIFICATION_standard-10in-2U-panels, turned 180 degrees so its ports face the back)')
 w = ee['back_window']
-bar = (-C.WIN_BAR[1], -C.WIN_BAR[0])
-probes = [box(w[0] + 0.5, bar[0] - 0.5, w[2] + 0.5, w[3] - 0.5, ee['back_z'] - 3.5, ee['back_z'] + 1),
-          box(bar[1] + 0.5, w[1] - 0.5, w[2] + 0.5, w[3] - 0.5, ee['back_z'] - 3.5, ee['back_z'] + 1)]
+probes = [box(w[0] + 0.5, w[1] - 0.5, w[2] + 0.5, w[3] - 0.5, ee['back_z'] - 3.5, ee['back_z'] + 1)]
 rep('PASS' if all(vol(E, q) < 0.01 for q in probes) else 'FAIL',
-    'port window open in the BACK wall: Pi USB x4 + Ethernet, adapter (F) USB-C + RJ45 + HDMI', f'{w[1] - w[0]:.1f} x {w[3] - w[2]:.1f} with the 4.5 mm bar between the boards')
+    'port window open in the BACK wall: Pi USB x4 + Ethernet, adapter (F) USB-C + RJ45 + HDMI', f'{w[1] - w[0]:.1f} x {w[3] - w[2]:.1f}, one opening (no bar: the adapter floats up to 3 mm toward the Pi)')
 rep('PASS' if vol(E, box(-60, 60, w[2], w[3], -0.5, FACE_T + 0.5)) > 1000 else 'FAIL', 'no port window in the face any more (closed, vented)')
 sd = ee['sd_slot']
 rep('PASS' if vol(E, box(sd[0] + 0.5, sd[1] - 0.5, sd[2] + 0.5, sd[3] - 0.5, -0.5, 4.0)) < 0.01 else 'FAIL', 'microSD slot now opens through the face (card reachable from the front)', f'{sd[1] - sd[0]:.0f} x {sd[3] - sd[2]:.1f}')
@@ -217,9 +215,10 @@ for lab, dx in (('right of centre', 15.0), ('far left', -40.0), ('far right', 40
         f'about {Lr / 1000:.2f} m direct; loop the other {0.5 - Lr / 1000:.2f} m of your 0.5 m cable neatly behind the router')
 ee = ei['encl']
 jy = ee['pi_eth'][0][1]
-ad_rj = (-(C.AD_X1 - 30.25), jy)                                      # adapter (F) RJ45: 22.0..38.5 from its plug edge (drawing)
+ad_rj = (-(C.AD_X0 + 30.25), jy)                                      # adapter (F) RJ45: 22.0..38.5 from its plug edge (drawing)
 jz = ee['jack_face_z']
-DIP = 11.5                                                             # E3 crosses under the end of E2, then rises gently to its jack
+DIP = -22.4                                                            # E3 comes down to ~22 mm above the jacks, then leans to the Pi's jack
+RISE = 44.0                                                            # round 15: E2 crosses above E3's jack, then leans down to the adapter
 def drop(port_i, jack_xy, z_run, label, dip=0.0):
     jack = rk((jack_xy[0], jack_xy[1], jz), 3, 2)
     sp = rk((port_x[port_i], py, sw_z), 8, 1)
@@ -227,14 +226,19 @@ def drop(port_i, jack_xy, z_run, label, dip=0.0):
            (jack[0], jack[1], jack[2] + PLUG), jack]
     return pts, length(pts)
 Z_RUN = sw_z - FACE_T + PLUG + BEND_R                                 # rack z of the run behind the deepest plug + one bend
-pts, Ln = drop(3, ad_rj, Z_RUN, 'E2')
+# Round 15: with the adapter (F) on the Pi's left seen from the back (as on a real Pi 5), the Pi's Ethernet is the
+# nearer jack to the switch ports and the adapter's RJ45 the farther one. E2 (port 4, PoE+) comes down to about 44 mm
+# above the jacks and leans across, above E3, to the adapter; E3 (port 3) comes down further, to about 22 mm above the
+# jacks, and leans under E2 to the Pi's jack. The two lean in the same direction, so they never cross,
+# and E1's loop hangs above both.
+pts, Ln = drop(3, ad_rj, Z_RUN, 'E2', -RISE)
 cables['E2_switch-PoE-to-adapter-F'] = pts
-rep('PASS' if Ln <= 480 else 'FAIL', 'E2 switch port 4 (PoE+) -> Waveshare adapter (F) RJ45, back of the Pi enclosure: almost straight down the back',
+rep('PASS' if Ln <= 480 else 'FAIL', 'E2 switch port 4 (PoE+) -> Waveshare adapter (F) RJ45, back of the Pi enclosure: down the back, then leaning across above E3\'s jack',
     f'about {Ln / 1000:.2f} m of a 0.5 m cable; this one powers the Pi')
 worst = None
-for jn, jxy in zip(('Pi jack at one end of its port row', 'at the other end'), ee['pi_eth']):
+for jn, jxy in zip(('the jack next to the adapter, as on every Pi 5',), ee['pi_eth']):
     pts, Ln = drop(2, jxy, Z_RUN, 'E3', DIP)
-    rep('PASS' if Ln <= 480 else 'FAIL', f'E3 switch port 3 -> the Pi\'s own Ethernet ({jn}): down the back beside E2, under the end of E2, then across',
+    rep('PASS' if Ln <= 480 else 'FAIL', f'E3 switch port 3 -> the Pi\'s own Ethernet ({jn}): down the back beside E2, then leaning under E2 to the Pi',
         f'about {Ln / 1000:.2f} m of a 0.5 m cable; this one is the Pi\'s network')
     if worst is None or Ln > worst[0]: worst = (Ln, pts)
 cables['E3_switch-to-Pi-Ethernet'] = worst[1]

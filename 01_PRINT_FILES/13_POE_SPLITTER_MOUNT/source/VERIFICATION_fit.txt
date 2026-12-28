@@ -87,4 +87,11 @@ PASS  network plug (15 x 15 x 45) to the router + switch panel as printed: 6.1
 PASS  network plug (15 x 15 x 45) to the back cover C3: 17.9
 PASS  network plug (15 x 15 x 45) to the mount and splitter: 36.8
 
+9. Back cover on: 90 degree plugs in the switch
+PASS  cable from port 4 with a 90 degree plug, 219 mm: to the mount 7.9; back cover C3 19.3; nearest other part: frame 4 13.3
+PASS  90 degree plug (15 x 22 x 32) in port 1: back cover C3 18.6; nearest other part: router + switch panel v3 0.4
+PASS  90 degree plug (15 x 22 x 32) in port 2: back cover C3 18.6; nearest other part: router + switch panel v3 3.8
+PASS  90 degree plug (15 x 22 x 32) in port 4: back cover C3 17.0; nearest other part: router + switch panel v3 6.1
+NOTE  a straight 45 mm plug in the switch ends 4.0 from the back cover: no room to bend the cable
+
 0 checks failed

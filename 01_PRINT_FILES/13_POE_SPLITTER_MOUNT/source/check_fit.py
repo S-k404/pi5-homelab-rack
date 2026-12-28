@@ -125,5 +125,12 @@ K = {"USB-C plug (12 x 7 x 28)": bx(RX["USB-C"] - 6, RX["USB-C"] + 6, RY - 3.5, 
 for n, p in K.items():
     for k in ("router + switch panel v3", "router + switch panel as printed", "back cover C3"): rep(gap(p, S[k]) > 0, "%s to the %s: %.1f" % (n, k, gap(p, S[k])))
     rep(gap(p, M) > 0 and gap(p, BODY) > 0, "%s to the mount and splitter: %.1f" % (n, min(gap(p, M), gap(p, BODY))))
+say(""); say("9. Back cover on: 90 degree plugs in the switch")
+pw = path([(X1, JY, ZC), (X1 + 66, JY, ZC), (X1 + 66, 272, ZC + 8), (PORT[4], 272, 138), (PORT[4], 357, 136)], 13); pt = pipe(pw[0], 6.0)
+near2 = lambda o: sorted((gap(o, S[k]), k) for k in solid)[0]
+g = near2(pt); rep(g[0] > 0 and gap(pt, M) > 0, "cable from port 4 with a 90 degree plug, %.0f mm: to the mount %.1f; back cover C3 %.1f; nearest other part: %s %.1f" % (pw[1], gap(pt, M), gap(pt, S["back cover C3"]), g[1], g[0]))
+for n in (1, 2, 4):
+    p = bx(PORT[n] - 7.5, PORT[n] + 7.5, 357, 379, 111.1, 143); g = near2(p); rep(g[0] > 0, "90 degree plug (15 x 22 x 32) in port %d: back cover C3 %.1f; nearest other part: %s %.1f" % (n, gap(p, S["back cover C3"]), g[1], g[0]))
+say("NOTE  a straight 45 mm plug in the switch ends %.1f from the back cover: no room to bend the cable" % gap(bx(PORT[4] - 7.5, PORT[4] + 7.5, 364, 379, 111.1, 156), S["back cover C3"]))
 say(""); say("%d checks failed" % bad)
 open(os.path.join(OUT, "source", "VERIFICATION_fit.txt"), "w").write("Fit check on the design models (calculated, nothing printed or measured on real parts), 28 Dec 2026\n\n" + "\n".join(L) + "\n")

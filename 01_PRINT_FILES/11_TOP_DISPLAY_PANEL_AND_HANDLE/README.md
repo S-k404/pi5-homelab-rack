@@ -1,4 +1,4 @@
-# Top of the rack: display panel, 260 mm handle, 270 mm top plate (28 Dec 2026)
+# Top of the rack: display panel, handle and top plate, 177 mm (28 Dec 2026)
 
 For the Slim Cargo 140 mm rack. Checked on the 3D models and in the slicer. **Not test-printed or load-tested.** All sizes in mm.
 
@@ -11,12 +11,12 @@ PETG, 0.2 layers, 4 walls, 5 top and 4 bottom layers, **no supports**. The files
 |---|---|---|---|---|
 | `U09_Router-Switch-Display-Panel_v3` | 254 x 43.7 x 127.8 | 20 % | 161 g | router and switch panel v2 |
 | `U09_Display-Holder_v3` | 76.2 x 38 x 2.8 | 20 % | 5 g | new |
-| `Frame-Handle_260mm` | 272 x 260 x 44 | 35 % | 234 g, 26 h | the 2 small handles |
-| `Frame-Top-Plate_270mm` | 280 x 270 x 22 | 20 % | 269 g, 18 h | the 2 cap halves |
+| `Frame-Handle_177mm` | 280 x 177.4 x 44 | 35 % | 207 g, 24 h | the 2 small handles |
+| `Frame-Top-Plate_177mm` | 280 x 177.4 x 22 | 20 % | 202 g, 14 h | the 2 cap halves |
 
 The handle and the top plate need a bed over 280 mm. They are a pair: the new handle only fits the new plate.
 
-**`travel_size` holds the same pair at the size of the rack** (handle 130 mm, plate 140 mm). Print it if the rack has to go into the cabin suitcase: with the long pair on, it is 270 mm deep and doesn't fit.
+`travel_size` holds a shorter pair that ends at the frame (handle 130 mm, plate 140 mm). You only need it if you don't use the back covers. Don't mix the two pairs.
 
 ## What changed on the panel
 - The switch sits 13 mm further in.
@@ -25,11 +25,10 @@ The handle and the top plate need a bed over 280 mm. They are a pair: the new ha
 - The router side is unchanged.
 
 ## What changed on the handle and top plate
-- Both are 130 mm longer, all of it at the back. The front stays flush with the rack.
+- Both are 280 wide and 177.4 front to back. They are flush with the front and sides of the frame, with the back covers, and with each other.
 - The grip bar stays where it was, over the weight of the rack, so it doesn't swing when you lift it.
-- The back part has air holes like the front. The printed back cover slides in under it, no change.
-- **Don't put anything on the back part or lean on it.** About 2 kg on its back edge can tip the rack (estimate, for a rack of 4 kg).
-- Inside the back edge there is room for a light strip, 230 long and 15 high.
+- The printed back cover slides in under the back part, no change.
+- This replaces the 270 mm plate and 260 mm handle, which stuck out too far at the back.
 - Checked twice, on the design models and on the print files against the STLs of the printed frame and cover: no overlap, and all screw holes line up.
 
 ## Display
@@ -59,9 +58,9 @@ With the switch further in, straight plugs reach about 184 behind the front, and
 |---|---|
 | Display to holder | 4 x M2.5 x 6 pan head. Not longer: a longer one can press on the glass |
 | Holder to panel | 1 x M2.5 x 6 pan head, straight into the plastic. No insert |
-| Handle, outer holes | 4 x M5 x 35 button head, through the top plate into the side frames |
-| Handle, inner holes | 8 x M5 x 12 button head, into inserts in the top plate |
-| Top plate | 8 inserts M5 (7 wide, 6 long), flush |
+| Handle, holes 20 and 120 from the front | 4 x M5 x 35 button head, through the top plate into the side frames |
+| Handle, other holes | 6 x M5 x 12 button head, into inserts in the top plate |
+| Top plate | 6 inserts M5 (7 wide, 6 long), flush |
 
 Tighten all of them until snug only. The one screw into plastic strips easily: stop when its head touches.
 
@@ -78,4 +77,4 @@ Tighten all of them until snug only. The one screw into plastic strips easily: s
 - Switch clips: 13 to 16 MPa while clicking in. The joint between layers takes about 25 to 30 (assumed).
 
 ## Rebuild
-`RACK_OUT=<this folder> /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd source/top_parts_v6.py`
+`RACK_OUT=<this folder> /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd source/top_parts_v7.py`

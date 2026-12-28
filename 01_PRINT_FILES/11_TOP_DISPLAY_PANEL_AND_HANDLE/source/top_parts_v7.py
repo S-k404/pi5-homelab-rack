@@ -1,5 +1,5 @@
-# Top of the rack (28 Dec 2026): router + switch panel v3 with a display, the display's holder, the handle (260 mm front to back) and the top plate it screws to (270 mm: 130 mm longer at the back).
-# Run:  RACK_OUT=<this folder's parent> /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd top_parts_v6.py
+# Top of the rack (28 Dec 2026): router + switch panel v3 with a display, the display's holder, the handle and the top plate it screws to. Both are 177.4 mm front to back: flush with the front of the rack and with the back covers, and with each other.
+# Run:  RACK_OUT=<this folder's parent> /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd top_parts_v7.py
 # Frame: x across (+x is LEFT seen from the front), h up from the underside of the panel, z back from the front face.
 # The panel prints face down. The holder prints flat. The handle prints with its grip on the bed.
 import os
@@ -144,9 +144,12 @@ def panel():
     s = adds[0].multiFuse(adds[1:] + [top] + late).cut(cuts + late_cuts).removeSplitter()
     return s, dict(H=H, router=(rx0, rx1, F, ri), switch=(sx0, sx1, F, si), jack=jack, lane=(l0, l1), arms_r=ra, arms_s=sa)
 
-# ------------------------------------------------------------------ handle and top plate: 130 mm longer at the back than the 140 mm rack
-MORE = float(os.environ.get("RACK_MORE", 130))            # 0 gives the suitcase size: plate 140, handle 130
-REAR = [z for z in (185.0, 250.0) if MORE]                # extra handle screws, into inserts in the plate
+# ------------------------------------------------------------------ handle and top plate: over the 140 mm frame and the 37.4 mm back covers
+MORE = 37.4                                               # depth of the printed back covers
+REAR = [140.0 + MORE - 20.0]                              # rear handle screws, into inserts in the plate
+def outline(h0, h1):                                      # the plate from above: corners cut 1.5 in front, 2.0 at the back like the back covers
+    Z = 140.0 + MORE
+    return p_xz([(-138.5, 0), (138.5, 0), (140, 1.5), (140, Z - 2), (138, Z), (-138, Z), (-140, Z - 2), (-140, 1.5)], h0, h1)
 def steps(x, z, h, up):
     """Screw pocket ceiling as the printer sees it: a slot, then a square, then the round hole, 0.2 mm each. So every
     layer has something to hold on to and no ring is printed in mid-air. h: the ceiling, up: the way the print grows."""
@@ -158,20 +161,19 @@ def top_plate():                              # the one-piece cap from 10_ONE_PI
         for z in (20.0, 120.0): k += steps(x, z, 400.05 + 5.0, -1)
     if MORE:
         B, T, Z = 400.05 + .8, 422.05, 140.0 + MORE       # underside .8 higher: the top back cover slides in below it
-        w = bx(-140, 140, B, T, 137.5, Z); e = [q for q in w.Edges if abs(q.Vertexes[0].Y - q.Vertexes[-1].Y) > 1 and q.Vertexes[0].Z > Z - .01]
-        w = w.makeChamfer(1.5, e).cut(bx(-137.5, 137.5, B - 1, T - 2, 140, Z - 2.5))
+        w = bx(-140, 140, B, T, 137.5, Z).common(outline(B, T)).cut(bx(-137.5, 137.5, B - 1, T - 2, 140, Z - 2.5))
         a = [bx(-8, 8, T - 6, T - 1, 139, Z - 1)]           # middle rib, as in front
         for x in (-128.0, 128.0):
             q = 1 if x > 0 else -1; a += [bx(*sorted((q * 116.0, q * 118.5)), B, T - 1, 139, Z - 1)]      # long ribs under the handle's inner side
             for z in REAR: a += [cy(x, z, 409.05, T - 1, 12.4), bx(*sorted((q * 117.0, q * 139.0)), 409.05, T - 1, z - 1.5, z + 1.5)]
         for x in (-128.0, 128.0): k += [cy(x, z, 412.05, T + 1, 6.4) for z in REAR]
-        n = int((MORE - 25) / 13.06); z0 = 140 + MORE / 2 - (n * 13.06 - 2.62) / 2
+        n = max(1, int((MORE - 25) / 13.06)); z0 = 140 + MORE / 2 - (n * 13.06 - 2.62) / 2
         k += [bx(q * (8.95 + 7 * i + 2.5) - 2.5, q * (8.95 + 7 * i + 2.5) + 2.5, T - 3, T + 1, z0 + 13.06 * j, z0 + 13.06 * j + 10.44) for q in (-1, 1) for i in range(14) for j in range(n)]
         k += [bx(-4, 4, B - 1, 404.05, 137, 141), Part.makeCylinder(4, 4, V(0, 404.05, 137), V(0, 0, 1))]      # the cable notch stays open
         s = s.multiFuse([w] + a)
     return s.cut(k).removeSplitter(), {}
 def handle():                                 # rack frame here: h from the top of the plate, z over the depth
-    X, LEG, RISE, BAR_H, BAR_W, FOOT, Z0, Z1 = 128.0, 16.0, 30.0, 14.0, 22.0, 8.0, 5.0, 135.0 + MORE
+    X, SX, LEG, RISE, BAR_H, BAR_W, FOOT, Z0, Z1 = 130.0, 128.0, 20.0, 30.0, 14.0, 22.0, 8.0, 0.0, 140.0 + MORE      # SX: screws
     top = RISE + BAR_H; g = 70.0; t0, t1 = Z0 + top - FOOT, Z1 - top + FOOT       # g: the bar stays over the rack's weight. Legs lean 45 degrees
     bar = bx(-X + LEG / 2 - .5, X - LEG / 2 + .5, RISE, top, g - BAR_W / 2, g + BAR_W / 2)
     al = [e for e in bar.Edges if abs(e.Vertexes[0].X - e.Vertexes[1].X) > 1]
@@ -181,12 +183,10 @@ def handle():                                 # rack frame here: h from the top 
         a = s * X - LEG / 2; leg = p_hz([(0, Z0), (FOOT, Z0), (top, t0), (top, t1), (FOOT, Z1), (0, Z1)], a, a + LEG)
         end = max(bar.Faces, key=lambda q: s * q.CenterOfMass.x).copy(); end.translate(V(-s * 7.5, 0, 0)); parts.append(end.extrude(V(s * 8, -8, 0)))      # the bar's own rounded shape, led down into the leg at 45 degrees
         xo = s * (X + LEG / 2); e = [e for e in leg.Edges if all(abs(v.X - xo) < .01 and abs(v.Y - top) < .01 for v in e.Vertexes)]
-        parts.append(leg.makeChamfer(4.0, e))                     # flat 45 degree corners: they stand on the bed
+        parts.append(leg.makeChamfer(4.0, e).common(outline(-1, top + 1)))                     # flat 45 degree corners: they stand on the bed
     k = []
-    for x in (-X, X):
+    for x in (-SX, SX):
         for z in [20.0, 36.0, 104.0, 120.0] + REAR: k += [cy(x, z, -1, FOOT + 1, 5.5), cy(x, z, FOOT - 3.0, top + 1, 10.5)] + steps(x, z, FOOT - 3.0, -1)
-        if MORE:                                                  # openings behind the grip, pointed towards the plate: they print without support
-            for z0, z1 in ((134.0, 174.0), (196.0, 226.0)): m = (z1 - z0) / 2; k.append(p_hz([(top - 8, z0), (top - 8, z1), (8 + m, z1), (8, z0 + m), (8 + m, z0)], x - LEG, x + LEG))
     return parts[0].multiFuse(parts[1:]).cut(k).removeSplitter(), {}
 
 def out(shape, name, info, how):
@@ -197,6 +197,6 @@ def out(shape, name, info, how):
     q = m.BoundBox; m.translate(-q.XMin, -q.YMin, -q.ZMin); q = m.BoundBox; m.write(os.path.join(OUT, name + ".stl"))      # flat on the bed
     shape.exportStep(os.path.join(OUT, "source", name.split("__")[0] + "_in-rack-position.step"))
     LOG.append("%-46s %.1f x %.1f x %.1f mm, %.1f cm3" % (name, q.XLength, q.YLength, q.ZLength, shape.Volume / 1000))
-for fn, name, how in ((panel, "U09_Router-Switch-Display-Panel_v3__x1__PETG", "face down"), (holder, "U09_Display-Holder_v3__x1__PETG", "flat"), (handle, "Frame-Handle_260mm__x1__PETG" if MORE else "Frame-Handle_130mm__x1__PETG", "grip down"), (top_plate, "Frame-Top-Plate_270mm__x1__PETG" if MORE else "Frame-Top-Plate_OnePiece__x1__PETG", "top down")):
+for fn, name, how in ((panel, "U09_Router-Switch-Display-Panel_v3__x1__PETG", "face down"), (holder, "U09_Display-Holder_v3__x1__PETG", "flat"), (handle, "Frame-Handle_177mm__x1__PETG", "grip down"), (top_plate, "Frame-Top-Plate_177mm__x1__PETG", "top down")):
     s, i = fn(); out(s, name, i, how)
 open(os.path.join(OUT, "source", "sizes.txt"), "w").write("\n".join(LOG) + "\n")

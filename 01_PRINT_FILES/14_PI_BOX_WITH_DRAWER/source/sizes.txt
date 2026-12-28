@@ -1,0 +1,4 @@
+U09_Router-Switch-Panel_v2__x1__PETG         254.0 x 43.7 x 114.8 mm, 135.1 cm3
+U04-05_Pi-UPS-Shell_v4__x1__PETG             254.0 x 88.1 x 117.0 mm, 176.0 cm3
+U04-05_Pi-Drawer_v4__x1__PETG                128.0 x 109.7 x 8.5 mm, 28.3 cm3
+U04-05_Adapter-Carrier_v4__x1__PETG          53.5 x 66.4 x 8.8 mm, 7.9 cm3

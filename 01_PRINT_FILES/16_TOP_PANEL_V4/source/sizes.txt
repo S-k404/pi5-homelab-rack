@@ -1,0 +1,5 @@
+U09_Router-Switch-Display-Panel_v4__x1__PETG   254.0 x 43.7 x 118.1 mm, 135.7 cm3
+U09_Display-Holder_v4__x1__PETG                74.7 x 38.2 x 2.8 mm, 4.0 cm3
+U09_Plug-Cover_v4__x1__PETG                    23.8 x 35.1 x 5.4 mm, 1.7 cm3
+U09_Router-Keeper_v4__x1__PETG                 102.0 x 15.9 x 6.0 mm, 9.5 cm3
+U09_Switch-Keeper_v4__x1__PETG                 100.0 x 18.2 x 6.0 mm, 9.5 cm3

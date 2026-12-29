@@ -1,0 +1,226 @@
+Checks of the top panel v4, 29 Dec 2026. Calculated on 3D models: nothing is printed, no real part was measured.
+
+PART 1. Design models (source/check_fit.py)
+
+1. The devices in the panel
+PASS  largest router fits with its keeper on: overlap 0.00 mm3, 0.3 before the keeper
+PASS  router slides in from behind with the keeper off
+PASS  keeper on: even the smallest router can't slide out, it is caught 3.7 high
+PASS  (control) pushed 1 forward the router hits the front stop
+      play front to back: 0.3 to 1.8; play upwards: 1.0 to 3.0
+PASS  largest switch fits with its keeper on: overlap 0.00 mm3, 0.3 before the keeper
+PASS  switch slides in from behind with the keeper off
+PASS  keeper on: even the smallest switch can't slide out, it is caught 3.0 high
+PASS  (control) pushed 1 forward the switch hits the front stop
+      play front to back: 0.3 to 1.6; play upwards: 0.5 to 1.5
+
+2. Keepers
+PASS  insert M3 at x -98.4: hole 4.0 x 7 deep, open to the back, 100 % plastic in the ring round it
+PASS    M3 x 8 goes through the keeper, 3.5 into the insert; hex key straight from behind; head to back cover C3: 41.8
+PASS  insert M3 at x -10.4: hole 4.0 x 7 deep, open to the back, 100 % plastic in the ring round it
+PASS    M3 x 8 goes through the keeper, 3.5 into the insert; hex key straight from behind; head to back cover C3: 41.8
+PASS  insert M3 at x 12.0: hole 4.0 x 7 deep, open to the back, 100 % plastic in the ring round it
+PASS    M3 x 8 goes through the keeper, 3.5 into the insert; hex key straight from behind; head to back cover C3: 18.5
+PASS  insert M3 at x 101.5: hole 4.0 x 7 deep, open to the back, 100 % plastic in the ring round it
+PASS    M3 x 8 goes through the keeper, 3.5 into the insert; hex key straight from behind; head to back cover C3: 18.5
+PASS  both keepers lie flat on the panel: overlap 0, gap 0
+
+3. Display, turned upside down (Waveshare's own 3D model)
+PASS  display to the panel: overlap 0, gap 0.30
+PASS  display to the plug cover: overlap 0, gap 4.51
+PASS  display to its holder: overlap 0.04 mm3 (its 4 posts stand on it)
+PASS  holder in the panel: overlap 0
+      glass x 44.9..105.4, h 4.2..42.4, 0.30 behind the back of the face
+PASS  nothing covers the lit area
+PASS  its ribbon, now at the top: 1.2 of room above the board, then 0.36 to the top plate
+PASS  display on its holder goes straight down from above, 2.3 beside its place
+PASS  then it slides 2.3 to the left into the slot
+PASS  (control) in place it can't be lifted out
+PASS  a screwdriver 4 thick reaches the holder's screw straight from behind
+PASS  screw heads: 3.9 to the switch
+
+4. The power plug: 13 wide, 16 deep, 24 long, turned up and leaning to the right
+      leaning  0 degrees: free
+      leaning  5 degrees: free
+      leaning 10 degrees: free
+      leaning 15 degrees: free
+      leaning 18 degrees: free
+      leaning 20 degrees: free
+      leaning 25 degrees: free
+      leaning 30 degrees: free
+PASS  the largest plug fits behind the closed front, leaning [0, 5, 10, 15, 18, 20, 25, 30] degrees
+      used below: 15 degrees
+PASS  cover off: the plug goes in from the front, upright, straight through the opening
+PASS  then it turns to 15 degrees without touching anything
+PASS  (control) a plug 0.5 deeper touches the cover
+
+5. Its lead, 4.2 thick, all the way behind the front
+PASS  lead to the panel: 1.2
+PASS  lead to the cover: 3.7
+PASS  lead to the holder: 4.2
+PASS  lead to the holder's screw: 6.2
+PASS  lead to the switch keeper: 1.4
+PASS  lead to the top plate: 5.5
+PASS  lead to the switch: 5.4
+      tightest bend: radius 9, to the middle of the lead
+PASS  nothing in front of the panel: the plug starts 3.0 and the lead 8.0 behind the front face
+PASS  the cover's slots are closed behind: open area 0.00 mm2
+
+6. The plug cover
+PASS  it touches only with its 4 small press ribs: overlap 0.20 mm3
+PASS  its front is level with the panel's
+PASS  (control) it can't be pushed through to the inside
+PASS  (control) its hook holds the upper edge
+PASS  swinging in, top edge first, at 4 degrees: smallest overlap 0.00 mm3 (2.4 lower, 2.0 to the front)
+PASS  swinging in, top edge first, at 8 degrees: smallest overlap 0.00 mm3 (2.4 lower, 2.0 to the front)
+PASS  swinging in, top edge first, at 12 degrees: smallest overlap 0.00 mm3 (2.4 lower, 2.0 to the front)
+PASS  swinging in, top edge first, at 16 degrees: smallest overlap 0.00 mm3 (2.4 lower, 2.0 to the front)
+PASS  swinging in, top edge first, at 20 degrees: smallest overlap 0.00 mm3 (2.4 lower, 2.0 to the front)
+PASS  swinging in, top edge first, at 25 degrees: smallest overlap 0.00 mm3 (2.4 lower, 2.0 to the front)
+
+7. Everything around it: overlap in mm3 / smallest gap
+PASS  frame 4                panel 0.00 / 0.4   router keeper 122.7   switch keeper 27.1
+PASS  frame 5                panel 0.00 / 0.4   router keeper 32.9   switch keeper 122.2
+PASS  frame 6                panel 0.00 / 0.0   router keeper 118.9   switch keeper 7.6
+PASS  frame 7                panel 0.00 / 0.0   router keeper 15.6   switch keeper 118.9
+PASS  screen body            panel 0.00 / 2.1   router keeper 68.4   switch keeper 89.3
+PASS  screen ear             panel 0.00 / 0.8   router keeper 140.9   switch keeper 118.0
+PASS  screen ear 2           panel 0.00 / 0.8   router keeper 96.0   switch keeper 158.9
+PASS  7 inch screen          panel 0.00 / 5.0   router keeper 87.6   switch keeper 108.9
+PASS  top plate 177          panel 0.00 / 0.4   router keeper 11.2   switch keeper 9.8
+PASS  back cover C3          panel 0.00 / 24.9   router keeper 42.2   switch keeper 18.9
+PASS  PoE splitter mount v2  panel 0.00 / 15.0   router keeper 42.6   switch keeper 66.8
+PASS  PoE splitter           panel 0.00 / 27.7   router keeper 55.0   switch keeper 52.7
+PASS  the panel slides into the rack from the front
+PASS  and with both keepers on
+
+8. Network and power plugs at the back
+PASS  router USB-C plug (12 x 7 x 28): 6.8 to the keeper, 25.3 to back cover C3
+PASS  router network plug (15 x 15 x 45): 2.8 to the keeper, 17.5 to back cover C3
+PASS  switch port 1 at x 20.6, 90 degree plug (15 x 22 x 32): 1.6 to the keeper, 18.3 to back cover C3
+PASS  switch port 2 at x 36.3, 90 degree plug (15 x 22 x 32): 1.6 to the keeper, 18.3 to back cover C3
+PASS  switch port 3 at x 52.0, 90 degree plug (15 x 22 x 32): 1.6 to the keeper, 16.1 to back cover C3
+PASS  switch port 4 at x 67.8, 90 degree plug (15 x 22 x 32): 1.6 to the keeper, 13.2 to back cover C3
+PASS  switch port 5 at x 83.8, 90 degree plug (15 x 22 x 32): 1.6 to the keeper, 14.2 to back cover C3
+PASS  switch port 1 at x 13.0, 90 degree plug (15 x 22 x 32): 1.6 to the keeper, 18.3 to back cover C3
+PASS  switch port 4 at x 70.0, 90 degree plug (15 x 22 x 32): 1.6 to the keeper, 13.2 to back cover C3
+PASS    the same in the smallest switch, port 1
+PASS    the same in the smallest switch, port 1
+PASS    the same in the smallest switch, port 5
+PASS  splitter's cable from port 4, now 3 further back: 28.9 to the panel, 16.3 to back cover C3, 7.9 to the splitter mount
+
+9. Strength of the keepers (calculated, solid PETG; it gives way at about 45 MPa)
+      router keeper               device 0.25 kg (my estimate) thrown back at  3 times its weight:   7 N, 0.8 MPa
+      router keeper               device 0.25 kg (my estimate) thrown back at 30 times its weight:  74 N, 8.5 MPa
+PASS  router keeper: below its limit even at 30 times
+      switch keeper, at the lane  device 0.35 kg (my estimate) thrown back at  3 times its weight:  10 N, 2.4 MPa
+      switch keeper, at the lane  device 0.35 kg (my estimate) thrown back at 30 times its weight: 103 N, 24.0 MPa
+PASS  switch keeper, at the lane: below its limit even at 30 times
+      The v3 clips: 13 to 16 MPa every time they click in, pulling the printed layers apart (those hold about 25 to 30, assumed). The keepers don't bend to go on.
+
+PART 2. The STL files themselves: all 13 parts to reprint (v4 instead of v3, without the test strip) against every other part, the devices as blocks
+Pairs tested: 468. More than 3 apart: 409. The others:
+CROSS panel    cover    gap 0.00  178 points, x 18.0..40.3 y 364.8..387.3 z -1.1..-0.0
+CROSS shell    blank    gap 0.00  20 points, x 100.5..101.7 y 161.7..191.7 z 62.0..100.0
+OK    carrier  dock     gap 3.00
+OK    dock     adapter  gap 0.00  at [-100.1   77.5   88.3]
+OK    dock     bar_f    gap 1.68
+OK    dock     bar_m    gap 1.68
+OK    dock     bar_r    gap 1.68
+OK    dock     blank    gap 3.00
+OK    dock     C1       gap 3.00
+OK    dock     C2       gap 3.00
+OK    dock     earL_b1  gap 0.00  at [99.   1.7  0. ]
+OK    dock     earR_b1  gap 0.00  at [-107.   131.7    0. ]
+OK    dock     F2L      gap 3.00
+OK    dock     F2R      gap 3.00
+OK    dock     plug     gap 0.50  at [-100.1   77.5   88.3]
+OK    dock     printer  gap 0.05  at [-12.   18.8   9. ]
+OK    drawer   carrier  gap 0.00  at [-52.6 138.3  74.4]
+OK    drawer   dock     gap 3.00
+OK    handle   echo     gap 3.00
+OK    holder   F1L      gap 2.80
+OK    holder   plate    gap 3.00
+OK    keeperR  plate    gap 3.00
+OK    keeperR  router   gap 0.30  at [-102.4  383.3   91.8]
+OK    keeperS  plate    gap 3.00
+OK    keeperS  switch   gap 0.30  at [  9.8 381.  115.1]
+OK    mount    C3       gap 1.08
+OK    mount    F4bR     gap 0.00  at [-134.  298.  140.]
+OK    mount    splitter gap 0.00  at [-66.5 303.5 123.2]
+OK    panel    earL_scr gap 0.79
+OK    panel    earR_scr gap 0.79
+OK    panel    F1L      gap 0.00  at [113.7 360.3   0. ]
+OK    panel    F1R      gap 0.00  at [-127.  357.    0.]
+OK    panel    F4bL     gap 0.39  at [126. 356.   0.]
+OK    panel    F4bR     gap 0.39  at [-126.  356.    0.]
+OK    panel    holder   gap 0.00  at [ 37.  394.8   7.3]
+OK    panel    keeperR  gap 0.00  at [ -5.4 399.2  91.8]
+OK    panel    keeperS  gap 0.00  at [106.5 388.3 115.1]
+OK    panel    plate    gap 0.40  at [-126.1  399.7    0. ]
+OK    panel    router   gap 0.00  at [-104.   361.5    0. ]
+OK    panel    screen   gap 2.07
+OK    panel    switch   gap 0.00  at [  9.4 359.   16. ]
+OK    plate    C3       gap 0.00  at [-137.   400.   137.5]
+OK    plate    echo     gap 0.00  at [-56.  422.  116.8]
+OK    plate    F1L      gap 0.00  at [140.  400.1   1.5]
+OK    plate    F1R      gap 0.00  at [-138.5  422.     0. ]
+OK    plate    handle   gap 0.00  at [-138.5  400.     0. ]
+OK    shell    adapter  gap 2.50
+OK    shell    carrier  gap 2.50
+OK    shell    dock     gap 2.07
+OK    shell    drawer   gap 0.00  at [-55.7 135.8  52.4]
+OK    shell    earL_b1  gap 0.80
+OK    shell    earL_scr gap 0.79
+OK    shell    earR_b1  gap 0.80
+OK    shell    earR_scr gap 0.79
+OK    shell    F4aL     gap 0.00  at [114.1 137.5   0. ]
+OK    shell    F4aR     gap 0.00  at [-127.   220.9    0. ]
+OK    shell    F4bL     gap 0.39  at [126.  221.9   0. ]
+OK    shell    F4bR     gap 0.39  at [-126.   221.9    0. ]
+OK    shell    screen   gap 2.06
+Expected: panel/cover are the 4 press ribs, shell/blank is the UPS blank's clip that leans in on purpose.
+
+PART 3. Build steps, moved in 0.5 to 2 mm steps
+STEP 1a bars lowered onto base ledges: 31 positions, CLEAR
+STEP 1b 3U sides lower: 41 positions, CLEAR
+STEP 1c 3U sides upper: 41 positions, CLEAR
+STEP 1d 1U tops: 41 positions, CLEAR
+STEP 2 top plate down: 81 positions, CLEAR
+STEP 3 handle down: 81 positions, CLEAR
+STEP 4 dock in from back: 201 positions, CLEAR
+STEP 5 ears on from front: 61 positions, CLEAR
+STEP 6a adapter in from back: 121 positions, 1 pair(s) touch/cross
+   adapter into dock: offsets [0. 0. 1.]..[ 0.  0. 64.] (64 steps); crossing points x -70.1..-67.1 y 77.5..121.7 z 144.9..149.0
+STEP 6b plug from back then up: 114 positions, CLEAR
+STEP 7 printer in from front: 99 positions, CLEAR
+STEP 7x printer at lift 7: 43 positions, CLEAR
+STEP 7x printer at lift 8: 43 positions, CLEAR
+STEP 7x printer at lift 10: 43 positions, CLEAR
+STEP 8a Pi shell from front: 131 positions, CLEAR
+STEP 8b UPS blank in from back: 131 positions, 1 pair(s) touch/cross
+   blank into shell: offsets [0. 0. 0.]..[  0.   0. 109.] (110 steps); crossing points x 96.3..101.8 y 161.7..191.7 z 62.0..109.3
+STEP 9a drawer+carrier from back: 151 positions, 1 pair(s) touch/cross
+   drawer into shell: offsets [0. 0. 1.]..[ 0.  0. 15.] (15 steps); crossing points x -64.0..64.0 y 135.8..141.8 z 87.3..98.0
+STEP 10 screen+clips+ears from front: 61 positions, CLEAR
+STEP 11a splitter mount from back: 81 positions, CLEAR
+STEP 11b splitter laid in from back: 86 positions, CLEAR
+STEP 12 panel+holder from front: 141 positions, CLEAR
+STEP 13a C1: 61 positions, CLEAR
+STEP 13b C2: 61 positions, CLEAR
+STEP 13c C3 under plate: 61 positions, CLEAR
+STEP A  U09 v4 complete, in from the front, top plate and handle on: 71 positions, CLEAR
+STEP B  router out of the back, keeper off: 66 positions, CLEAR
+STEP C  switch out of the back, keeper off: 76 positions, CLEAR
+STEP D  keepers off to the back: 61 positions, CLEAR
+STEP E  top plate with Echo Dot mount, down onto the panel: 41 positions, CLEAR
+STEP F  handle down: 41 positions, CLEAR
+STEP G  back cover C3 on: 61 positions, CLEAR
+controls, all must cross:
+STEP H1 panel 2 too high: 1 positions, 1 pair(s) touch/cross
+   panel into plate: offsets [0 0 0]..[0 0 0] (1 steps); crossing points x 34.7..41.9 y 400.1..400.9 z 0.9..2.5
+STEP H2 router pulled back 5, keeper on: 1 positions, 1 pair(s) touch/cross
+   router into keeperR: offsets [0 0 0]..[0 0 0] (1 steps); crossing points x -105.4..-3.4 y 383.3..389.0 z 91.8..96.5
+STEP H3 switch pulled back 5, keeper on: 1 positions, 1 pair(s) touch/cross
+   switch into keeperS: offsets [0 0 0]..[0 0 0] (1 steps); crossing points x 6.8..106.8 y 381.0..385.0 z 115.1..119.8
+Expected: 6a, 8b and 9a are spring parts, the same as with v3.

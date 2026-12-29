@@ -2,6 +2,8 @@
 
 > **Replaced** by `../9_RACK_STACK_SCREEN_12DEC` (router + switch side by side so the screen fits, UPS beside the Pi). Kept for reference.
 
+> **29 Dec: Pi box corrected.** `U01-02_Pi5-Enclosure_2U`, its lid and plates P05 and P06 are new: the old box was a mirror image, with the adapter (F) on the wrong side of the Pi. Don't print copies saved before 29 Dec. **Still a known fault:** the adapter (F) sits 2.8 mm higher than the Pi on the real boards, but this box holds both at the same height. The newest box, `../14_PI_BOX_WITH_DRAWER`, fixes that (Slim Cargo rack).
+
 This folder is the current set. Start with **BUILD_INSTRUCTIONS.md**. Older folders (5_, 6_, 7_) are kept for reference.
 
 ![stack](4_preview/rack-stack_front-and-side_12Dec.png)
@@ -33,7 +35,7 @@ Names read: **where it goes _ what it is __ how many to print __ material**. `F`
 | `2_plates_320mm/P02_frame-base-2U_1of2.3mf` | 113 | 5.9 |
 | `2_plates_320mm/P03_frame-base-2U_2of2.3mf` | 113 | 5.9 |
 | `2_plates_320mm/P04_frame-base-bars.3mf` | 90 | 4.9 |
-| `2_plates_320mm/P05_U01-02_pi5-enclosure.3mf` | 157 | 8.1 |
+| `2_plates_320mm/P05_U01-02_pi5-enclosure.3mf` | 155 | 8.0 |
 | `2_plates_320mm/P06_U01-02_pi5-lid.3mf` | 29 | 1.7 |
 | `2_plates_320mm/P07_frame-3U_1of4.3mf` | 132 | 6.8 |
 | `2_plates_320mm/P08_frame-3U_2of4.3mf` | 132 | 6.8 |
@@ -46,11 +48,11 @@ Names read: **where it goes _ what it is __ how many to print __ material**. `F`
 | `2_plates_320mm/P15_frame-cap_1of2.3mf` | 86 | 4.6 |
 | `2_plates_320mm/P16_frame-cap_2of2.3mf` | 86 | 4.6 |
 
-About 1,769 g and 93 h in all (estimate from the part volumes).
+About 1,767 g and 93 h in all (estimate from the part volumes).
 
 ## Checks
 
 - `3_checks/VERIFICATION_rack-stack_12Dec.txt`: real device sizes, rack fit, U spans, screws, bed (38 PASS, 0 FAIL)
-- `3_checks/VERIFICATION_standard-10in-2U-panels_12Dec.txt`: Pi enclosure screws, holes and tolerances (66 PASS, 0 FAIL)
+- `3_checks/VERIFICATION_standard-10in-2U-panels_12Dec.txt`: Pi enclosure screws, holes, tolerances and left/right (81 PASS, 0 FAIL)
 
 Source: `04_DESIGN_SOURCE/11_Standard_10in_2U_panels_Dec/source/` (`panels_stack.py` for the two 1U panels, `check_stack.py`, `plates_stack.py`).

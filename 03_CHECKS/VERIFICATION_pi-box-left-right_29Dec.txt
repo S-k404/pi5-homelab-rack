@@ -1,0 +1,17 @@
+Which side of the Pi is the adapter (F) on?  (29 Dec 2026)
+A real Pi 5, component side up and seen from its USB/Ethernet side, has its USB-C / micro-HDMI edge on the LEFT, so the
+adapter must be on the LEFT of the Pi. Measured on the mesh of each print file: the Pi's four holes (58 x 49), the adapter's
+four holes (58 x 46.5) or, in S1, its two rails, looked at from outside the port side. x is the middle of each pattern, in mm.
+
+6: S1                              Pi x   12.50  adapter x   69.75  gap 57.25  adapter on the LEFT  ok
+6: S3                              Pi x  -27.25  adapter x   28.50  gap 55.75  adapter on the LEFT  ok
+6: PlateS1.3mf                     Pi x  140.50  adapter x  197.75  gap 57.25  adapter on the LEFT  ok
+6: PlateS3.3mf                     Pi x  100.75  adapter x  156.50  gap 55.75  adapter on the LEFT  ok
+8: U01-02 Pi enclosure             Pi x  -27.25  adapter x   28.50  gap 55.75  adapter on the LEFT  ok
+8: P05.3mf                         Pi x  132.75  adapter x  188.50  gap 55.75  adapter on the LEFT  ok
+9: U04-05 (December, not changed)  Pi x   27.25  adapter x  -28.50  gap 55.75  adapter on the LEFT  ok
+
+The same check on the files from before 29 Dec: S1, S3, PlateS1, U01-02 and P05 all had the adapter on the RIGHT (mirrored).
+S1 is the old part turned left to right (same volume, 119.10 cm3). S3, its lid and U01-02 are the round 15 box.
+In VERIFICATION_standard-10in-2U-panels_12Dec.txt the S1 window is still given as x -97.0..16.5; it is now -16.5..97.0.
+Not checked here: the height of the adapter. It sits 2.8 mm higher than the Pi on the real boards; these boxes hold both level.

@@ -6,7 +6,7 @@
 | Panel | Holds | Size (W × H × D) |
 |---|---|---|
 | `pi5-stack-10in-2u` | Pi 5 + AI HAT+ 2 + Argon 30 mm cooler, Waveshare adapter (F) beside it on two rails, ports through a window in the face | 254 × 88.1 × 112 |
-| `pi5-rack-enclosure-10in-2u` + `pi5-rack-enclosure-lid` | Pi 5 + AI HAT+ 2 (16 mm header, 30 mm left for its heatsink) + Argon 30 mm cooler, Waveshare adapter (F) beside it, all inside an enclosure built onto the back of the face; ports through one window with a bar between the boards; air in through the face above the window, out through the rear, side and lid vents | 254 × 88.1 × 101; enclosure 121.5 wide, 63.2 tall with the lid |
+| `pi5-rack-enclosure-10in-2u` + `pi5-rack-enclosure-lid` | Pi 5 + AI HAT+ 2 (16 mm header, 30 mm left for its heatsink) + Argon 30 mm cooler, Waveshare adapter (F) beside it, all inside an enclosure built onto the back of the face; ports through one window; air in through the face above the window, out through the rear, side and lid vents | 254 × 88.1 × 101; enclosure 121.5 wide, 63.2 tall with the lid |
 | `router-ups-10in-2u` | TP-Link TL-WR1502X in a 105.5 × 30.5 sleeve (left seen from the front, ports to the rear), Cuzor Mini UPS Pro in a 104 mm wide cradle with strap slots (right) | 254 × 88.1 × 128 |
 
 ![Pi 5 stack panel](images/pi5-stack-10in-2u-preview.png)
@@ -17,9 +17,10 @@
 The source is now the version that was printed for `../../01_PRINT_FILES/9_RACK_STACK_SCREEN_12DEC/`. Until round 15 the
 Pi box was a mirror image: +x was taken as right seen from the front, so the adapter (F) sat on the wrong side of the Pi.
 
-**Not rebuilt, still the mirrored Pi box:** `pi5-stack-10in-2u.step` and `pi5-rack-enclosure-10in-2u.step` here, `S1` and
-`S3` in `6_STANDARD_10in_2U_DEC`, and `U01-02_Pi5-Enclosure_2U` in `8_RACK_STACK_12DEC`. Don't print those. The first
-picture and the third one above show them too.
+**Corrected on 29 Dec:** the older sets had kept the mirrored box. `S3`, its lid and `U01-02` in `8_RACK_STACK_12DEC` are now
+the round 15 box (81 checks). `S1` and `pi5-stack-10in-2u.step` are the old part turned left to right; `pi_panel_std()` in
+`source/panels10.py` now does the same, but was not run after that change. Don't print copies saved before 29 Dec. Check:
+`../../03_CHECKS/VERIFICATION_pi-box-left-right_29Dec.txt`.
 
 **Known fault in the printed box:** the Pi and the adapter (F) stand on supports of the same height (8.5 mm), but on the
 real boards the adapter sits at a different height. The next version fixes this.

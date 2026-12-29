@@ -13,7 +13,7 @@ The stack, from the top of the 9U Slim Cargo rack (140 mm deep) down:
 
 File names read: **where it goes \_ what it is \_\_ how many to print \_\_ material**. `F` = frame, `U05-07` = rack units 5 to 7.
 
-Every part was checked against the real device sizes and the rack: `3_checks/VERIFICATION_rack-stack_12Dec.txt` (38 PASS, 0 FAIL) and `3_checks/VERIFICATION_standard-10in-2U-panels_12Dec.txt` (Pi enclosure screws and holes, 66 PASS, 0 FAIL).
+Every part was checked against the real device sizes and the rack: `3_checks/VERIFICATION_rack-stack_12Dec.txt` (38 PASS, 0 FAIL) and `3_checks/VERIFICATION_standard-10in-2U-panels_12Dec.txt` (Pi enclosure screws, holes and left/right, 81 PASS, 0 FAIL).
 
 ## 1. Buy first
 
@@ -26,7 +26,8 @@ Every part was checked against the real device sizes and the rack: `3_checks/VER
 | M3 × 8 countersunk | 4 | B1 dock ears to body |
 | M3 × 10 set screws (grub screws), optional | 4 | 2 for the router, 2 for the switch |
 | M2.5 × 14 countersunk (DIN 7991) | 4 | Pi 5 into the AI HAT+ 2 kit's spacers |
-| M2.5 × 8 pan head | 4 | adapter (F) into its bosses |
+| M2.5 × 6 pan head | 4 | adapter (F) down into the nuts |
+| M2.5 hex nut (DIN 934, 5.0 mm across flats) | 4 | captive under the adapter (F) pads |
 | M2.5 × 8 countersunk | 2 | lid |
 | Hook-and-loop strap, 20 mm wide, about 300 mm | 1 | UPS in its cradle |
 | Flat Cat6 patch cables, 0.3–0.5 m | 3 | router to switch, switch to Pi, spare |
@@ -39,7 +40,7 @@ Every part was checked against the real device sizes and the rack: `3_checks/VER
 - Panels print **face down** (already oriented in the 3MFs). The Pi enclosure prints **floor down**, its lid **top down**, the dock body **floor down**.
 - Bed: 320 × 320 with a 5 mm margin. Every plate reads back inside it.
 
-## 3. Print order (16 small plates, about 1,769 g and 93 h in all)
+## 3. Print order (16 small plates, about 1,767 g and 93 h in all)
 
 Open the `.3mf` in `2_plates_320mm` in order. Each plate ends at a point where you can stop and test.
 
@@ -49,7 +50,7 @@ Open the `.3mf` in `2_plates_320mm` in order. Each plate ends at a point where y
 | P02_frame-base-2U_1of2 | base2U x1 | PETG | 113 | 5.9 | 2U base side, 1 of 2. |
 | P03_frame-base-2U_2of2 | base2U x1 | PETG | 113 | 5.9 | 2U base side, 2 of 2. |
 | P04_frame-base-bars | bar x3 | PETG | 90 | 4.9 | Build the plinth: 2 base sides + 3 bars. It stands on its own and holds U1-2. |
-| P05_U01-02_pi5-enclosure | encl x1 | PETG | 157 | 8.1 | Pi enclosure. Test-fit the Pi 5, AI HAT+ 2 and adapter (F) on their bosses. |
+| P05_U01-02_pi5-enclosure | encl x1 | PETG | 155 | 8.0 | Pi enclosure. Test-fit the Pi 5, AI HAT+ 2 and adapter (F) on their supports. |
 | P06_U01-02_pi5-lid | lid x1 | PETG | 29 | 1.7 | Lid. Close the enclosure and bolt it at U1-2. Power up the Pi here. |
 | P07_frame-3U_1of4 | mod3U x1 | PETG | 132 | 6.8 | 3U side, left, for U3-5. |
 | P08_frame-3U_2of4 | mod3U x1 | PETG | 132 | 6.8 | 3U side, right, for U3-5. Stack both on the plinth. |
@@ -68,8 +69,8 @@ Open the `.3mf` in `2_plates_320mm` in order. Each plate ends at a point where y
 2. **Plinth (U1–2).** Join the two 2U base sides with the three base bars (M5 × 12 into inserts). Check it stands flat.
 3. **Pi enclosure (U1–2).**
    - Fit the Pi 5 with the AI HAT+ 2 on its 16 mm header and the kit's spacers. Four M2.5 × 14 countersunk screws go up from under the enclosure floor, through the Pi, into the spacers.
-   - Fit the Waveshare adapter (F) on its four bosses with M2.5 × 8 pan heads (they tap their own thread).
-   - Connect the adapter's cable to the Pi. Ports face the front window.
+   - Push an M2.5 nut into each of the 4 channels under the adapter pads, until it sits under the slot.
+   - Adapter (F), on the **left** of the Pi seen from the front: push its USB-C and micro-HDMI plugs fully into the Pi first, lower it onto the 4 pads, then drive the M2.5 × 6 pan heads down into the nuts. Ports face the front window.
    - Close the lid with 2 × M2.5 × 8 countersunk into the rear posts.
    - Bolt the panel to the rails at U1–2: 4 × M5 × 12 + washers.
 4. **Middle of the rack.** Stack the four 3U sides on the plinth (U3–5, then U6–8) and bolt the joints.

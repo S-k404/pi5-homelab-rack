@@ -37,7 +37,12 @@ def std_face(n_u):
 
 
 def pi_panel_std():
-    return panels.pi_panel(face_builder=std_face, ear_x=STD_EAR_X)
+    # panels.pi_panel puts the adapter (F) at -x, but +x is LEFT seen from the front, and a real Pi 5 has its USB-C /
+    # micro-HDMI edge, so the adapter, on the left. 29 Dec: turn the finished part left to right.
+    body, info = panels.pi_panel(face_builder=std_face, ear_x=STD_EAR_X)
+    x0, x1, y0, y1 = info['window']
+    info['window'] = (-x1, -x0, y0, y1)
+    return body.mirror(Plane.YZ), info
 
 
 def router_ups_panel_std():

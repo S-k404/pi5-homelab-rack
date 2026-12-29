@@ -87,9 +87,9 @@
     1
    ]
   ],
-  "note": "Pi enclosure. Test-fit the Pi 5, AI HAT+ 2 and adapter (F) on their bosses.",
-  "g": 157,
-  "h": 8.1,
+  "note": "Pi enclosure. Test-fit the Pi 5, AI HAT+ 2 and adapter (F) on their supports.",
+  "g": 155,
+  "h": 8.0,
   "mat": "PETG",
   "size": [
    254.0,

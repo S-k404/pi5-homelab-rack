@@ -2,7 +2,7 @@
 
 For the Slim Cargo 140 mm rack. Checked on the 3D models and in the slicer. **Not test-printed or load-tested.** All sizes in mm.
 
-**The panel and the display holder in this folder (v3) are replaced by v4: `../16_TOP_PANEL_V4`. Don't print `U09_Router-Switch-Display-Panel_v3` or `U09_Display-Holder_v3`.** The handle, the top plate and the display's wiring below still count. With panel v4 the display is upside down, so set `rotate=2` in `luma.oled`.
+**The panel and the display holder in this folder (v3) are replaced: the panel by v5 (`../18_TOP_PANEL_V5`), the holder by v4 (`../16_TOP_PANEL_V4`). Don't print `U09_Router-Switch-Display-Panel_v3` or `U09_Display-Holder_v3`.** The handle, the top plate and the display's wiring below still count. With the new panel the display is upside down, so set `rotate=2` in `luma.oled`.
 
 ![Preview](PREVIEW_top.png)
 

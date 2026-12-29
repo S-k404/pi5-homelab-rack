@@ -1,0 +1,119 @@
+PART 1. Fit on the design models (check_fit.py), 29 Dec 2026. Sizes in mm
+1. The parts, and what is the same as v4
+PASS  panel and router keeper are one valid solid each
+PASS  the panel from x 7.5 to its left edge (display, plug, switch) is the same as v4, difference 0.000 mm3: v4's checks still count there
+PASS  display holder v4 sits in the panel as before: overlap 0.00 mm3, in v4 0.00
+PASS  plug cover v4 sits in the panel as before: overlap 0.20 mm3, in v4 0.20 (its 4 press ribs)
+PASS  switch keeper v4 sits in the panel as before: overlap 0.00 mm3, in v4 0.00
+PASS  nothing sticks out of the front face: 0.0000 mm3
+PASS  not larger than v4: 254.0 x 43.7 x 118.1
+0 of 7 failed
+
+2. The router, smallest to largest
+PASS  104 x 26.5 + 1.5 feet x 90 fits: overlap 0.00 and 0.00 mm3, 1.8 before the keeper, 2.4 of room above
+PASS    slides in from behind
+PASS    the keeper holds it in, 3.7 high
+PASS    the window's two ends stop it at the front (115 mm3 at 1 forward)
+PASS  104 x 27 + 1.4 feet x 90 fits: overlap 0.00 and 0.00 mm3, 1.8 before the keeper, 2.0 of room above
+PASS    slides in from behind
+PASS    the keeper holds it in, 4.1 high
+PASS    the window's two ends stop it at the front (146 mm3 at 1 forward)
+PASS  105 x 28 + 2 feet x 91.5 fits: overlap 0.00 and 0.00 mm3, 0.3 before the keeper, 0.4 of room above
+PASS    slides in from behind
+PASS    the keeper holds it in, 5.7 high
+PASS    the window's two ends stop it at the front (298 mm3 at 1 forward)
+      push on those two ends: about 5 MPa at 50 N (a hard push on a network plug), by hand. PETG takes about 45
+0 of 12 failed
+
+3. Keeper, inserts, plugs at the back
+PASS  the keeper lies flat on the panel
+PASS  and comes off to the back
+PASS  insert at x -98.4: hole free, 94 % plastic round it
+PASS    its screw goes through the keeper
+PASS  insert at x -10.4: hole free, 94 % plastic round it
+PASS    its screw goes through the keeper
+PASS  USB-C plug (12 x 7 x 28): 5.9 to the keeper, 25.3 to back cover C3
+PASS  network plug (15 x 15 x 45): 1.9 to the keeper, 14.5 to back cover C3
+0 of 8 failed
+
+4. In the rack
+PASS  top plate: overlap 0, gap 0.4 to the panel, 11.2 to the router keeper
+PASS  back cover C3: overlap 0, gap 24.9 to the panel, 42.2 to the router keeper
+PASS  splitter mount: overlap 0, gap 15.0 to the panel, 44.8 to the router keeper
+PASS  goes in from the front under the top plate, past the splitter mount
+PASS  in the rack, without cover C3 and the keeper: the router comes out of the back
+PASS  top plate with the Echo Dot mount's screws goes down onto it, 19.4 to the nearest screw head
+Controls, all must cross
+PASS  panel 2 too high into the top plate: 65 mm3
+PASS  router pulled back 5 into the keeper: 2479 mm3
+PASS  router 2 to the right into the wall: 842 mm3
+PASS  v4's router keeper with v5: in the way of the network plug: 25 mm3
+0 of 10 failed
+
+PART 2. The STL files with the printed parts that stay and the other new parts
+Panel and router keeper v5; display holder, plug cover and switch keeper v4
+SEATED
+drawer / shell                                 gap 0.00, crossing points 0 
+mount / C3                                     gap 1.08, crossing points 0 
+C3 / plate                                     gap 0.00, crossing points 0 
+holder / panel                                 gap 0.00, crossing points 0 
+cover / panel                                  gap 0.00, crossing points 178 x 18.0..40.3 y 364.9..387.3 z -1.1..-0.0
+keeperR / panel                                gap 0.00, crossing points 0 
+keeperS / panel                                gap 0.00, crossing points 0 
+panel / plate                                  gap 0.39, crossing points 0 
+keeperR / mount                                gap 3.00, crossing points 0 
+switch adapter / dock                          gap 0.00, crossing points 0 
+printer / dock                                 gap 0.05, crossing points 0 
+splitter / mount                               gap 0.00, crossing points 0 
+UPS blank / OLD printed Pi box                 gap 0.00, crossing points 0 
+UPS blank / NEW shell (clip leans in)          gap 0.00, crossing points 20 x 100.5..101.7 y 161.7..191.7 z 62.0..100.0
+PRINTER, along its own 8 degree tilt
+  lift 4 touches the dock at [-60, -50, -40, -30, -20, -10]
+  lift 5 touches the dock at nothing
+  lift 6 touches the dock at nothing
+  lift 8 touches the dock at nothing
+SPLITTER over the rear lip of its mount
+  lift 6 touches at [3, 6, 9, 12, 15, 18, 21, 24, 27, 30]
+  lift 6.5 touches at nothing
+  lift 7 touches at nothing
+CONTROLS, both must cross
+dock 5 mm down / rear base bar                 gap 0.00, crossing points 450 x -107.0..-64.2 y -3.3..-0.0 z 126.0..138.2
+top plate 5 mm down / F1 side                  gap 0.00, crossing points 3308 x 112.0..137.6 y 395.1..400.1 z 0.2..137.6
+controls OK
+Expected: cover/panel are the cover's 4 press ribs, blank/shell is the UPS blank's clip that leans in on purpose.
+
+PART 3. Build steps with the STL files, moved in 0.5 to 2 mm steps
+STEP 1a bars lowered onto base ledges: 31 positions, CLEAR
+STEP 1b 3U sides lower: 41 positions, CLEAR
+STEP 1c 3U sides upper: 41 positions, CLEAR
+STEP 1d 1U tops: 41 positions, CLEAR
+STEP 2 top plate down: 81 positions, CLEAR
+STEP 3 handle down: 81 positions, CLEAR
+STEP 4 dock in from back: 201 positions, CLEAR
+STEP 5 ears on from front: 61 positions, CLEAR
+STEP 6a adapter in from back: 121 positions, 1 pair(s) touch/cross
+   adapter into dock: offsets [0. 0. 1.]..[ 0.  0. 64.] (64 steps); crossing points x -70.1..-67.1 y 77.5..121.7 z 144.9..149.0
+STEP 6b plug from back then up: 114 positions, CLEAR
+STEP 7 printer in from front: 99 positions, CLEAR
+STEP 7x printer at lift 7: 43 positions, CLEAR
+STEP 7x printer at lift 8: 43 positions, CLEAR
+STEP 7x printer at lift 10: 43 positions, CLEAR
+STEP 8a Pi shell from front: 131 positions, CLEAR
+STEP 8b UPS blank in from back: 131 positions, 1 pair(s) touch/cross
+   blank into shell: offsets [0. 0. 0.]..[  0.   0. 109.] (110 steps); crossing points x 96.3..101.8 y 161.7..191.7 z 62.0..109.3
+STEP 9a drawer+carrier from back: 151 positions, 1 pair(s) touch/cross
+   drawer into shell: offsets [0. 0. 1.]..[ 0.  0. 15.] (15 steps); crossing points x -64.0..64.0 y 135.8..141.8 z 87.3..98.0
+STEP 10 screen+clips+ears from front: 61 positions, CLEAR
+STEP 11a splitter mount from back: 81 positions, CLEAR
+STEP 11b splitter laid in from back: 86 positions, CLEAR
+STEP 12 panel+holder+cover+keepers from front: 141 positions, CLEAR
+STEP 13a C1: 61 positions, CLEAR
+STEP 13b C2: 61 positions, CLEAR
+STEP 13c C3 under plate: 61 positions, CLEAR
+Expected: 6a, 8b and 9a are spring parts, the same as with v4.
+
+PART 4. Slicer (OrcaSlicer, 0.2 layers, 4 walls, 20 % infill, no supports)
+Panel v5: 154 g, 14 h 28 min. Router keeper v5: 6 g, 33 min. (v4: 162 g, 15 h and 7 g, 36 min)
+Lines printed over open air: panel 138 mm in all, v4 had 220. Longest 5.3 between two walls, the same spot as in v4. Keeper 0. No floating starts.
+
+The display holder, plug cover and switch keeper that this script makes are byte for byte the v4 files (ALL=1).

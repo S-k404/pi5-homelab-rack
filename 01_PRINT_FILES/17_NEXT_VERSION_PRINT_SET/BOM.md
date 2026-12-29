@@ -1,4 +1,4 @@
-# Parts to buy for the new rack parts (28 Dec 2026, Echo Dot mount and top panel v4 added 29 Dec)
+# Parts to buy for the new rack parts (28 Dec 2026, Echo Dot mount and top panel added 29 Dec)
 
 No special circuit board has to be made: the two boards below are ready-made. Prices are in rupees with GST, without delivery, seen on 28 Dec 2026. **OK** = checked on the maker's or shop's page. **Check** = look at it before you order.
 
@@ -37,7 +37,7 @@ Prices not looked up: sold in mixed packs.
 |---|---|---|---|
 | Insert M2.5, 4 long, 3.5 wide | 13 | 8 carrier, 5 test strip | |
 | Insert M3, for a 4 mm hole, **5.5 long or shorter is best** | 4 | printer dock. Its holes are 6.0 deep and printed sideways, so a 6 long one fits with no spare depth | left over from the first build |
-| Insert M3, for a 4 mm hole, up to 6 long | 4 | top panel v4: the keepers behind the router and switch (holes 7 deep) | left over from the first build |
+| Insert M3, for a 4 mm hole, up to 6 long | 4 | top panel: the keepers behind the router and switch (holes 7 deep) | left over from the first build |
 | M3 x 8 button head | 4 | the same keepers | |
 | Insert M5, for a 6.4 mm hole, 6 to 8 long is best | 6 | top plate | the 10 long ones left over from the first build fit too, with no spare depth |
 | M2.5 x 6 pan head | 9 | 5 display, 4 carrier | 4 from the old Pi box |
@@ -54,7 +54,7 @@ Used again as they are: the rack screws, the dock's 4 M3 x 8, and the Pi's 4 M2.
 |---|---|---|
 | Network cable Cat 6, 0.5 m, **one end 90 degrees** (that end goes into the switch) | 3 | Check: "up" or "down" angle depends on which side the clip of your switch's ports is on. Straight plugs are about 9 mm too long for the back cover. No 0.5 m ones found in India. Nearest: [3 pieces of 1.5 m](https://www.amazon.in/fdealz-Pieces-90-Degree-Ethernet/dp/B0D2221GQK), Rs 536; ask which way they are angled, and coil up the rest |
 | 90 degree HDMI plug for the 7 inch screen | 1 | Check: which way your socket faces. For example [UGREEN 20110, "up"](https://fotocentreindia.com/products/ugreen-hd112-up-angle-hdmi-adapter-20110), Rs 295, or a [plain L-shaped one](https://makerbazar.in/products/hdmi-female-to-hdmi-male-90-degree-right-angle-adapter-l-shape-coupler), Rs 59. It has to turn towards the back of the rack (an "up" or "down" type, not "left" or "right"). Room on the 3D model: at most 27 out from the socket, 24 wide, and 5.7 in front of the socket's middle, so about 11 thick |
-| 90 degree power plug for the switch | 1 | Check yours. At most 13 wide, 16 deep and 24 long, **with the lead coming straight out of it**. If it is an adapter that your straight plug goes into, it is too long for the closed front: buy a short 90 degree extension lead with the same plug size and polarity, for 53.5 V and 1.31 A |
+| 90 degree power plug for the switch | 1 | Yours is one piece with its cable. Measure it (picture: `../18_TOP_PANEL_V5/MEASURE_power-plug.png`): at most 16 deep without the metal tip, 24 long, 13 wide, and 17.5 from the middle of the tip to where the bare cable starts. If it is bigger, buy a short 90 degree extension lead with the same plug size and polarity, for 53.5 V and 1.31 A |
 | Zip ties, thin | 4 | power lead of the switch, mains cable in the dock |
 | Thin foam strip | 1 | between the display and the face, on top of the router and switch, inside the keepers |
 

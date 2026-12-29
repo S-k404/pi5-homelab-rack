@@ -29,13 +29,13 @@ From OrcaSlicer, with the files in `slicer/`. The times are for its default spee
 | 4 | Pi and UPS shell | 20 % | 201 g | 18 h 06 |
 | 5 | Printer dock | 20 % | 193 g | 15 h 41 |
 | 6 | PoE splitter mount | 20 % | 41 g | 3 h 09 |
-| 7 | Top panel v4 | 20 % | 162 g | 15 h 00 |
+| 7 | Top panel v5 | 20 % | 154 g | 14 h 28 |
 | 8 | Display holder | 20 % | 4 g | 26 min |
 | 9 | Top plate | 20 % | 202 g | 13 h 50 |
 | 10 | Handle | **35 %** | 207 g | 23 h 47 |
 | 11 | Echo Dot mount | 20 % | 14 g | 1 h 21 |
 | 12 | Plug cover | 20 % | 2 g | 11 min |
-| 13 | Router keeper | 20 % | 7 g | 36 min |
+| 13 | Router keeper v5 | 20 % | 6 g | 33 min |
 | 14 | Switch keeper | 20 % | 7 g | 38 min |
 | | **Together** | | **1.08 kg** | **about 96 h** |
 

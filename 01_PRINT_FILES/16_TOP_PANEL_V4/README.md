@@ -1,5 +1,7 @@
 # Top panel v4: calmer front, no clips, no cable in front (29 Dec 2026)
 
+**The panel and the router keeper in this folder are replaced by v5: `../18_TOP_PANEL_V5`. Don't print those two.** The display holder, plug cover and switch keeper here are still the ones to print. The guide to follow is the one in folder 18.
+
 Replaces `U09_Router-Switch-Display-Panel_v3` and `U09_Display-Holder_v3` from folder 11. The top plate, handle and Echo Dot mount stay the same. Checked on the 3D models and in the slicer. **Not test-printed.** All sizes in mm.
 
 The whole set to print, the parts to buy and the slicer settings are in `../17_NEXT_VERSION_PRINT_SET`.

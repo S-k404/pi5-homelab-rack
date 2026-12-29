@@ -41,22 +41,25 @@ Together about 1.08 kg. `checked-files.md5` has the fingerprint of each file tha
 ## Measure before you order
 If one doesn't fit, leave that part out.
 
+The plug and the router were measured on 29 Dec 2026. The UPS, the switch's adapter, its mains plug, the Echo Dot and the router's label fit too, says the owner; no sizes were noted. **Still to check: the switch and the splitter's leads.**
+
 | Measure | It must be | Part |
 |---|---|---|
-| Switch's 90 degree power plug, one piece with its cable | up to 16 deep, 24 long, 13 wide, and 17.5 from the middle of the tip to where the bare cable starts. Picture: `../18_TOP_PANEL_V5/MEASURE_power-plug.png` | 7 |
-| Router TL-WR1502X | up to 105 wide, 28 to 30 high with its feet, 90 to 91.5 deep | 7 |
-| Switch LS105GP | up to 100.3 wide, 25 to 26 high, 97.5 to 98.8 deep | 7 |
+| Switch's 90 degree power plug, one piece with its cable | A up to 16 deep without the metal tip, B 24 long, C 17.5 from the middle of the tip to where the bare cable starts, D 13 wide. A slim one, with A up to 13 and D up to 9.5, may have B 25.5 and C 20.5. **Measured: A 13, B 25, C 20, D 9.5. It fits.** Picture: `../18_TOP_PANEL_V5/MEASURE_power-plug.png` | 7 |
+| Router TL-WR1502X | up to 105 wide, 28 to 30 high with its feet, 90 to 91.5 deep. **Measured: 105 x 28 x 90. It fits.** | 7 |
+| Switch LS105GP | up to 100.3 wide, 25 to 26 high, 97.5 to 98.8 deep, middle of its power socket about 73 from the left edge (looking at the side with that socket). Not measured by hand; TP-Link lists 99.8 x 25 x 98, which fits | 7 |
 | UPS, on its long edge | 24 to 29 thick, up to 81 high, 100 to 102.4 long | 4 |
 | Switch's power adapter | 37 x 60 x 106, mains socket and lead on the two small ends | 5 |
 | Mains plug of that adapter | up to 52 long, 45 is better. The cable must bend tightly below it (radius 16 to 20) | 5 |
 | Echo Dot, across | 82 to 85 | 11 |
 | Label on the router | 5V 3A next to the socket | 6 |
+| The two leads of the PoE splitter (Waveshare 25W USB-C), from its case to the tip of the plug | USB-C at least 106, RJ45 at least 127, see `../13_POE_SPLITTER_MOUNT/README.md`. **Not measured yet** | 6 |
 
 ## Build order
 1. Test strip: try an M2.5 insert. The 3.3 hole should grip.
 2. Drawer, carrier and shell.
 3. Label printer dock, from the back, with its ears off.
-4. Top panel, on the bench: inserts, display and holder, router and switch, the two keepers, power plug, cover. Then into the rack from the front.
+4. Top panel, on the bench: inserts, display and holder, router and switch, the two keepers, power plug, cover. Then into the rack from the front, **before the top plate**: the plug's cable stands a little above the panel.
 5. Splitter mount, on the back left post seen from behind.
 6. Echo Dot mount onto the top plate, on the bench. Its screws come from below.
 7. Top plate and handle, then the back covers, then the Echo Dot.
@@ -65,11 +68,13 @@ If one doesn't fit, leave that part out.
 - All 14 files: one closed solid each, flat on the bed.
 - All build steps with the real STL files, together with the printed parts that stay: nothing blocks. Three spring parts touch while they slide in, as they should: the arm for the switch's adapter, the UPS blank's clip, the drawer's latches.
 - Top panel v5: 37 checks passed, in `../18_TOP_PANEL_V5/source/VERIFICATION_fit.txt`. Its display, plug and switch side is identical to v4, which passed 80: `../16_TOP_PANEL_V4/source/VERIFICATION_fit.txt`.
+- The measured power plug and its cable in panel v5: 17 checks passed, in `../18_TOP_PANEL_V5/source/VERIFICATION_plug.txt`.
 
-**Not checked:** the real devices, plugs and cables, how the holes print, how well the inserts grip.
+**Not checked:** the parts with the real devices, plugs and cables in them, how the holes print, how well the inserts grip.
 
 ## Still open
-- The sizes of the switch's power plug and of the router. See the table above.
+- The switch's own size and the length of the splitter's two leads. See the table above.
+- How stiff the switch's cable is. Right behind the plug it must bend round something about 15 thick, such as a thick marker. If it doesn't, use a short 90 degree extension lead; the parts stay the same.
 - Which insert hole grips best. If it isn't the 3.3 one, only the carrier (2) has to be rebuilt: `../14_PI_BOX_WITH_DRAWER/README.md`.
 - A place for the light strip's control board.
 

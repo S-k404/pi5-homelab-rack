@@ -1,0 +1,36 @@
+Fit of the switch's power plug and its cable in the top panel v5 (check_plug.py), 29 Dec 2026. Sizes in mm
+
+1. The measured plug: 13 deep, 25 long, 20 to the cable, 9.5 wide
+PASS  fits behind the closed front, leaning at every degree from 0 to 30
+PASS  leaning 10: 0.6 to the cover, 0.9 to the panel, 0.8 to the display's holder, 5.1 to the display, 2.6 to the nearest screw head
+PASS  cover off: goes in from the front with its metal tip, upright
+PASS  then turns to 30 degrees without touching anything
+Controls, all must cross
+PASS  4 deeper: cover 214.1 mm3
+PASS  7 longer upwards: panel 81.2 mm3, holder 47.1 mm3, screws 21.1 mm3
+0 of 6 failed
+
+2. Its cable, up out of the plug and back over the switch
+PASS  3.5 thick: bend radius up to 11 to its middle, plug leaning 15, highest point 4.1 above the panel, 5.8 to the top plate
+PASS    the top plate comes down over it without touching it
+PASS  4.2 thick: bend radius up to 10 to its middle, plug leaning 5, highest point 4.4 above the panel, 5.5 to the top plate
+PASS    the top plate comes down over it without touching it
+PASS  (control) panel pushed in from the front with the top plate already on: the cable hits the plate, 34 mm3. So the panel goes in first
+0 of 5 failed
+
+3. Thicker cables
+PASS  5 thick: bend radius up to 10 to its middle, plug leaning 5, highest point 4.8 above the panel, 5.1 to the top plate
+PASS    the top plate comes down over it without touching it
+PASS  6 thick: bend radius up to 10 to its middle, plug leaning 10, highest point 5.3 above the panel, 4.6 to the top plate
+PASS    the top plate comes down over it without touching it
+0 of 4 failed
+
+4. The largest plug
+PASS  16 deep, 24 long, 17.5 to the cable, 13 wide: free leaning at every degree from 0 to 30, cable 4.2 thick: bend radius up to 12
+0 of 1 failed
+
+5. A slim plug, up to 13 deep and 9.5 wide, may be longer
+PASS  13 deep, 25.5 long, 20.5 to the cable, 9.5 wide: free leaning at every degree from 0 to 30, cable 4.2 thick: bend radius up to 10
+      too long: 13 deep, 26 long, 21 to the cable, 9.5 wide: free leaning only at 0, 1, 2, 3, 4, 5, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+      leaning 10 it hits: holder 0.1 mm3
+0 of 1 failed

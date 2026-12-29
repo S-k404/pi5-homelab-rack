@@ -65,7 +65,7 @@ To take the cover off, pull at the lower end of a slot with a fingernail or a th
 - All build steps, with the Echo Dot mount, splitter mount and back covers.
 - Keepers: about 2 MPa when the switch is jerked at 3 times its weight, 24 at 30 times (weights estimated). PETG takes about 45. The v3 clips had 13 to 16 each time they clicked in, pulling the layers apart.
 
-**Not checked:** real sizes of your plug, router and switch, and how the parts really print.
+**Not checked:** the switch's real size, how stiff its cable is, and how the parts really print. The router and the power plug were measured on 29 Dec 2026 and fit, see `../18_TOP_PANEL_V5`.
 
 Full list: `source/VERIFICATION_fit.txt`
 

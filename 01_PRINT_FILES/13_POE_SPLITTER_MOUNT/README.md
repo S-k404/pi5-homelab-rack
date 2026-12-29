@@ -13,6 +13,17 @@ For the **Waveshare Industrial Gigabit PoE Splitter 25W, USB-C version** (102.5 
 
 You also need 2 M5 inserts, 2 M5 x 12 button heads and 2 zip ties up to 4.8 wide.
 
+## Warnings and fixes
+| Warning | What to do |
+|---|---|
+| The splitter gives 5 V. TP-Link also lists a TL-WR1502X with 12 V. | Before you plug in, check that your router's label says 5V 3A next to the socket. |
+| The router must have only one supply. | Never the splitter and the charger together. Take the charger off the router. |
+| The mount ends about 1.1 above the lower left screw post of back cover C3. | Push the mount up before you tighten its screws. If they touch, file the mount's bottom edge. Don't force the cover on. |
+| A straight plug in the switch ends 4 from cover C3, so its cable can't bend. | Use 90 degree plugs in the switch, or leave C3 off. |
+| The splitter has a rear lip to get over. | Lift it about 7 (6 touches, 6.5 clears), then lower it. |
+| The M5 inserts go into the printed frame's rail holes, 6.4 x 10, printed sideways. | Use inserts 6 to 8 long. 10 long ones have no spare depth. |
+| In the check the splitter was a simple block, and the lengths of its leads are estimates. | Measure your splitter and leads before you close the cover. |
+
 ## Cables
 | Cable | From, to | Needs | Room for |
 |---|---|---|---|
@@ -30,25 +41,22 @@ You also need 2 M5 inserts, 2 M5 x 12 button heads and 2 zip ties up to 4.8 wide
 1. Take the back cover off. On the **left back post, seen from behind**, count the holes from the top: melt the 2 inserts into **hole 5 and hole 7** (67 and 95 below the top of the post; 304.8 and 333.4 above the bottom of U1). Hole 6 stays empty. Try the mount against the post first.
 2. Lay the switch's power lead.
 3. Screw the mount on from behind. Push it **up** as far as it goes before you tighten the screws.
-4. Lay the splitter in from behind, over the low lip: **leads to the left, jack to the right**. Two zip ties round it, in the grooves. Snug only.
+4. Lay the splitter in from behind, **leads to the left, jack to the right**: lift it about 7 to get it over the rear lip, then lower it. Two zip ties round it, in the grooves. Snug only.
 5. Plug in both leads, then the cable from switch port 4.
 
 ## With the back cover on
 ![Behind the back cover](PREVIEW_splitter-behind-back-cover.png)
 
 - The upper back cover (C3, U7-9) goes on over the mount. It uses holes 2 and 8 of the same post, the mount uses 5 and 7.
-- **Tight spot:** the mount ends 1.1 above the cover's lower left screw post. If they touch, file a little off the mount's bottom edge. Don't force the cover on.
 - The splitter is 37 from the cover, the mount's screw heads at least 2, the leads at least 3.
-- **Use 90 degree plugs in the switch.** A straight plug ends 4 from the cover, so its cable can't bend. Until you have them, leave this cover off.
 - Order: mount, cables, cover. The cover has to come off to reach the splitter.
 
 ## Power
-- The router's label says 5 V 3 A, and TP-Link's guide allows a 5 V 3 A adapter. The splitter gives 5 V, up to 5 A. **Check that yours says 5V 3A next to the socket.** TP-Link also has a page that lists a TL-WR1502X with 12 V.
-- Use only one supply: take the charger off the router.
+- The router's label says 5 V 3 A, and TP-Link's guide allows a 5 V 3 A adapter. The splitter gives 5 V, up to 5 A. TP-Link also has a page that lists a TL-WR1502X with 12 V, so go by the label on yours.
 - The Pi stays as it is, on adapter (F).
 
 ## Checked on the models
-- Room: 27 above the splitter to the router's panel, 35 beside it for the leads, 4.5 after the bend of a straight network plug.
+- Room: 27 above the splitter to the router's panel, 35 beside it for the leads, 4.5 after the bend of a straight network plug in the splitter's jack.
 - Every cable is a solid of its real thickness and touches nothing. The Pi's cables pass 7 behind the mount. Leads of about 185 fit under the back cover; the closest is 3 from it.
 - The router, the switch, the screen, the Pi drawer and the switch's power adapter still come out with the mount in place. So does the splitter itself.
 - The places of the router's sockets are scaled from TP-Link's picture, about 4 either way.

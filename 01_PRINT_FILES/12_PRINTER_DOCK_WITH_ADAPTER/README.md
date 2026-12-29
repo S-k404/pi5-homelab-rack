@@ -10,6 +10,18 @@ Replaces `U01-03_B1-Dock-Body_3U__x1__PLA`. The front, the printer's cradle and 
 
 You also need 4 M3 inserts and the 2 M5 x 12 rack screws, as on the old dock.
 
+## Warnings and fixes
+| Warning | What to do |
+|---|---|
+| The bay only fits the adapter as it was measured. | Before you print, measure the adapter again, and see that the mains socket and the lead are on the two small ends (37 x 60). |
+| M3 insert holes are 4.0 wide and 6.0 deep, printed lying sideways, with no lead-in. Your inserts are 6 long, so there is no spare depth. | Use inserts 5.5 long or shorter. With the 6 long ones, clean the hole out first and stop when flush. There is 3.0 of plastic behind the hole, so it can be made deeper if needed. |
+| The dock is taller than its bay: from the front it only goes in with the Pi box out. | Take the ears and the back cover off and slide it in from the back. |
+| Mains cable: below a 52 long plug, a 7 thick cable bends tightly, at about 16 radius. It then clears the rear base bar by 1.7 and back cover C1 by 4.1. | A 45 long plug is kinder to the cable: about 26 radius. Leave the zip tie loose. |
+| The lip over the adapter is only about 2 deep. An adapter that leans back can slip up past it. | Hold the adapter's top against the front while you push the mains plug in from below. |
+| The label printer touches if it goes in too low. | Lift it at least 5 while you slide it in, along its 8 degree tilt. 6 is comfortable (4 touches, 5 clears by 0.24, 6 by 1.24). |
+| With the adapter in, there is only 3.5 for a finger at the Pi drawer's right tab (seen from the front). | Take the adapter out before you pull the Pi drawer. A thin screwdriver works too. |
+| The printer's lid has the same swing as in the old dock on the model, but where the real lid hinges is a guess. | Before you print, open the lid on the old dock and look at how it swings. |
+
 ## How the adapter sits
 - Upright beside the printer, on the right seen from the front. **Mains socket down, switch lead up.**
 - Under it: 52 mm for the mains plug (up to 28 mm across and 34 mm front to back), then room for the cable's bend.
@@ -24,18 +36,9 @@ You also need 4 M3 inserts and the 2 M5 x 12 rack screws, as on the old dock.
 
 ## Putting it in
 1. Inserts in. **Leave the ears off** and take the back cover off.
-2. Slide the dock in from the **back**: it is taller than its bay, so from the front it only goes in when the Pi box is out.
+2. Slide the dock in from the **back**.
 3. Screw the ears on from the front (M3), then the rack screws (M5).
 4. Push the adapter in from the back until the side arm clicks. To take it out, pull the arm's tab towards the printer.
-5. Mains plug in from below, cable tied, cover on. Printer in from the front.
-
-## Check before you print
-- Measure the adapter again, and see that the mains socket and the lead are on the two small ends (37 x 60).
-- The printer's lid has the same swing as in the old dock in the model, but where the real lid hinges is a guess.
+5. Mains plug in from below (hold the adapter's top to the front), cable tied loosely, cover on. Printer in from the front, lifted at least 5.
 
 Rebuild: `RACK_OUT=<this folder> freecadcmd source/dock_v8.py`
-
-## Tips from the second check (28 Dec 2026)
-- Hold the adapter's top against the front while you push the mains plug in from below. The lip over it is only about 2 mm deep, so an adapter that leans back can slip up past it.
-- Take the adapter out before you pull the Pi drawer: it leaves only 3.5 mm for a finger at the drawer's right tab (seen from the front). A thin screwdriver works too.
-- A shorter mains plug is kinder to the cable: with a 52 mm plug a 7 mm thick cable bends tightly (radius about 16 mm), with 45 mm about 26 mm. Leave the zip tie loose.

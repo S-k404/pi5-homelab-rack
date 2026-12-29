@@ -14,25 +14,42 @@ PETG, 0.2 layers, 4 walls, 5 top and 4 bottom layers, **no supports**. The files
 | `Frame-Handle_177mm` | 280 x 177.4 x 44 | 35 % | 207 g, 24 h | the 2 small handles |
 | `Frame-Top-Plate_177mm` | 280 x 177.4 x 22 | 20 % | 202 g, 14 h | the 2 cap halves |
 
-The handle and the top plate need a bed over 280 mm. They are a pair: the new handle only fits the new plate.
+`travel_size` holds a shorter pair that ends at the frame (handle 130 mm, plate 140 mm). You only need it if you don't use the back covers.
 
-`travel_size` holds a shorter pair that ends at the frame (handle 130 mm, plate 140 mm). You only need it if you don't use the back covers. Don't mix the two pairs.
+## Warnings and fixes
+| Warning | What to do |
+|---|---|
+| The display runs on 3.3 V, never 5 V. | Connect VCC to 3.3 V. |
+| The handle and the top plate need a bed over 280 mm. They are a pair: the new handle only fits the new plate. | Use a bed over 280. Don't mix them with the `travel_size` pair. |
+| The switch's power plug has little room behind its window. | Use a 90 degree plug or adapter at most 13 wide, 16 deep and 24 long. Measure yours. |
+| Straight network plugs are about 9 too long for the back cover. | Use 90 degree plugs, on ports 1 to 3. See "Network cables and the back cover". |
+| The AI HAT+ 2 covers the Pi's pins: with its own spacer header no pins stick out on top. | Use a USB to SPI board such as the CJMCU FT232H, not tried with this display yet (wiring under Display). The other way is a header with longer pins (fit not confirmed). |
+| Displays of this kind took about 240 to 290 mA with every pixel lit. The small USB board may not be able to give that. | Show light text on a black background, which needs far less. |
+| A display screw longer than 6, or a push on the strip above the display, can harm the glass. | Use M2.5 x 6 only. Don't press on that strip: it is thin and bends onto the glass. |
+| The display covers the switch's two small slide switches (Extend and Recovery). | Set them before the switch goes into the panel. |
+| The M5 insert holes in the top plate are 6.4 x 10. | Use inserts 6 to 8 long. The 10 long ones left from the first build fit, with no spare depth. |
+| The holder's one screw goes straight into plastic (hole 2.1) and strips easily. | Use a screwdriver with a shaft of 4 or thinner. Stop when the head touches. |
+| The holder has nothing for the 4 display screws to thread into. | That is right: they go into the threaded posts on the display's own board. |
+| Plugs on the display's 7 metal pins hit the screw post and the power plug. | Don't use those pins. Use the small white socket and its own cable. |
+| Back cover C3 touches the top plate (gap 0). It may need a push. | If it won't go: loosen the top plate's screws, seat the cover, tighten again (a suggestion, not tried). Or take a little off the cover's top edge. |
 
 ## What changed on the panel
 - The switch sits 13 mm further in.
-- The display is in the empty space in front of it, on the left. It covers the switch's two small slide switches (Extend and Recovery), so set those first.
-- The power plug has its own window. A 90 degree plug or adapter sits inside it if it is at most 13 wide, 16 deep and 24 long (measure yours). Only the lead shows: it comes round the edge of the face, about 7 mm in front of it, and goes back along the lane.
+- The display is in the empty space in front of it, on the left.
+- The power plug has its own window, with room for a 90 degree plug or adapter. Only the lead shows: it comes round the edge of the face, about 7 mm in front of it, and goes back along the lane.
 - The router side is unchanged.
 
 ## What changed on the handle and top plate
 - Both are 280 wide and 177.4 front to back. They are flush with the front and sides of the frame, with the back covers, and with each other.
 - The grip bar stays where it was, over the weight of the rack, so it doesn't swing when you lift it.
-- The printed back cover slides in under the back part, no change.
+- The printed back cover slides in under the back part, no change (C3 touches it: see Warnings and fixes).
 - This replaces the 270 mm plate and 260 mm handle, which stuck out too far at the back.
 - Checked twice, on the design models and on the print files against the STLs of the printed frame and cover: no overlap, and all screw holes line up.
 
 ## Display
 Made for the **Waveshare 2.42inch OLED Module**, 128 x 64, white (25742) or yellow (25743). The board is 61.5 x 39.5, the picture 55 x 27.5. Other 2.42 inch modules have different holes.
+
+This table is for wiring straight to the Pi's pins. The AI HAT+ 2 covers them: then use the USB board, wired as under the table.
 
 | Display wire | Pi pin | GPIO |
 |---|---|---|
@@ -45,31 +62,30 @@ Made for the **Waveshare 2.42inch OLED Module**, 128 x 64, white (25742) or yell
 | RST | 13 | 27 |
 
 - Keep it on SPI, as delivered, and set the clock to 1 to 2 MHz for the long wires.
-- Use the small white socket at the edge of the board and its own cable, made longer with jumper wires to about 50 cm. Don't use the 7 metal pins: plugs on them hit the screw post and the power plug.
-- Don't press on the strip above the display: it is thin and bends onto the glass.
-- **The AI HAT+ 2 covers the Pi's pins.** With its own spacer header no pins stick out on top. You need a header with longer pins (fit not confirmed), or a USB to SPI board such as an FT232H.
-- Software: `luma.oled`, driver `ssd1309`, `gpio_DC=25`, `gpio_RST=27`.
+- Use the small white socket at the edge of the board and its own cable, not the 7 metal pins. To reach the Pi's pins, make the cable longer with jumper wires to about 50 cm.
+- Software: `luma.oled`, driver `ssd1309`. On the Pi's pins: `gpio_DC=25`, `gpio_RST=27`.
+- USB board wiring: VCC to 3.3 V, GND to GND, CLK to D0, DIN to D1, CS to D3, DC to D5, RST to D6. Keep the wires short: tape the board under the top plate near the display, one USB cable goes to the Pi.
 
 ## Network cables and the back cover
-With the switch further in, straight plugs reach about 184 behind the front, and the back cover has room for 175 (plug and bend sizes are estimates). With 90 degree network plugs it is about 139, which fits. Without the cover, straight plugs are fine. Use ports 1 to 3 for the cables that stay in: on port 4 the cable meets a rib of the cover.
+With the switch further in, straight plugs reach about 184 behind the front, and the back cover has room for 175 (plug and bend sizes are estimates). With 90 degree network plugs it is about 139, which fits. Without the cover, straight plugs are fine. Use ports 1 to 3 for the cables that stay in: on port 4 the cable meets a rib of the cover. The one exception is the PoE splitter's cable, which goes to port 4: the splitter mount's own check has it clear of the cover on the 3D models, with a 90 degree plug (`../13_POE_SPLITTER_MOUNT`).
 
 ## Screws and inserts
 | For | Need |
 |---|---|
-| Display to holder | 4 x M2.5 x 6 pan head. Not longer: a longer one can press on the glass |
+| Display to holder | 4 x M2.5 x 6 pan head, not longer |
 | Holder to panel | 1 x M2.5 x 6 pan head, straight into the plastic. No insert |
 | Handle, holes 20 and 120 from the front | 4 x M5 x 35 button head, through the top plate into the side frames |
 | Handle, other holes | 6 x M5 x 12 button head, into inserts in the top plate |
-| Top plate | 6 inserts M5 (7 wide, 6 long), flush |
+| Top plate | 6 inserts M5 (7 wide, 6 to 8 long), flush |
 
-Tighten all of them until snug only. The one screw into plastic strips easily: stop when its head touches.
+Tighten all of them until snug only.
 
 ## Assembly
 1. Try the panel in the rack first, empty.
 2. Screw the display to the holder and plug its cable in. Put a thin strip of foam between the display and the face.
-3. Do this on the bench, before the switch goes in. Tilt the holder about 8 degrees, lower it in from above, slide its tongue into the slot in the outer wall, then swing it forward and put in the one screw.
+3. Do this on the bench, before the switch goes in. Tilt the holder about 8 degrees, lower it in from above, slide its tongue into the slot in the outer wall, then swing it forward and put in the one screw, only until its head touches.
 4. Lay the switch's power lead in the lane and through the notch at the front.
-5. Slide the switch and router in from the back until the clips drop behind them.
+5. Set the switch's two slide switches, then slide the switch and router in from the back until the clips drop behind them.
 6. Plug the power in through its window.
 
 ## Strength (calculated, solid PETG)

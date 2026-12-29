@@ -9,7 +9,7 @@ For the **Waveshare Industrial Gigabit PoE Splitter 25W, USB-C version** (102.5 
 ## Print
 | File | Print | Size | About |
 |---|---|---|---|
-| `U07-08_PoE-Splitter-Mount_v2__x1__PETG.stl` | x1, **PETG**, as it lies, 0.2 layers, 4 walls, 20 % infill, no supports | 172.5 x 55.2 x 43 | 45 g, about 3 h |
+| `U07-08_PoE-Splitter-Mount_v2__x1__PETG.stl` | x1, **PETG**, as it lies, 0.2 layers, 4 walls, 20 % infill, no supports | 172.5 x 55.2 x 43 | 41 g, about 3 h |
 
 You also need 2 M5 inserts, 2 M5 x 12 button heads and 2 zip ties up to 4.8 wide.
 

@@ -1,0 +1,34 @@
+{
+  "type": "filament",
+  "name": "PETG",
+  "from": "User",
+  "version": "2.5.0.0",
+  "filament_id": "X1",
+  "compatible_printers": [
+    "T320"
+  ],
+  "filament_type": [
+    "PETG"
+  ],
+  "filament_density": [
+    "1.27"
+  ],
+  "filament_diameter": [
+    "1.75"
+  ],
+  "nozzle_temperature": [
+    "240"
+  ],
+  "nozzle_temperature_initial_layer": [
+    "240"
+  ],
+  "hot_plate_temp": [
+    "75"
+  ],
+  "hot_plate_temp_initial_layer": [
+    "75"
+  ],
+  "filament_max_volumetric_speed": [
+    "10"
+  ]
+}

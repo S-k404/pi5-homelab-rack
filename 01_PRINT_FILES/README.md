@@ -20,6 +20,7 @@
 | **`3_WAIT/`** | Poly+ 5 tray (measure the case), adapter holder (fit test), screen body (screen arrives 4 Nov). Four files |
 | **`4_OPTIONAL_spare-spacers/`** | Only if your brick isn't ~30 mm thick |
 | **`6_STANDARD_10in_2U_DEC/`** | **December, 12 Dec:** two 2U panels for any standard 10-inch rack: the Pi 5 stack (with the AI HAT+ 2) and the TL-WR1502X travel router + Cuzor UPS. Two files, two plates. Read its README first (measure the stack, router and UPS) |
+| **`17_NEXT_VERSION_PRINT_SET/`** | **Newest, 29 Dec:** the 14 parts to reprint for the Slim Cargo rack that is already built: list, parts to buy, print settings. The files are in folders 11 to 16. Start with its README |
 | `5_SLIM_CARGO_140mm_TRAVEL_PROTOTYPE/` | **Alternative frame, not part of this order.** A 140 mm deep travel version of 01–06 (6 files, 15 parts, made by another tool on 28 Oct; seven P1S plates `SlimPlate01–07` and a weight estimate added the same day: ≈ 1.24 kg PETG, not printed). The dock, screen, UCG mount and Pi unit fit it, but **the 12 V brick and its cradle don't** (the cradle is 187 mm long; checked 28 Oct). Read its README first |
 
 **What's in each folder:**

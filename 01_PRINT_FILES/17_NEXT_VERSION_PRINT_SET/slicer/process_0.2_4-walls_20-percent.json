@@ -1,0 +1,20 @@
+{
+  "type": "process",
+  "name": "PETG 0.2 4 walls 20 percent",
+  "from": "User",
+  "version": "2.5.0.0",
+  "compatible_printers": [
+    "T320"
+  ],
+  "layer_height": "0.2",
+  "initial_layer_print_height": "0.2",
+  "wall_loops": "4",
+  "top_shell_layers": "5",
+  "bottom_shell_layers": "4",
+  "sparse_infill_density": "20%",
+  "sparse_infill_pattern": "gyroid",
+  "enable_support": "0",
+  "skirt_loops": "0",
+  "brim_type": "no_brim",
+  "line_width": "0.42"
+}

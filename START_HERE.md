@@ -10,6 +10,8 @@
 | Folder map and the build | `README.md` |
 | What the 28 Oct review found and changed | `ULTRAREVIEW/README.md` |
 
+**Newest, 29 December 2026:** 14 new parts for the Slim Cargo rack that is already built. Start with `01_PRINT_FILES/17_NEXT_VERSION_PRINT_SET/README.md`: what to print, what to buy (`BOM.md`), how to print it (`PRINT_SETTINGS.md`).
+
 **December 2026:** the two 2U panels for a standard 10-inch rack (Pi 5 stack; travel router + UPS) are in `01_PRINT_FILES/6_STANDARD_10in_2U_DEC/` (read its `README.md`).
 
 The October build:

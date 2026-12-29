@@ -1,0 +1,38 @@
+Fit check on the design models (calculated, nothing printed or measured on a real Echo Dot), 29 Dec 2026
+
+1. In place, right side seen from the front
+PASS  the mount lies on the plate: overlap 0.00 mm3, gap 0.00
+PASS  mount to the handle: 15.1
+PASS  Dot 84 x 32 in the mount: overlap 0.00 mm3, 0.60 to the posts
+PASS  a Dot 85 wide still fits: overlap 0.00 mm3
+PASS  Dot to the handle: 3.5
+PASS  top of the Dot is 3.5 below the top of the handle
+PASS  behind it: the Dot ends 1.9 and the mount 3.1 before the back edge
+PASS  the Dot lifts straight up and out: overlap 0.00 mm3
+
+2. Hand on the grip bar (a block 90 wide for the fingers)
+      fingers reaching 18 behind the bar: overlap with the Dot 0 mm3, gap 3.4
+      fingers reaching 22 behind the bar: overlap with the Dot 0 mm3, gap 0.4
+      fingers reaching 26 behind the bar: overlap with the Dot 171 mm3, gap 0.0
+PASS  90 wide, 20 thick fingers clear the Dot and the mount
+
+3. Screws from below, M3 x 8 with a 7 mm washer
+PASS  x -95.45 z 106.0: shaft clear of the slot by 0.75, washer rests on plastic with 30 % of its face
+PASS  x -95.45 z 161.0: shaft clear of the slot by 1.00, washer rests on plastic with 21 % of its face
+PASS  x -53.45 z 106.0: shaft clear of the slot by 0.75, washer rests on plastic with 30 % of its face
+PASS  x -53.45 z 161.0: shaft clear of the slot by 1.00, washer rests on plastic with 21 % of its face
+      screw: 0.5 washer + 2.0 plate + 2.0 ledge, so 3.5 in the insert; its tip ends 5.0 below the Dot
+
+4. Plug towards the middle of the rack: 25 long and 11 x 8 (estimate), anywhere on the height of the Dot
+PASS  plug to the mount 25.2, to the handle 47.0
+      open width between two posts: about 63
+
+5. The other side of the rack, mirrored position
+PASS  it fits on the left as well
+
+6. Controls: must overlap
+PASS  Dot moved 5 outwards hits the handle: 679 mm3
+PASS  Dot moved 12 forwards hits the grip bar: 155 mm3
+PASS  a screw between two slots hits the plate
+
+0 checks failed
